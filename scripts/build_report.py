@@ -1,5 +1,4 @@
-"""重建 GitHub 首页审阅版与可离线打开的 docs/index.html。依赖 openpyxl、Pillow。"""
-import base64
+"""重建 GitHub 首页审阅版与GitHub Pages 展示页 docs/index.html。依赖 openpyxl、Pillow。"""
 import calendar
 import csv
 import os
@@ -123,11 +122,10 @@ def table(headers, body):
     return '<table><thead><tr>'+head+'</tr></thead><tbody>\n'+cells+'</tbody></table>'
 def fmt(v):return f'{v:,.1f}'.rstrip('0').rstrip('.') if isinstance(v,float) else f'{v:,}' if isinstance(v,int) else esc(v)
 
-def report(embedded):
+def report(image_dir):
     sections=[]
     def figure(filename,alt):
-        png=IMG/filename
-        path='data:image/png;base64,'+base64.b64encode(png.read_bytes()).decode() if embedded else "docs/figures/"+filename
+        path=f'{image_dir}/{filename}'
         return f'<img src="{path}" alt="{esc(alt)}" width="100%">'
     def section(id,title,*blocks):
         sections.append('<section id="'+id+'">\n<h2>'+title+'</h2>\n'+'\n'.join(blocks)+'\n</section>')
@@ -175,15 +173,15 @@ th{background:#e9f2ef;color:#1b4a47}tbody tr:nth-child(even){background:#f7faf9}
 title="Anthropic 芯片与算力中心"
 intro=f'资料截止 {cutoff}。年度实绩覆盖 2025–2026 年，模型对照延伸至 2030 年。'
 nav=' '.join(f'<a href="#{k}">{v}</a>' for k,v in [('observed','年度实绩'),('chips','芯片模型'),('capacity','园区容量'),('timeline','交付时间线'),('sources','证据表')])
-page=f'<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{style}</style></head><body><header><div class="wrap"><span class="brand">AnthropicAIDC</span><h1>{title}</h1><p>{intro}</p></div></header><nav aria-label="图表导航"><div class="wrap">{nav}</div></nav><main>{report(True)}</main></body></html>'
+page=f'<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{style}</style></head><body><header><div class="wrap"><span class="brand">AnthropicAIDC</span><h1>{title}</h1><p>{intro}</p></div></header><nav aria-label="图表导航"><div class="wrap">{nav}</div></nav><main>{report('figures')}</main></body></html>'
 (DOCS/"index.html").write_text(page,encoding="utf-8")
 # 首页采用 GitHub 可直接渲染的 HTML 子集；复用同一表格和图片。
-preview=report(False)
+preview=report('docs/figures')
 preview=re.sub(r'<section id="[^"]+">\n|\n</section>','',preview)
 path=ROOT/"README.md"
 old=path.read_text(encoding="utf-8")
 start="<!-- report:start -->"; end="<!-- report:end -->"
-block=start+"\n\n"+f"## {title}\n\n{intro}\n\n[单文件 HTML](docs/index.html) 可通过文件页的下载按钮保存，浏览器打开即可离线阅读。\n\n"+preview+"\n\n"+end
+block=start+"\n\n"+f"## {title}\n\n{intro}\n\n展示页入口文件为 docs/index.html，图表图片位于 docs/figures/。\n\n"+preview+"\n\n"+end
 if start in old:
     prefix,tail=old.split(start,1);_,suffix=tail.split(end,1);old=prefix+block+suffix
 else:
