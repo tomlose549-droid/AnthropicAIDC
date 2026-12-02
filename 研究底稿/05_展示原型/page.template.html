@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anthropic 算力披露观察 · AnthropicAIDC</title>
+<style>
+:root{color-scheme:light;--ink:#152b34;--muted:#52666c;--line:#c6d3d3;--teal:#006957;--pale:#e1efea;--paper:#f7f9f7;--mono:"IBM Plex Mono",Consolas,monospace;--body:"Inter","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 var(--body)}a{color:var(--teal);text-underline-offset:4px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #c67923;outline-offset:4px}main,.wrap{max-width:1280px;padding:0 clamp(18px,4vw,64px);margin:auto}
+header{background:#102f38;color:#fafdfc;border-bottom:5px solid #2f9e85}.mast,.card-meta,.site-title,.section-head,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.mast{padding:18px 0;border-bottom:1px solid #49636a}.brand{font:600 1rem var(--mono);letter-spacing:.045em;color:#fff;text-decoration:none}.brand i{display:inline-block;width:18px;height:16px;margin-right:9px;vertical-align:-2px;border:2px solid #97dbc6;background:repeating-linear-gradient(90deg,transparent 0 3px,#97dbc6 3px 5px);background-clip:content-box;padding:2px}nav{display:flex;flex-wrap:wrap;gap:24px}nav a{color:#d8e6e6;text-decoration:none;font-size:.92rem}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:end;padding:44px 0 42px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.1rem,4.5vw,3.75rem);line-height:1.18;letter-spacing:-.045em}.hero p{margin-top:16px;color:#d1dfde}.hero aside{border-left:2px solid #70c5ac;padding-left:18px}.hero aside small{display:block;color:#bed4d2;font-size:.85rem}.hero time{font:1.2rem var(--mono)}
+section{padding:34px 0 0;scroll-margin-top:12px}.section-head{align-items:baseline;margin-bottom:14px}h2{font-size:clamp(1.4rem,2.4vw,1.85rem);letter-spacing:-.03em}.section-head>span{font: .88rem var(--mono);color:var(--muted)}.caption{color:var(--muted);margin:0 0 14px;max-width:78ch}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card,.timeline,.ledger{background:white;border:1px solid var(--line);border-radius:8px}.card{padding:18px 20px 0;border-top:3px solid #327b71}.card:last-child{border-top-color:#a56e25}.badge{font-size:.88rem;background:var(--pale);padding:2px 9px;color:#19574e;border-radius:3px}.card:last-child .badge{background:#faf0dd;color:#80551e}.eid,.mono,time,.dates{font-family:var(--mono);font-variant-numeric:tabular-nums}.eid,.mono{font-size:.84rem}.card h3{font-size:1rem;margin-top:18px}.amount{font-size:clamp(1.5rem,2.6vw,2.25rem);font-weight:650;letter-spacing:-.055em}.chiptype{font-size:.94rem;color:var(--muted);margin:2px 0 16px}footer{border-top:1px solid var(--line);padding:11px 0;font-size:.84rem;color:var(--muted);flex-wrap:wrap}.source{font-size:.88rem}
+.timeline{padding:16px 24px 18px}.axis,.timeline-row{display:grid;grid-template-columns:minmax(150px,26%) 1fr;align-items:center;gap:16px}.axis{color:var(--muted);font-size:.86rem}.ticks{position:relative;height:22px;font: .9rem var(--mono)}.ticks span{position:absolute}.site-title{justify-content:flex-start;margin:12px 0 3px;border-top:1px solid var(--line);padding-top:10px;flex-wrap:wrap}.site-title h3{font-size:1.03rem}.site-title>span{color:#315860;font-size:.91rem}.site-title .eid{margin-left:auto}.timeline-row{min-height:55px}.phase strong{font-size:.96rem}.phase span{color:var(--muted);font-size:.87rem;display:inline-block}.rail{height:16px;position:relative;border-bottom:1px solid #dbe4e2;background:repeating-linear-gradient(90deg,#dce5e2 0 1px,transparent 1px 8.3333%)}.rail b{position:absolute;left:var(--left);width:var(--width);top:5px;height:7px;border-radius:3px;background:var(--teal)}.rail b.historic{background:repeating-linear-gradient(135deg,#706656 0 2px,#faf7f0 2px 4px);border:1px solid #8b7d67}.rail b.instant{width:10px;height:10px;top:3px;transform:translateX(-50%) rotate(45deg);border-radius:1px}.dates{font-size:.85rem;color:var(--muted);margin-top:2px}.timeline-note{font-size:.93rem;color:var(--muted);margin-top:14px}.ledger{overflow:hidden}.tools{padding:12px 16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.tools fieldset{padding:0;margin:0;border:0;display:flex;flex-wrap:wrap;gap:4px}.tools button,.download{font:inherit;font-size:.9rem;line-height:1.5;border-radius:4px;padding:5px 11px}.tools button{background:transparent;border:1px solid transparent;color:var(--muted);cursor:pointer}.tools button[aria-pressed=true]{background:var(--pale);border-color:#a4c7ba;color:#114f40}.download{border:1px solid #8ba9a1;text-decoration:none}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:860px}th,td{text-align:left;vertical-align:top;padding:12px 13px;border-bottom:1px solid #e0e6e3}th{background:#f0f4f2;font-size:.88rem;color:#365353}td{font-size:.93rem}td:nth-child(2){width:24%}td:nth-child(3){width:16%}td:nth-child(4){width:12%}td:nth-child(5){width:22%}td:last-child{white-space:nowrap}summary{cursor:pointer;color:#174e52}details p{font-size:.9rem;color:var(--muted);margin-top:9px}tr:target{background:#fff2cb}.end{margin:22px 0 35px;color:var(--muted);font-size:.9rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:740px){.hero{grid-template-columns:1fr;padding:28px 0;gap:18px}.hero aside{display:flex;gap:12px;align-items:center}.mast{flex-wrap:wrap;gap:7px}nav{gap:13px}.cards{grid-template-columns:1fr}.card{padding:12px 16px 0}.card h3{margin-top:7px}.amount{font-size:1.75rem}.chiptype{margin-bottom:7px}.section-head{flex-wrap:wrap;gap:2px}.timeline{padding:12px}.axis,.timeline-row{grid-template-columns:minmax(80px,28%) 1fr;gap:8px}.phase span{display:block}.dates{font-size:.8rem}.site-title{gap:5px}.site-title .eid{margin-left:0}.tools{padding:10px}.tools button{padding:5px 8px}.timeline-row{padding:5px 0}.dates .eid{white-space:nowrap}.hero time{font-size:1rem}}
+</style>
+</head>
+<body><header><div class="wrap"><div class="mast"><a class="brand" href="#top"><i aria-hidden="true"></i>AnthropicAIDC</a><nav aria-label="页面导航"><a href="#chips">芯片快照</a><a href="#campus">园区时间线</a><a href="#ledger">证据表</a></nav></div>
+<div class="hero" id="top"><div><h1>Anthropic 算力披露观察</h1><p>从芯片在用数量到园区分期交付，按公开资料追踪每一项披露。</p></div><aside><small>资料截止</small><time>@@cutoff@@</time></aside></div></div></header>
+<main><section id="chips"><div class="section-head"><h2>芯片使用快照与计划上限</h2><span>颗数 / 公开披露</span></div><p class="caption">Rainier 统计单个集群，AWS 客户口径覆盖 Anthropic 的在用芯片。两者的重叠规模未知；Google 公布的是扩容计划上限。</p><div class="cards">@@chips@@</div></section>
+<section id="campus"><div class="section-head"><h2>园区合同与交付时间线</h2><span>容量 / 关键 IT 负载</span></div><p class="caption">Barber Lake 条带表示预计交付窗口，斜纹标出旧期限所在月。Riot 条带两端分别是首块和整期的目标起租日，菱形表示两者同日。下列合同文件未点名终端实验室。</p><div class="timeline"><div class="axis"><span>目标年份</span><div class="ticks">@@axis@@</div></div>@@barber@@@@riot@@</div><p class="timeline-note">Riot 的合同规模已包含三个分期。第二期横跨两个自然年，逐块容量和实际起租日期尚待披露。</p></section>
+<section id="ledger"><div class="section-head"><h2>公开披露证据表</h2><span id="counter" aria-live="polite">@@count@@ 条记录</span></div><p class="caption">展开对象名称可查看统计边界和裁定依据。云容量目标保留公告中的 GW 单位；CSV 空值表示该项缺少披露或不适用。</p>
+<div class="ledger"><div class="tools"><fieldset aria-label="按指标筛选"><legend class="sr">按指标筛选</legend><button type="button" aria-pressed="true" data-filter="全部">全部</button><button type="button" aria-pressed="false" data-filter="芯片">芯片颗数</button><button type="button" aria-pressed="false" data-filter="云容量">云容量</button><button type="button" aria-pressed="false" data-filter="园区">园区合同与交期</button></fieldset><a class="download" href="claims.csv" download>下载完整 CSV</a></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可横向滚动的证据表"><table><thead><tr><th scope="col">证据编号</th><th scope="col">对象与口径</th><th scope="col">数值或窗口</th><th scope="col">展示类别</th><th scope="col">观察期或目标期</th><th scope="col">披露与来源</th></tr></thead><tbody>@@table@@</tbody></table></div></div>
+<p class="end">@@count@@ 条原始裁定记录来自 @@sources@@ 份一手资料。Barber Lake 的合同变更另附扩容公告。核对日期为 @@checked@@。</p></section></main>
+<script>
+const records = [...document.querySelectorAll('tbody tr')];
+const buttons = [...document.querySelectorAll('[data-filter]')];
+function filter(group) {
+  let visible = 0;
+  for (const row of records) {
+    row.hidden = group !== '全部' && row.dataset.group !== group;
+    if (!row.hidden) visible++;
+  }
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === group));
+  document.getElementById('counter').textContent = visible + ' 条记录';
+}
+for (const button of buttons) button.addEventListener('click', () => filter(button.dataset.filter));
+function showRecord(hash) {
+  const row = document.getElementById(hash.slice(1));
+  if (!row || !row.matches('tbody tr')) return;
+  if (row.hidden) filter('全部');
+  row.querySelector('details').open = true;
+  row.scrollIntoView({block: 'center'});
+}
+document.addEventListener('click', event => {
+  const anchor = event.target.closest('a[href^="#EV-"]');
+  if (anchor) showRecord(anchor.hash);
+});
+window.addEventListener('hashchange', () => showRecord(location.hash));
+showRecord(location.hash);
+</script></body></html>
