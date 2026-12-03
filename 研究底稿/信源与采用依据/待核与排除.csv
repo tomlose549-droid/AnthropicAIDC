@@ -1,0 +1,10 @@
+﻿对象,指标,信源ID,处理理由,底稿定位
+SpaceX 扩约、2029–2030续期,芯片/容量,H02 H03 H04,甲·模型输入 C1/C2；乙·表2 Colossus 1/2,终期客户颗数、C2专属MW和2029年末存续未证。只采用2026–2028早期合约颗数与C1的MW。
+早期 TPU、早期多云 Hopper、MI355X,芯片/容量,G01 H02 H35,乙·表1 D6:D7、D15,有使用关系，缺客户量化依据或无法与较晚披露去重。乙的15万、8万、2万颗不单列。
+Lake Mariner、Barber Lake、Abernathy TPU,芯片,G13 G19 SEMI G01,乙·表3 D11；表2 G11:G12、G15,三个园区折算43.68万颗可能属于百万颗框架，全部不另加。
+Lake Mariner 客户 MW,容量,G13 G30,甲·项目台账 LAKE；乙·表2 G15,租约含其他客户，Fluidstack租约未坐实客户全额，保留在未映射余额内。
+CoreWeave、Lambda、Beacon Point、Theseus、其他候选园区,芯片/容量,H02 H08 R01,甲·项目台账 LAM、CW；乙·表2、表5,服务关系、投资金额或园区建设不足以分配客户年度份额；不按合同金额反推数量。
+"Bitdeer Tydal Campus (Trøndelag, Norway)",芯片/容量,园区25,乙·表2 G25,保留候选。乙表规模涉及预计交付；客户年末分期、关键IT边界或与设备池映射未完整核实。
+"DigiCo SYD1 (Ultimo, Sydney, NSW, Australia)",芯片/容量,园区27,乙·表2 G27,保留候选。乙表规模涉及预计交付；客户年末分期、关键IT边界或与设备池映射未完整核实。
+"EverWind Tupper Campus (Richmond, Nova Scotia, Canada)",芯片/容量,园区28,乙·表2 G28,保留候选。乙表规模涉及预计交付；客户年末分期、关键IT边界或与设备池映射未完整核实。
+"Zerra DC Western Downs (Kogan, QLD, Australia)",芯片/容量,园区58,乙·表2 G58,保留候选。乙表规模涉及预计交付；客户年末分期、关键IT边界或与设备池映射未完整核实。
