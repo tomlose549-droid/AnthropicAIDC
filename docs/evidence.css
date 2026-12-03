@@ -1,5 +1,11 @@
 .stock-chart {position:relative; margin:1rem 0}
 .stock-chart img {margin:0; width:100%; display:block}
+#h200-annual table th, #h200-models table th {border-top:0}
+#h200-annual blockquote {margin:.4em 0 .8em; padding-left:10px; border-left:3px solid #75a398; overflow-wrap:anywhere}
+@media(max-width:650px) {
+  #h200-annual, #h200-models {overflow-x:auto}
+  .eq-chart {min-width:600px}
+}
 .segment {position:absolute; display:block; padding:0; margin:0; background:transparent; border:0; cursor:pointer}
 .segment:is(:focus-visible,[aria-expanded=true]) {outline:2px solid #173441; outline-offset:-1px; box-shadow:inset 0 0 0 3px white}
 .chart-hint {font-size:.9rem}

@@ -95,7 +95,17 @@
     if (active !== trigger) {
       if (active) active.setAttribute("aria-expanded", "false");
       active = trigger;
-      render(trigger.dataset.group);
+      if (trigger.dataset.proof) {
+        heading.textContent = trigger.getAttribute("aria-label");
+        body.replaceChildren(document.getElementById(trigger.dataset.proof).content.cloneNode(true));
+        for (const a of body.querySelectorAll("a")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        body.scrollTop = 0;
+      } else {
+        render(trigger.dataset.group);
+      }
     }
     pinned = pin || pinned;
     trigger.setAttribute("aria-expanded", "true");
@@ -127,7 +137,7 @@
       }
     }
   }
-  for (const trigger of document.querySelectorAll("[data-group]")) {
+  for (const trigger of document.querySelectorAll("[data-group],[data-proof]")) {
     trigger.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(trigger, false); });
     trigger.addEventListener("pointerleave", leave);
     trigger.addEventListener("click", e => {
@@ -142,7 +152,7 @@
   close.addEventListener("click", () => hide(true));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && active) hide(true); });
   document.addEventListener("pointerdown", e => {
-    if (active && !panel.contains(e.target) && !e.target.closest("[data-group]")) hide();
+    if (active && !panel.contains(e.target) && !e.target.closest("[data-group],[data-proof]")) hide();
   });
   window.addEventListener("resize", position);
   window.addEventListener("scroll", position, {passive: true});

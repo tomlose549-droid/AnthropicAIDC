@@ -1,0 +1,221 @@
+{
+  "as_of": "2026-12-04",
+  "specs": [
+    {
+      "id": "H200",
+      "name": "H200 SXM",
+      "tflops": 990,
+      "precision": "FP16",
+      "title": "Lenovo · ThinkSystem NVIDIA H200 141GB GPUs",
+      "url": "https://lenovopress.lenovo.com/lp1944-nvidia-h200-141gb-gpu",
+      "quote": "FP16 Tensor Core | 990 / 1,979 teraFLOPS*",
+      "note": "表 2，SXM 列；前值为稠密，采用 990 作为分母。"
+    },
+    {
+      "id": "T2",
+      "name": "Trainium2",
+      "tflops": 667,
+      "precision": "FP16",
+      "title": "AWS Neuron · Trainium2 Architecture",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.33.0/about-neuron/arch/neuron-hardware/trainium2.html",
+      "quote": "667 BF16/FP16/TF32 TFLOPS",
+      "note": "单颗合计，另列 sparse 档。"
+    },
+    {
+      "id": "T3",
+      "name": "Trainium3",
+      "tflops": 671,
+      "precision": "FP16",
+      "title": "AWS Neuron · Trainium3 Architecture",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.28.1/about-neuron/arch/neuron-hardware/trainium3.html",
+      "quote": "671 BF16/FP16/TF32 TFLOPS",
+      "note": "单颗合计，另列 sparse 档。"
+    },
+    {
+      "id": "H100",
+      "name": "H100 SXM",
+      "tflops": 989,
+      "precision": "FP16",
+      "title": "NVIDIA NeMo AutoModel · YAML Configuration",
+      "url": "https://docs.nvidia.com/nemo/automodel/get-started/configuration",
+      "quote": "an H100 SXM uses 989 TFLOPs/s for BF16 or FP16",
+      "note": "采用 NeMo 的单颗稠密参考值。"
+    },
+    {
+      "id": "GB200",
+      "name": "GB200 中的单颗 GPU",
+      "tflops": 2500,
+      "precision": "FP16",
+      "title": "NVIDIA · GB200 NVL72",
+      "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+      "quote": "Dense is one-half sparse spec shown.",
+      "note": "整架 72 颗 GPU，FP16 稀疏值 360 PFLOPS，360 × 1,000 ÷ 2 ÷ 72。"
+    },
+    {
+      "id": "GB300",
+      "name": "GB300 中的单颗 GPU",
+      "tflops": 2500,
+      "precision": "FP16",
+      "title": "NVIDIA · GR00T 2 Technical Report",
+      "url": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf#page=128",
+      "quote": "approximately 2.5 PFLOPS of dense BF16/FP16 Tensor Core compute",
+      "note": "Blackwell Ultra 每颗约 2.5 PFLOPS，换算为 2,500 TFLOPS。"
+    },
+    {
+      "id": "R",
+      "name": "Rubin（NVL72 单 GPU）",
+      "tflops": 4000,
+      "precision": "FP16",
+      "title": "NVIDIA · Vera Rubin NVL72",
+      "url": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/",
+      "quote": "FP16/BF16³ | 288 PFLOPS | 8 PFLOPS | 4 PFLOPS",
+      "note": "单颗 Rubin 一列为 4 PFLOPS，脚注 3 指稠密。"
+    },
+    {
+      "id": "MI",
+      "name": "Instinct MI455X",
+      "tflops": 5000,
+      "precision": "FP16",
+      "title": "AMD · Instinct MI455X GPUs",
+      "url": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html",
+      "quote": "Peak Matrix FP16 Performance: 5 PFLOPs",
+      "note": "单颗稠密矩阵峰值；同页另列向量 315 TFLOPS 和稀疏矩阵 10.1 PFLOPS。"
+    },
+    {
+      "id": "I7",
+      "name": "TPU7x（Ironwood）",
+      "tflops": 2307,
+      "precision": "BF16",
+      "title": "Google Cloud · TPU7x (Ironwood)",
+      "url": "https://docs.cloud.google.com/tpu/docs/tpu7x",
+      "quote": "Peak compute per chip (BF16) (TFLOPs)",
+      "note": "TPU7x 列为每颗 2,307 TFLOPS；情景暂按 BF16＝FP16。"
+    },
+    {
+      "id": "8T",
+      "name": "TPU 8t",
+      "tflops": 996,
+      "precision": "BF16",
+      "title": "JAX · TPU Hardware Reference",
+      "url": "https://docs.jax.dev/en/latest/pallas/tpu/hardware.html",
+      "quote": "all specs listed in the table below are per TensorCore",
+      "note": "8T 行，BF16 单核 996 TFLOPS × 每颗 1 核；情景暂按 BF16＝FP16。"
+    },
+    {
+      "id": "8I",
+      "name": "TPU 8i",
+      "tflops": 1100,
+      "precision": "BF16",
+      "title": "JAX · TPU Hardware Reference",
+      "url": "https://docs.jax.dev/en/latest/pallas/tpu/hardware.html",
+      "quote": "all specs listed in the table below are per TensorCore",
+      "note": "8I 行，BF16 单核 550 TFLOPS × 每颗 2 核；情景暂按 BF16＝FP16。"
+    }
+  ],
+  "refs": {
+    "JPM": {
+      "title": "J.P. Morgan Asset Management · Eye on the Market",
+      "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=59",
+      "quote": "29.2% GB300 GPUs, 9.2% GB200 GPUs, 15.4% H200 GPUs and 46.2% H100 GPUs"
+    },
+    "GEN8": {
+      "title": "Google · Two chips for the agentic era",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/",
+      "quote": "two distinct, purpose-built architectures for training and inference: TPU 8t and TPU 8i."
+    },
+    "AMD": {
+      "title": "AMD · AMD and Anthropic Announce Strategic Partnership",
+      "url": "https://newsroom.amd.com/news/amd-anthropic-strategic-partnership/",
+      "quote": "Anthropic will deploy AMD Helios rackscale solutions featuring AMD Instinct™ MI455X GPUs"
+    },
+    "IRON": {
+      "title": "Anthropic · Expanding our use of Google Cloud TPUs and Services",
+      "url": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
+      "quote": "including our seventh generation TPU, Ironwood."
+    }
+  },
+  "rules": [
+    {
+      "batch": "Trainium2 基础批次",
+      "strict": "T2",
+      "low": "T2",
+      "high": "T2",
+      "note": "客户已披露使用 Trainium2，年末留用与数量沿用底稿。",
+      "refs": []
+    },
+    {
+      "batch": "新增 Trainium 混合批次",
+      "strict": null,
+      "low": "T2",
+      "high": "T3",
+      "note": "2026 披露 Trainium2 与 Trainium3，配比未知。低、高端分别全取一型；以后年度假设该组合延续。",
+      "refs": []
+    },
+    {
+      "batch": "2026 TPU 扩容批次",
+      "strict": null,
+      "low": "I7",
+      "high": "I7",
+      "note": "百万颗扩容公告提及 Ironwood，未逐批确认；情景假设该批全部为 TPU7x，并暂按 BF16＝FP16。",
+      "refs": [
+        "IRON"
+      ]
+    },
+    {
+      "batch": "新一代 TPU 框架",
+      "strict": null,
+      "low": "8T",
+      "high": "8I",
+      "note": "合同只称下一代 TPU。以 Google 已发布的第八代 8t、8i 做两端敏感性假设；暂按 BF16＝FP16。实际部署也可能采用其他代际。",
+      "refs": [
+        "GEN8"
+      ]
+    },
+    {
+      "batch": "Azure GPU 批次",
+      "strict": null,
+      "low": "GB200",
+      "high": "R",
+      "note": "合同列 Grace Blackwell 和 Vera Rubin，未知逐年配比。两端分别假设全为 GB200 中的 GPU 或 Rubin GPU。",
+      "refs": []
+    },
+    {
+      "batch": "Colossus 1+2 早期合约",
+      "strict": null,
+      "low": {
+        "GB300": 29.2,
+        "GB200": 9.2,
+        "H200": 15.4,
+        "H100": 46.2
+      },
+      "high": {
+        "GB300": 29.2,
+        "GB200": 9.2,
+        "H200": 15.4,
+        "H100": 46.2
+      },
+      "note": "两园区沿用早期合约物理数量。采用摩根大通研究的四型号配比，H100、H200 暂取 SXM 版；各年比例延续是情景假设。",
+      "refs": [
+        "JPM"
+      ]
+    },
+    {
+      "batch": "Helios MI455X 首批",
+      "strict": "MI",
+      "low": "MI",
+      "high": "MI",
+      "note": "合作公告明确 MI455X；各年数量仍为底稿的 D 级分期估算。",
+      "refs": [
+        "AMD"
+      ]
+    },
+    {
+      "batch": "Monarch 专属 Rubin 批次",
+      "strict": "R",
+      "low": "R",
+      "high": "R",
+      "note": "租约披露部署 Vera Rubin NVL72，单颗按 Rubin GPU；交付和数量依底稿估算。",
+      "refs": []
+    }
+  ]
+}

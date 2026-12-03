@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 from stock_report import DISPLAY_UNITS, YearEndStock, display_value, stock_number
+from h200_report import H200Report
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +37,8 @@ excluded_path = EVIDENCE / "待核与排除.csv"
 stock = YearEndStock(read_csv(ledger_path),read_csv(index_path))
 excerpt_path = EVIDENCE / "原文摘录" / "采用批次引文.json"
 excerpts = json.loads(excerpt_path.read_text(encoding="utf-8"))
+h200_path = EVIDENCE / "H200折算" / "规格与批次映射.json"
+h200 = H200Report(h200_path, stock, excerpts)
 for row in stock.rows:
     for key in row["信源ID"].split():
         passages = excerpts[key]["passages"]
@@ -151,6 +154,7 @@ def report(image_dir):
         '<p>A 直接核实，需有对应年末、客户与单位的披露。B 较强依据，允许有限的年末延续推断。C 有据测算，依赖分期或换算。D 情景推测，含较强的兑现、分配或远期续用假设。某级合计为零表示该年没有采用该等级的记录。等级针对具体年份和指标，同一项目的颗数与 MW 可以不同级。</p>',
         '<p>底稿　'+link('逐年采用明细',url(ledger_path))+' · '+link('信源索引',url(index_path))+' · '+link('待核与排除',url(excluded_path))+'。明细中甲指 '+link('ChatGPT 基线',url(next((BASE/'01_基线').glob('*v3_1.xlsx'))))+'，乙指 '+link('Gemini 基线',url(next((BASE/'01_基线').glob('*v3.xlsx'))))+'。原始工作簿记录估算参数；外部链接支持合同或项目事实。</p>')
     section('chips','年末可用芯片（万颗）',*stock.section("芯片",figure,table,link))
+    h200.render(section,table,link,IMG,image_dir,url(h200_path))
     section('capacity','年末园区与云端可用容量（IT MW）',
         '<p>具名场址优先列示。为防止场地与设备合同重叠，六个可能承载框架设备的园区全额冲减未映射 TPU 容量，再计余额。这是最大重叠假设，各站的实际芯片归属仍待核实。AWS、Azure NVIDIA、SpaceX、Nscale 及 AMD 首批分别按所列客户批次估计。功率边界或排期依赖假设的行已降级。</p>',
         *stock.section("容量",figure,table,link))
@@ -205,7 +209,7 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}
 """
 title="Anthropic 芯片与算力中心"
 intro=f'2025–2030 年末存量研究 · 工作簿截止 {cutoff} · 证据复核至 2026-12-03'
-nav=' '.join(f'<a href="#{k}">{v}</a>' for k,v in [('observed','年末总览'),('chips','芯片规模'),('capacity','园区容量'),('allocation','专项核查'),('timeline','交付时间线'),('sources','证据表')])
+nav=' '.join(f'<a href="#{k}">{v}</a>' for k,v in [('observed','年末总览'),('chips','芯片规模'),('h200-models','单颗 H200 折算'),('h200-annual','年度 H200 等效'),('capacity','园区容量'),('allocation','专项核查'),('timeline','交付时间线'),('sources','证据表')])
 page=f'<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{style}</style></head><body><header><div class="wrap"><span class="brand">AnthropicAIDC</span><h1>{title}</h1><p>{intro}</p></div></header><nav aria-label="图表导航"><div class="wrap">{nav}</div></nav><main>{report('figures')}</main></body></html>'
 sources = {key: {**excerpt, "publisher": stock.sources[key]["发布方"],
                  "indexedUrl": stock.sources[key]["URL"],
