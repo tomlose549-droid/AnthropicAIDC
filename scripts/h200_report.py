@@ -35,6 +35,7 @@ class H200Report:
             if r["指标"] != "芯片":
                 continue
             rule = self.rules[r["批次"]]
+            rule = rule | rule.get("by_year", {}).get(r["年末"], {})
             values = {}
             for mode in ("strict", "low", "high"):
                 choice = rule[mode]

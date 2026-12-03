@@ -113,6 +113,26 @@
     }
   ],
   "refs": {
+    "AZGB300": {
+      "title": "NVIDIA · Claude Meets Blackwell Ultra（2026-06-29）",
+      "url": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
+      "quote": "hosted on Microsoft Azure and running on NVIDIA GB300 Blackwell Ultra GPUs"
+    },
+    "FOUNDRY": {
+      "title": "Anthropic · Claude in Microsoft Foundry is now generally available",
+      "url": "https://claude.com/blog/claude-in-microsoft-foundry",
+      "quote": "Claude now available in Microsoft Foundry running on NVIDIA GB300 GPUs"
+    },
+    "TR4": {
+      "title": "Anthropic · Anthropic and Amazon expand compute collaboration",
+      "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+      "quote": "The commitment spans Graviton and Trainium2 through Trainium4 chips"
+    },
+    "IRONDEPLOY": {
+      "title": "Google Cloud · Ironwood TPUs and new Axion-based VMs for your AI workloads",
+      "url": "https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads",
+      "quote": "Ironwood’s improvements in both inference performance and training scalability will help us scale efficiently"
+    },
     "JPM": {
       "title": "J.P. Morgan Asset Management · Eye on the Market",
       "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=59",
@@ -148,8 +168,8 @@
       "strict": null,
       "low": "T2",
       "high": "T3",
-      "note": "2026 披露 Trainium2 与 Trainium3，配比未知。低、高端分别全取一型；以后年度假设该组合延续。",
-      "refs": []
+      "note": "2026 年按 Trainium2、Trainium3 两个端点测算，32 万颗源于 400 IT MW 的分期和 1.25 kW/颗假设。2027 年起仅测试延用两代的情景，长期协议还覆盖 Trainium4，其逐年份额待核。",
+      "refs": ["TR4"]
     },
     {
       "batch": "2026 TPU 扩容批次",
@@ -158,7 +178,7 @@
       "high": "I7",
       "note": "百万颗扩容公告提及 Ironwood，未逐批确认；情景假设该批全部为 TPU7x，并暂按 BF16＝FP16。",
       "refs": [
-        "IRON"
+        "IRON", "IRONDEPLOY"
       ]
     },
     {
@@ -176,8 +196,16 @@
       "strict": null,
       "low": "GB200",
       "high": "R",
-      "note": "合同列 Grace Blackwell 和 Vera Rubin，未知逐年配比。两端分别假设全为 GB200 中的 GPU 或 Rubin GPU。",
-      "refs": []
+      "note": "远期合同列 Grace Blackwell 和 Vera Rubin，逐年配比待核。固定底稿实物颗数，以 GB200、Rubin 对比型号影响；按固定 IT MW 建模时须另按各型号系统功率重算颗数。",
+      "refs": [],
+      "by_year": {
+        "2026": {
+          "low": "GB300",
+          "high": "GB300",
+          "note": "2026 年 6 月，NVIDIA 与 Anthropic 确认 Azure 上的 Claude 已使用 GB300。情景将底稿估计的 10 万颗全部映射为 GB300；公告未披露数量。200 IT MW 和 2 kW/颗为模型参数。",
+          "refs": ["AZGB300", "FOUNDRY"]
+        }
+      }
     },
     {
       "batch": "Colossus 1+2 早期合约",
