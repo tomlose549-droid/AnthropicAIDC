@@ -4,7 +4,7 @@
   const heading = document.getElementById("source-heading");
   const body = panel.querySelector(".panel-body");
   const close = panel.querySelector(".close-panel");
-  const format = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 3});
+  const format = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 4});
   const grades = {A: "直接核实", B: "较强依据", C: "有据测算", D: "情景推测"};
   let active = null;
   let pinned = false;
@@ -119,7 +119,7 @@
         button.type = "button";
         button.className = "grade-value";
         button.dataset.group = key;
-        button.setAttribute("aria-label", key + " · " + cell.textContent + "，查看证据");
+        button.setAttribute("aria-label", key + " · " + cell.textContent + " " + groups[key][0].unit + "，查看证据");
         button.setAttribute("aria-haspopup", "dialog");
         button.setAttribute("aria-controls", panel.id);
         button.setAttribute("aria-expanded", "false");

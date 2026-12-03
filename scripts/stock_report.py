@@ -7,6 +7,16 @@ from math import ceil
 GRADES = {"A": ("直接核实", "#234979"), "B": ("较强依据", "#168577"),
           "C": ("有据测算", "#e4ae3a"), "D": ("情景推测", "#8266a8")}
 
+DISPLAY_UNITS = {"芯片": "万颗", "容量": "IT MW"}
+
+def display_value(metric, raw):
+    value = Decimal(raw)
+    return value / 10000 if metric == "芯片" else value
+
+def stock_number(metric, raw):
+    value = format(display_value(metric, raw), ",f")
+    return value.rstrip("0").rstrip(".") if "." in value else value
+
 class YearEndStock:
     def __init__(self, rows, sources):
         self.rows = rows
@@ -19,6 +29,8 @@ class YearEndStock:
             key = (row["指标"], int(row["年末"]), row["路线"], row["批次"])
             grade = row["等级"]
             amount = Decimal(row["采用值"])
+            assert row["单位"] == {"芯片":"颗", "容量":"IT MW"}[key[0]]
+            assert key[0] != "芯片" or amount == amount.to_integral_value()
             assert key not in seen and grade in GRADES and amount>0
             assert all(self.sources[k]["URL"].startswith("http") for k in row["信源ID"].split())
             seen.add(key)
@@ -31,14 +43,13 @@ class YearEndStock:
         image=image_module.new("RGB",(1480,650),"white")
         self.segments[metric] = []
         draw=draw_module.Draw(image)
-        scale = 10000 if metric=="芯片" else 1
-        unit = "万颗" if metric=="芯片" else "IT MW"
+        unit = DISPLAY_UNITS[metric]
         text(draw,(54,51),f"年末可用{metric} · 按采用值的证据等级",38)
         for n,(g,(label,color)) in enumerate(GRADES.items()):
             x=57+n*330
             draw.rectangle((x,98,x+22,120),fill=color)
             text(draw,(x+35,110),f"{g}  {label}",23)
-        totals=[float(sum(self.split(metric,y)))/scale for y in self.years]
+        totals=[float(display_value(metric,sum(self.split(metric,y)))) for y in self.years]
         step=250 if metric=="芯片" else 4000
         ceiling=ceil(max(totals)/step)*step
         left,right,top,bottom=140,1420,200,535
@@ -53,42 +64,42 @@ class YearEndStock:
             total=0
             for val,(grade,(_,color)) in zip(self.split(metric,year),GRADES.items()):
                 if val:
-                    upper=total+float(val)/scale
+                    upper=total+float(display_value(metric,val))
                     draw.rectangle((x-44,ypos(upper),x+44,ypos(total)),fill=color)
                     self.segments[metric].append((year, grade, val,
                         (x-44)/image.width, ypos(upper)/image.height,
                         88/image.width, (ypos(total)-ypos(upper))/image.height))
                     total=upper
-            label=f"{total:,.2f}".rstrip("0").rstrip(".")
+            label=stock_number(metric,sum(self.split(metric,year)))
             text(draw,(x,ypos(total)-9),label,21,anchor="mb")
             text(draw,(x,bottom+33),year,22,anchor="mm")
         text(draw,(54,611),"柱顶为已纳入批次的综合估计。图下可核对精确值、批次和信源。",21)
         image.save(path)
 
-    def section(self, metric, figure, table, fmt, link):
-        unit="颗" if metric=="芯片" else "IT MW"
+    def section(self, metric, figure, table, link):
+        unit=DISPLAY_UNITS[metric]
         prefix="chips" if metric=="芯片" else "capacity"
-        headers=["年末",*[f"{g} {v[0]}" for g,v in GRADES.items()],"A+B","合计"]
+        headers=["年末",*[f"{g} {v[0]}" for g,v in GRADES.items()],"A+B",f"合计（{unit}）"]
         summary=[]
         details=[]
         families=[]
         for y in self.years:
             anchor=f"{prefix}-{y}"
             vals=self.split(metric,y)
-            summary.append([link(y,"#"+anchor),*[fmt(float(v)) for v in [*vals,sum(vals[:2]),sum(vals)]]])
+            summary.append([link(y,"#"+anchor),*[stock_number(metric,v) for v in [*vals,sum(vals[:2]),sum(vals)]]])
             rows=[r for r in self.rows if int(r["年末"])==y and r["指标"]==metric]
             body=[]
             for r in rows:
                 cites=" · ".join(link(k,self.sources[k]["URL"]) for k in r["信源ID"].split())
-                body.append([escape(r["批次"]),r["等级"],fmt(float(r["采用值"])),escape(r["采用与去重理由"]),escape(r["底稿定位"]),cites])
+                body.append([escape(r["批次"]),r["等级"],stock_number(metric,r["采用值"]),escape(r["采用与去重理由"]),escape(r["底稿定位"]),cites])
             details.append(f'<details id="{anchor}"><summary>{y} 年 · {len(rows)} 个采用批次</summary>'+table(["项目 / 批次","等级",unit,"采用及去重依据","原表位置","出处"],body)+'</details>')
             if metric=="芯片":
                 vals_by_family=[]
                 for family in ("AWS","Google","NVIDIA","AMD"):
                     counts=[int(r["采用值"]) for r in rows if r["路线"]==family]
-                    vals_by_family.append(fmt(sum(counts)) if counts else "未计入")
+                    vals_by_family.append(stock_number(metric,sum(counts)) if counts else "未计入")
                 families.append([y,*vals_by_family])
         blocks=[figure(prefix+".png",f"{metric}年度四色堆叠柱图，数值见下表"),table(headers,summary)]
         if families:
-            blocks+=["<h3>各芯片家族（颗）</h3>",table(["年末","AWS Trainium","Google TPU","NVIDIA GPU","AMD GPU"],families)]
+            blocks+=["<h3>各芯片家族（万颗）</h3>",table(["年末","AWS Trainium","Google TPU","NVIDIA GPU","AMD GPU"],families)]
         return blocks+["<h3>逐年采用明细与信源</h3>",*details]

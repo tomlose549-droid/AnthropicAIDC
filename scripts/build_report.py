@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-from stock_report import YearEndStock
+from stock_report import DISPLAY_UNITS, YearEndStock, display_value, stock_number
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -137,8 +137,8 @@ def report(image_dir):
             return img
         buttons = []
         for year,grade,val,x,y,w,h in stock.segments[metric]:
-            unit = "颗" if metric=="芯片" else "IT MW"
-            label = f"{year} 年{metric} · {grade} 类 · {fmt(float(val))} {unit}，查看证据"
+            unit = DISPLAY_UNITS[metric]
+            label = f"{year} 年{metric} · {grade} 类 · {stock_number(metric,val)} {unit}，查看证据"
             pos = f"left:{x:.6%};top:{y:.6%};width:{w:.6%};height:{h:.6%}"
             buttons.append(f'<button class="segment" type="button" data-group="{metric}/{year}/{grade}" style="{pos}" aria-label="{esc(label)}" aria-haspopup="dialog" aria-expanded="false" aria-controls="source-panel"></button>')
         return ('<p class="chart-hint">悬停查看原文，点击色段或表中分级数值可固定浮框。'+link("仓库原文摘录",url(excerpt_path))+'</p>'
@@ -146,29 +146,29 @@ def report(image_dir):
     def section(id,title,*blocks):
         sections.append('<section id="'+id+'">\n<h2>'+title+'</h2>\n'+'\n'.join(blocks)+'\n</section>')
     section('observed','年末可用存量 · 综合估计',
-        '<p>每年 12 月 31 日可供 Anthropic 使用的物理芯片与客户额定关键 IT 容量。2025 年为回溯估计，2026–2030 年包含交付与续用假设。总量只覆盖可纳入的批次，缺少依据的项目列在待核清单。</p>',
-        table(["年末","物理芯片（颗）","额定容量（IT MW）"],[[y,*[fmt(float(sum(stock.split(m,y)))) for m in ("芯片","容量")]] for y in years]),
+        '<p>每年 12 月 31 日可供 Anthropic 使用的物理芯片按万颗列示（1 万颗 = 10,000 颗）；客户额定关键 IT 容量按兆瓦列示（IT MW）。2025 年为回溯估计，2026–2030 年包含交付与续用假设。总量只覆盖可纳入的批次，缺少依据的项目列在待核清单。</p>',
+        table(["年末","物理芯片（万颗）","额定容量（IT MW）"],[[y,*[stock_number(m,sum(stock.split(m,y))) for m in ("芯片","容量")]] for y in years]),
         '<p>A 直接核实，需有对应年末、客户与单位的披露。B 较强依据，允许有限的年末延续推断。C 有据测算，依赖分期或换算。D 情景推测，含较强的兑现、分配或远期续用假设。某级合计为零表示该年没有采用该等级的记录。等级针对具体年份和指标，同一项目的颗数与 MW 可以不同级。</p>',
         '<p>底稿　'+link('逐年采用明细',url(ledger_path))+' · '+link('信源索引',url(index_path))+' · '+link('待核与排除',url(excluded_path))+'。明细中甲指 '+link('ChatGPT 基线',url(next((BASE/'01_基线').glob('*v3_1.xlsx'))))+'，乙指 '+link('Gemini 基线',url(next((BASE/'01_基线').glob('*v3.xlsx'))))+'。原始工作簿记录估算参数；外部链接支持合同或项目事实。</p>')
-    section('chips','年末可用芯片（颗）',*stock.section("芯片",figure,table,fmt,link))
+    section('chips','年末可用芯片（万颗）',*stock.section("芯片",figure,table,link))
     section('capacity','年末园区与云端可用容量（IT MW）',
         '<p>具名场址优先列示。为防止场地与设备合同重叠，六个可能承载框架设备的园区全额冲减未映射 TPU 容量，再计余额。这是最大重叠假设，各站的实际芯片归属仍待核实。AWS、Azure NVIDIA、SpaceX、Nscale 及 AMD 首批分别按所列客户批次估计。功率边界或排期依赖假设的行已降级。</p>',
-        *stock.section("容量",figure,table,fmt,link))
+        *stock.section("容量",figure,table,link))
     section('allocation','Google TPU 与 SpaceX 的交付核查',
         '<h3>Google TPU · 三个园区能否另外计入？</h3>',
-        table(["园区","原底稿的 2026 年假设","客户与交付证据"],[
-            ["Abernathy","168 MW",link("得州登记",tx)+"列 Anthropic 为使用方，登记生效于 2026-01-20。未列 TPU 批次或验收容量。"],
-            ["Barber Lake","168 MW",link("得州登记",tx)+"列 Anthropic 为使用方，登记生效于 2025-11-07。"+link("Cipher 租约修订",sec+"1819989/000181998926000043/cifr-20260924.htm")+"显示逐厅交付预计跨 2026Q4 至 2027Q1。"],
-            ["Lake Mariner","210 MW",link("业主三季报材料",lake)+"列 Fluidstack 合同 378 MW，另有 Core42。"+link("Ars 的实地调查","https://arstechnica.com/ai/2026/09/the-ai-data-center-boom-is-causing-new-accountability-problems/")+"支持 Anthropic 与该址有关，逐厅份额与设备序列待证。"]]),
+        table(["园区","原底稿的 2026 年容量假设（IT MW）","客户与交付证据"],[
+            ["Abernathy","168",link("得州登记",tx)+"列 Anthropic 为使用方，登记生效于 2026-01-20。未列 TPU 批次或验收容量。"],
+            ["Barber Lake","168",link("得州登记",tx)+"列 Anthropic 为使用方，登记生效于 2025-11-07。"+link("Cipher 租约修订",sec+"1819989/000181998926000043/cifr-20260924.htm")+"显示逐厅交付预计跨 2026Q4 至 2027Q1。"],
+            ["Lake Mariner","210",link("业主三季报材料",lake)+"列 Fluidstack 合同 378 MW，另有 Core42。"+link("Ars 的实地调查","https://arstechnica.com/ai/2026/09/the-ai-data-center-boom-is-causing-new-accountability-problems/")+"支持 Anthropic 与该址有关，逐厅份额与设备序列待证。"]]),
         '<p>'+link("Google Cloud 公告","https://www.googlecloudpresscorner.com/2025-10-23-Anthropic-to-Expand-Use-of-Google-Cloud-TPUs-and-Services")+'给出的上限为 100 万颗。'+link("SemiAnalysis 的原始研究","https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the")+'估计约 60 万颗走云租用、40 万颗走直接采购。'+link("Anthropic 招股书",filing)+'确认直接租赁的 TPU 部分已上线，未把批次对应到上述三个园区。研究判断为存在实质重叠风险，重叠颗数待证。</p>',
-        '<p>三园区合计 546 MW 按乙表的 1.25 kW/颗折合 436,800 颗。综合主图采用最大重叠假设，这部分不另外计入。若三批均独立且足额交付，2026 年芯片柱会增加 436,800 颗。</p>',
+        '<p>三园区合计 546 IT MW，按乙表假设的 1.25 kW/颗换算，即 546 × 1,000 ÷ 1.25 ÷ 10,000 = 43.68 万颗。综合主图采用最大重叠假设，这部分不另外计入。若三批均独立且足额交付，2026 年芯片柱会增加 43.68 万颗。</p>',
         '<h3>SpaceX · 客户协议与交付时间</h3>',
         table(["披露","可核实的规模或日期","研究采用"],[
-            [link("Anthropic · 5 月 6 日",c1),"Colossus 1 超过 22 万颗 NVIDIA GPU、超过 300 MW，预计一个月内开放。","一号园区协议规模。"],
+            [link("Anthropic · 5 月 6 日",c1),"Colossus 1 超过 22 万颗 NVIDIA GPU、超过 300 MW（公告未限定为关键 IT 负载），预计一个月内开放。","一号园区协议规模。"],
             [link("SpaceX · 6 月招股书",space),"两园区早期协议约 32.5 万颗 GPU，5–6 月逐步提供容量。","已涵盖一号园区，不再另加 22 万颗。"],
-            [link("SpaceX · 三季度业绩",sec+"1181412/000162828026066482/spaceexplorationtechnologi.htm"),"9 月 30 日公司铭牌算力达 1.7 GW。","涉及多个客户与自用，无法分配给 Anthropic。"],
+            [link("SpaceX · 三季度业绩",sec+"1181412/000162828026066482/spaceexplorationtechnologi.htm"),"9 月 30 日公司铭牌算力达 1.7 GW（1,700 MW，供应商铭牌口径）。","涉及多个客户与自用，无法分配给 Anthropic。"],
             [link("Anthropic · 11 月最终招股书",filing),"5–10 月签订及修订数份协议。全部交付后约 31 亿美元/月，预计 12 月达到。","扩约后实际颗数和最终交付日待证。综合存量仅采用早期协议量并按年末延续条件分级。"]]),
-        '<p>2025 年末还有独立的规模参照。'+link("Epoch AI 方法说明","https://epoch.ai/data/ai-chip-users-documentation/methodology")+'引述竞争方 OpenAI 对 Anthropic 的约 1.4 GW 估计，并讨论其不确定性。其功率边界及覆盖范围与本表不同，仅供对照。</p>')
+        '<p>2025 年末还有独立的规模参照。'+link("Epoch AI 方法说明","https://epoch.ai/data/ai-chip-users-documentation/methodology")+'引述竞争方 OpenAI 对 Anthropic 的约 1.4 GW（1,400 MW）的估计，并讨论其不确定性。其功率边界及覆盖范围与本表不同，仅供对照。</p>')
     ids=["EV-C0","EV-B1","EV-R1","EV-R2","EV-R3"]
     section('timeline','园区交付时间线',
         '<h3>主图 · 已发生的项目进展</h3>',
@@ -176,12 +176,12 @@ def report(image_dir):
         table(["披露期与项目","已发生的里程碑","可核实范围"],progress_facts),
         '<h3>情景图 · 合同列示的目标窗口</h3>',
         figure('timeline.png','Barber Lake 和 Corsicana 的预计窗口，具体日期与单位见下表。'),
-        table(["项目","记录口径","披露窗口","一手来源"],[[esc(by_id[k]["对象"]),"预计逐厅交付" if k=="EV-B1" else "原交付期限" if k=="EV-C0" else f'{by_id[k]["原文数值"]} MW · 目标起租',esc(by_id[k]["观察期或目标期"]),source(by_id[k])] for k in ids]),
-        '<p>Barber Lake 初始合同 168 MW，追加 39 MW 后合计 207 MW 关键 IT。Riot 三期 400、200、310 MW 合计 910 MW，第二期跨年。'+link("Riot 季报",riot)+'已点名 Anthropic。</p>',
+        table(["项目","记录口径","披露窗口","一手来源"],[[esc(by_id[k]["对象"]),"预计逐厅交付" if k=="EV-B1" else "原交付期限" if k=="EV-C0" else f'{by_id[k]["原文数值"]} IT MW · 目标起租',esc(by_id[k]["观察期或目标期"]),source(by_id[k])] for k in ids]),
+        '<p>按关键 IT 负载计，Barber Lake 初始合同 168 MW，追加 39 MW 后合计 207 MW。Riot 三期 400、200、310 MW 合计 910 MW，第二期跨年。'+link("Riot 季报",riot)+'已点名 Anthropic。</p>',
         '<p>合同依据　'+source(by_id["EV-C1"])+' · '+link("Barber Lake 追加合同",by_id["EV-C1"]["补注来源"])+' · '+source(by_id["EV-R0"])+'</p>')
     section('sources','实绩记录与出处',
         '<p>时点数量保留“接近”“至少”“超过”等限定词。相同集群的多次披露、集群与客户总体均有重叠可能。</p>',
-        table(["观察年度","披露日期","对象","已证实的状态或数量","证据"],[[r["发生或观察年度"],r["披露日期"],esc(r["项目或协议"]),esc(r["事实状态"]+(" · "+r["数量限定"].split("（")[0]+" "+fmt(int(r["原文数值"]))+" "+r["单位"] if r["原文数值"] else "")),source(r)] for r in events]),
+        table(["观察年度","披露日期","对象","已证实的状态或数量","证据"],[[r["发生或观察年度"],r["披露日期"],esc(r["项目或协议"]),esc(r["事实状态"]+(" · "+r["数量限定"].split("（")[0]+" "+(stock_number("芯片",r["原文数值"])+" 万颗" if r["单位"]=="颗" else fmt(int(r["原文数值"]))+" "+r["单位"]) if r["原文数值"] else "")),source(r)] for r in events]),
         '<p>第五步的 '+link("逐条披露口径",url(CLAIMS))+' 与第六步的 '+link("校核意见",url(BASE/"06_年度实绩/第六步校核意见.md"))+' 保留了补注及待补证事项。</p>')
     sections.append('<p>制图方法参考　'+link("Kassis 等，Scientific Agent Skills（2026）","https://doi.org/10.48550/arXiv.2609.00065")+'</p>')
     return '\n\n'.join(sections)
@@ -216,7 +216,7 @@ groups = {}
 for row in stock.rows:
     key = "/".join(row[column] for column in ("指标", "年末", "等级"))
     groups.setdefault(key, []).append({
-        "name": row["批次"], "value": float(row["采用值"]), "unit": row["单位"],
+        "name": row["批次"], "value": float(display_value(row["指标"], row["采用值"])), "unit": DISPLAY_UNITS[row["指标"]],
         "reason": row["采用与去重理由"], "cell": row["底稿定位"], "sources": row["信源ID"].split()})
 books = {prefix: url(next((BASE / "01_基线").glob(pattern)))
          for prefix, pattern in [("甲", "*v3_1.xlsx"), ("乙", "*v3.xlsx")]}

@@ -47,7 +47,7 @@ for y in years:
     both("AWS","Trainium2 基础批次",count,count*1.2/1000,
          "C" if y==2025 else "B" if y==2026 else "D","D",ref,
          "甲·模型输入 F123:G123；乙·表5 E14",
-         ("Rainier 年内近50万取代表值，假定年底仍供客户使用。" if y==2025 else "2026年客户超过100万取阈值，后续年假定留用。")+"系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。")
+         ("Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。" if y==2025 else "2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。")+"系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。")
     if y==2025:
         continue
     aws_row=[10,18,30,42,54][j-1]
@@ -85,14 +85,14 @@ for y in years:
     power("未映射框架","TPU 容量扣除具名园区后的余额",google_total-named,"D",
           " ".join(sorted({"G01","G03","SEMI"}|refs_for_net)),
           "乙·表2 G17；甲·模型输入 H93:K93；本年具名园区各行",
-          f"既有1250 MW（100万颗×1.25 kW）+ 新框架{gnext} MW − 具名园区{named:g} MW。最大重叠情景，只是去重预算，不证明列入的每座园区都装TPU。")
+          f"既有1,250 MW（100 万颗，每颗 1.25 kW，1,000 kW = 1 MW）+ 新框架{gnext} MW − 具名园区{named:g} MW。最大重叠情景，只是去重预算，不证明列入的每座园区都装TPU。")
     azrow=selected("Microsoft Azure 1GW",y)
     idx,az=azrow
     power("Azure","NVIDIA 云合同",az[6],"D","H05 H02",f"乙·表2 G{idx}","沿用分期200/600/1000 MW及留用假设；GW边界按IT解释，仅计一次。")
     # 首批200 MW按GB200，其余部分按相同的2 kW/颗系统功率。
-    chips("NVIDIA","Azure GPU 批次",round(az[6]*1000/2),"D","H05 H02",f"乙·表2 G{idx}；表5 E7:E8","当年采用的Azure关键IT MW×1000÷2 kW/颗。")
+    chips("NVIDIA","Azure GPU 批次",round(az[6]*1000/2),"D","H05 H02",f"乙·表2 G{idx}；表5 E7:E8","采用的关键 IT 容量（MW）× 1,000（kW/MW）÷ 2（kW/颗）得到颗数，再除以 10,000 得到万颗。")
     if y<=2028:
-        chips("NVIDIA","Colossus 1+2 早期合约",325000,"C" if y==2026 else "D","H03 H02","甲·原始信源 H03、H02；乙·表2 G13:G14","早期两园区约32.5万颗，2026假设爬坡完成，后续假设继续使用；替换单园区23万和扩约38万估算。")
+        chips("NVIDIA","Colossus 1+2 早期合约",325000,"C" if y==2026 else "D","H03 H02","甲·原始信源 H03、H02；乙·表2 G13:G14","早期两园区约32.5万颗，2026假设爬坡完成，后续假设继续使用；替换单园区 23 万颗和扩约 38 万颗的估算。")
         power("SpaceX","Colossus 1 客户份额",340,"C" if y==2026 else "D","H04 H02 H28","甲·模型输入 G53:I53；项目台账 C1","按甲表单园区340 IT MW估计；官方披露超过300 MW但未给出IT口径。二号园区份额未量化。")
     if y>=2027:
         mw=inputs["AMD1"][1][5+j]
@@ -100,7 +100,7 @@ for y in years:
         chips("AMD","Helios MI455X 首批",int(mw*1000*40//10440)*72,"D","H01 H02 H38","甲·芯片测算 E52/E68/E84/E100；模型输入 C7","按每10440 kW支持40架、每架72颗，先取整架数；外推参考机房配置。")
     mw=inputs["MON"][1][5+j]
     if mw:
-        both("NVIDIA","Monarch 专属 Rubin 批次",round(mw*1000/3),mw,"D","D","H06 H07",f"甲·模型输入 {chr(70+j)}43；乙·表5 E9","约460 MW指专属批次；采用甲的230/460排期。假设3 kW/颗；独立于Azure合约。")
+        both("NVIDIA","Monarch 专属 Rubin 批次",round(mw*1000/3),mw,"D","D","H06 H07",f"甲·模型输入 {chr(70+j)}43；乙·表5 E9","约460 MW指专属批次；采用甲的 230 MW / 460 MW 分期。假设3 kW/颗；独立于Azure合约。")
 reject("SpaceX 扩约、2029–2030续期","芯片/容量","H02 H03 H04","终期客户颗数、C2专属MW和2029年末存续未证。只采用2026–2028早期合约颗数与C1的MW。","甲·模型输入 C1/C2；乙·表2 Colossus 1/2")
 reject("早期 TPU、早期多云 Hopper、MI355X","芯片/容量","G01 H02 H35","有使用关系，缺客户量化依据或无法与较晚披露去重。乙的15万、8万、2万颗不单列。","乙·表1 D6:D7、D15")
 reject("Lake Mariner、Barber Lake、Abernathy TPU","芯片","G13 G19 SEMI G01","三个园区折算43.68万颗可能属于百万颗框架，全部不另加。","乙·表3 D11；表2 G11:G12、G15")
