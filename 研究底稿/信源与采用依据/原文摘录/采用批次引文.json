@@ -1,0 +1,310 @@
+{
+  "AWS01": {
+    "title": "Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute",
+    "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+    "passages": [
+      {
+        "text": "we currently use over one million Trainium2 chips",
+        "batches": [
+          "Trainium2 基础批次"
+        ]
+      },
+      {
+        "text": "nearly 1GW total of Trainium2 and Trainium3 capacity coming online by the end of 2026.",
+        "batches": [
+          "新增 Trainium 混合批次"
+        ]
+      }
+    ]
+  },
+  "AWS03": {
+    "title": "Amazon.com Announces Third Quarter Results",
+    "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/",
+    "passages": [
+      {
+        "text": "Launched Project Rainier, a massive AI compute cluster containing nearly 500,000 Trainium2 chips, to build and deploy Anthropic’s leading Claude AI models."
+      }
+    ]
+  },
+  "AWS05": {
+    "title": "AWS activates Project Rainier: One of the world’s largest AI compute clusters comes online",
+    "url": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
+    "passages": [
+      {
+        "text": "Project Rainier is now in use, featuring one of the world's largest AI compute clusters with nearly half a million Trainium2 chips."
+      }
+    ]
+  },
+  "AWSDEC": {
+    "title": "Amazon unveils Trainium3SR, a faster AI inference chip, plus new Trainium, Graviton, and Nitro advancements",
+    "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+    "passages": [
+      {
+        "text": "Anthropic's Claude models run on more than 1 million Trainium2 chips"
+      }
+    ]
+  },
+  "CIPHER": {
+    "title": "Barber Lake Lease Amendment",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000043/cifr-20260924.htm",
+    "passages": [
+      {
+        "text": "individual data halls now expected to be delivered between the fourth quarter of 2026 and the first quarter of 2027."
+      }
+    ]
+  },
+  "G01": {
+    "title": "Expanding our use of Google Cloud TPUs and Services",
+    "url": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
+    "passages": [
+      {
+        "text": "we plan to expand our use of Google Cloud technologies, including up to one million TPUs"
+      }
+    ]
+  },
+  "G02": {
+    "title": "Anthropic expands partnership with Google and Broadcom",
+    "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute",
+    "passages": [
+      {
+        "text": "multiple gigawatts of next-generation TPU capacity that we expect to come online starting in 2027."
+      }
+    ]
+  },
+  "G03": {
+    "title": "Higher usage limits and a SpaceX compute deal",
+    "url": "https://www.anthropic.com/news/higher-limits-spacex",
+    "passages": [
+      {
+        "text": "A 5 GW agreement with Google and Broadcom, which will begin coming online in 2027"
+      }
+    ]
+  },
+  "G04": {
+    "title": "Broadcom Form 8-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526144028/d87999d8k.htm",
+    "passages": [
+      {
+        "text": "approximately 3.5 gigawatts as part of the multiple gigawatts of next generation TPU-based AI compute capacity committed by Anthropic."
+      }
+    ]
+  },
+  "G08": {
+    "title": "Riot Platforms Q3 2026 Form 10-Q",
+    "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
+    "passages": [
+      {
+        "text": "The premises are expected to provide 910 MW of critical IT load capacity.",
+        "batches": [
+          "Corsicana",
+          "TPU 容量扣除具名园区后的余额"
+        ]
+      },
+      {
+        "text": "191 MW of critical IT load capacity and operations and maintenance services",
+        "batches": [
+          "Rockdale",
+          "TPU 容量扣除具名园区后的余额"
+        ]
+      }
+    ]
+  },
+  "G12": {
+    "title": "TeraWulf Form 8-K—Justified Google Credit Support",
+    "url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-069810/wulf-20261104.htm",
+    "passages": [
+      {
+        "text": "to provide Anthropic with approximately 401 MW of critical IT load for high-performance computing"
+      }
+    ]
+  },
+  "G13": {
+    "title": "TeraWulf Q3 2026 Investor Update",
+    "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026071306/terawulfq32026investorpr.htm",
+    "passages": [
+      {
+        "text": "401 MW JUSTIFIED PHASED DELIVERY Hawesville, KY | Critical IT leased to Anthropic Begins Q4 2027, extending into 1H 2028"
+      }
+    ]
+  },
+  "G15": {
+    "title": "Hut 8 Announces AI Infrastructure Partnership with Anthropic and Fluidstack",
+    "url": "https://canada.hut8.com/resources/press-releases/hut-8-announces-ai-infrastructure-partnership-with-anthropic-and-fluidstack",
+    "passages": [
+      {
+        "text": "Hut 8 and Fluidstack will develop an initial 245 MW of IT capacity, supported by 330 MW of utility capacity."
+      }
+    ]
+  },
+  "G19": {
+    "title": "Texas Comptroller—Registered Qualifying Large Data Center Projects",
+    "url": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
+    "passages": [
+      {
+        "text": "Cipher Barber Lake LLC Data Center | 11/07/2025 | Cipher Barber Lake LLC | LD910271-OW2 | Anthropic, PBC",
+        "batches": [
+          "Barber Lake",
+          "TPU 容量扣除具名园区后的余额"
+        ]
+      },
+      {
+        "text": "Fluidstack Abernathy Data Center | 01/20/2026 | FS AB LLC | LD921710-OW1 | Anthropic, PBC",
+        "batches": [
+          "Abernathy",
+          "TPU 容量扣除具名园区后的余额"
+        ]
+      }
+    ]
+  },
+  "G20": {
+    "title": "TeraWulf2025 Form10-K",
+    "url": "https://www.sec.gov/Archives/edgar/data/1083301/000108330126000031/wulf-20251231.htm",
+    "passages": [
+      {
+        "text": "a total gross capacity of 240 MW and a critical IT load of 168 MW, fully pre-leased to Fluidstack USA III"
+      }
+    ]
+  },
+  "G24": {
+    "title": "Cipher Mining Signs Additional 56 MW, 10-Year AI Hosting Agreement with Fluidstack",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex9901.htm",
+    "passages": [
+      {
+        "text": "Under the agreement, Cipher will deliver an additional 39 MW of critical IT load"
+      }
+    ]
+  },
+  "H01": {
+    "title": "AMD and Anthropic Announce Strategic Partnership to Deploy up to 2 Gigawatts of AMD Instinct MI450 Series GPUs",
+    "url": "https://newsroom.amd.com/news/amd-anthropic-strategic-partnership/",
+    "passages": [
+      {
+        "text": "with deployment of the first gigawatt beginning in the first half of 2027."
+      }
+    ]
+  },
+  "H02": {
+    "title": "Anthropic, PBC Form 424B4",
+    "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+    "passages": [
+      {
+        "text": "which we expect in December 2026",
+        "batches": [
+          "Colossus 1+2 早期合约",
+          "Colossus 1 客户份额"
+        ]
+      },
+      {
+        "text": "CSP hosting agreement with Google",
+        "batches": [
+          "2026 TPU 扩容批次"
+        ]
+      },
+      {
+        "text": "agreement with Microsoft",
+        "batches": [
+          "Azure GPU 批次",
+          "NVIDIA 云合同"
+        ]
+      },
+      {
+        "text": "initial tranche of compute capacity in calendar year 2027",
+        "batches": [
+          "Helios MI455X 首批",
+          "Helios 首批"
+        ]
+      }
+    ]
+  },
+  "H03": {
+    "title": "Space Exploration Technologies Corp. Form 424B4",
+    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+    "passages": [
+      {
+        "text": "access to compute capacity across COLOSSUS and COLOSSUS II. Compute capacity provided includes approximately 325,000 NVIDIA GPUs"
+      }
+    ]
+  },
+  "H04": {
+    "title": "Higher usage limits and a SpaceX compute deal",
+    "url": "https://www.anthropic.com/news/higher-limits-spacex",
+    "passages": [
+      {
+        "text": "more than 300 megawatts of new capacity (over 220,000 NVIDIA GPUs)"
+      }
+    ]
+  },
+  "H05": {
+    "title": "Microsoft, NVIDIA, and Anthropic announce strategic partnerships",
+    "url": "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships",
+    "passages": [
+      {
+        "text": "up to one gigawatt of compute capacity with NVIDIA Grace Blackwell and Vera Rubin systems."
+      }
+    ]
+  },
+  "H06": {
+    "title": "Nscale plc Form S-1/A",
+    "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526458722/ck0002110365-20261112.htm",
+    "passages": [
+      {
+        "text": "deploying NVIDIA Vera Rubin NVL72 GPUs across four tranches, each with a multi-year service term commencing on acceptance of the applicable tranche"
+      }
+    ]
+  },
+  "H07": {
+    "title": "Aker ASA Third Quarter Results 2026 Presentation",
+    "url": "https://storage.mfn.se/57b01035-9c9c-412a-a359-07ad0c1d9b34/aker-asa-3q-2026-presentation.pdf",
+    "passages": [
+      {
+        "text": "$44.6bn Anthropic contract (~460MW IT-load)"
+      }
+    ]
+  },
+  "H28": {
+    "title": "Colossus 1 | AI data centers",
+    "url": "https://epoch.ai/data/ai-data-centers/directory/colossus-1",
+    "passages": [
+      {
+        "text": "supported by 340 MW of IT power"
+      }
+    ]
+  },
+  "H38": {
+    "title": "AI Factory Reference Designs · Reference Design 121",
+    "url": "https://www.se.com/us/en/work/solutions/ai-factory/reference-designs/",
+    "passages": [
+      {
+        "text": "10.4 MW Greenfield / 6.2 MW Retrofit, AMD Instinct™ MI455X, AMD Helios Rack Scale Solution, 246 kW/rack, Tier III AI infrastructure."
+      }
+    ],
+    "location": "Reference Design 121 · AMD Helios；详细参数见底稿索引所列设计文件第 10 页"
+  },
+  "SEMI": {
+    "title": "Google TPUv7: The 900lb Gorilla In the Room",
+    "url": "https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the",
+    "passages": [
+      {
+        "text": "the 600k TPUs that is being rented with the remaining 400k TPU v7 chips being bought upfront by Anthropic."
+      }
+    ]
+  },
+  "SR2_05": {
+    "title": "Cipher Digital Q3 2026 Form 10-Q",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm",
+    "passages": [
+      {
+        "text": "individual data halls expected to be delivered between the fourth quarter of 2026 and the first quarter of 2027"
+      }
+    ]
+  },
+  "SR2_06": {
+    "title": "Cipher Digital Q3 2026 Earnings Call Transcript",
+    "url": "https://stockanalysis.com/stocks/cifr/transcripts/723634-q3-2026/",
+    "passages": [
+      {
+        "text": "we just delivered the RFS notice to Barber Lake for the first 51 MW of critical IT."
+      }
+    ]
+  }
+}

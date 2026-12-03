@@ -1,6 +1,7 @@
 """重建 GitHub 首页审阅版与GitHub Pages 展示页 docs/index.html。依赖 openpyxl、Pillow。"""
 import calendar
 import csv
+import json
 import os
 import re
 from datetime import date
@@ -33,6 +34,13 @@ ledger_path = EVIDENCE / "逐年采用明细.csv"
 index_path = EVIDENCE / "信源索引.csv"
 excluded_path = EVIDENCE / "待核与排除.csv"
 stock = YearEndStock(read_csv(ledger_path),read_csv(index_path))
+excerpt_path = EVIDENCE / "原文摘录" / "采用批次引文.json"
+excerpts = json.loads(excerpt_path.read_text(encoding="utf-8"))
+for row in stock.rows:
+    for key in row["信源ID"].split():
+        passages = excerpts[key]["passages"]
+        if not any(p["text"].strip() and ("batches" not in p or row["批次"] in p["batches"]) for p in passages):
+            raise ValueError(f"缺少批次原文：{key} / {row['批次']}")
 years = stock.years
 cutoff, = {row["资料截止日"] for row in events+claims}
 font_path = os.environ.get("REPORT_CJK_FONT") or next((str(p) for p in (
@@ -123,7 +131,18 @@ def report(image_dir):
     c1 = 'https://www.anthropic.com/news/higher-limits-spacex'
     def figure(filename,alt):
         path=f'{image_dir}/{filename}'
-        return f'<img src="{path}" alt="{esc(alt)}" width="100%">'
+        img = f'<img src="{path}" alt="{esc(alt)}" width="100%">'
+        metric = {"chips.png":"芯片", "capacity.png":"容量"}.get(filename)
+        if image_dir != 'figures' or not metric:
+            return img
+        buttons = []
+        for year,grade,val,x,y,w,h in stock.segments[metric]:
+            unit = "颗" if metric=="芯片" else "IT MW"
+            label = f"{year} 年{metric} · {grade} 类 · {fmt(float(val))} {unit}，查看证据"
+            pos = f"left:{x:.6%};top:{y:.6%};width:{w:.6%};height:{h:.6%}"
+            buttons.append(f'<button class="segment" type="button" data-group="{metric}/{year}/{grade}" style="{pos}" aria-label="{esc(label)}" aria-haspopup="dialog" aria-expanded="false" aria-controls="source-panel"></button>')
+        return ('<p class="chart-hint">悬停查看原文，点击色段或表中分级数值可固定浮框。'+link("仓库原文摘录",url(excerpt_path))+'</p>'
+                + '<div class="stock-chart">'+img+''.join(buttons)+'</div>')
     def section(id,title,*blocks):
         sections.append('<section id="'+id+'">\n<h2>'+title+'</h2>\n'+'\n'.join(blocks)+'\n</section>')
     section('observed','年末可用存量 · 综合估计',
@@ -188,6 +207,26 @@ title="Anthropic 芯片与算力中心"
 intro=f'2025–2030 年末存量研究 · 工作簿截止 {cutoff} · 证据复核至 2026-12-03'
 nav=' '.join(f'<a href="#{k}">{v}</a>' for k,v in [('observed','年末总览'),('chips','芯片规模'),('capacity','园区容量'),('allocation','专项核查'),('timeline','交付时间线'),('sources','证据表')])
 page=f'<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{style}</style></head><body><header><div class="wrap"><span class="brand">AnthropicAIDC</span><h1>{title}</h1><p>{intro}</p></div></header><nav aria-label="图表导航"><div class="wrap">{nav}</div></nav><main>{report('figures')}</main></body></html>'
+sources = {key: {**excerpt, "publisher": stock.sources[key]["发布方"],
+                 "indexedUrl": stock.sources[key]["URL"],
+                 "date": stock.sources[key]["日期"],
+                 "location": excerpt.get("location", stock.sources[key]["原文定位"])}
+           for key, excerpt in excerpts.items()}
+groups = {}
+for row in stock.rows:
+    key = "/".join(row[column] for column in ("指标", "年末", "等级"))
+    groups.setdefault(key, []).append({
+        "name": row["批次"], "value": float(row["采用值"]), "unit": row["单位"],
+        "reason": row["采用与去重理由"], "cell": row["底稿定位"], "sources": row["信源ID"].split()})
+books = {prefix: url(next((BASE / "01_基线").glob(pattern)))
+         for prefix, pattern in [("甲", "*v3_1.xlsx"), ("乙", "*v3.xlsx")]}
+payload = json.dumps({"groups": groups, "sources": sources, "books": books}, ensure_ascii=False).replace("<", "\\u003c")
+panel = ('<aside hidden id="source-panel" role="dialog" aria-labelledby="source-heading">'
+         '<div class="panel-head"><h3 id="source-heading"></h3><button type="button" class="close-panel" aria-label="关闭证据浮框">关闭</button></div>'
+         '<div class="panel-body"></div></aside>'
+         f'<script id="stock-evidence" type="application/json">{payload}</script>'
+         '<script defer src="evidence.js"></script>')
+page = page.replace("</head>", '<link rel="stylesheet" href="evidence.css"></head>').replace("</body>", panel+"</body>")
 (DOCS/"index.html").write_text(page,encoding="utf-8")
 # 首页采用 GitHub 可直接渲染的 HTML 子集；复用同一表格和图片。
 preview=report('docs/figures')

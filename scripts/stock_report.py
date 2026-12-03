@@ -13,6 +13,7 @@ class YearEndStock:
         self.sources = {r["信源ID"]:r for r in sources}
         self.years = sorted({int(r["年末"]) for r in rows})
         self.values = defaultdict(lambda: Decimal(0))
+        self.segments = {}
         seen = set()
         for row in rows:
             key = (row["指标"], int(row["年末"]), row["路线"], row["批次"])
@@ -28,6 +29,7 @@ class YearEndStock:
 
     def chart(self, metric, path, image_module, draw_module, text):
         image=image_module.new("RGB",(1480,650),"white")
+        self.segments[metric] = []
         draw=draw_module.Draw(image)
         scale = 10000 if metric=="芯片" else 1
         unit = "万颗" if metric=="芯片" else "IT MW"
@@ -49,10 +51,13 @@ class YearEndStock:
         for i,year in enumerate(self.years):
             x=left+(i+.5)*(right-left)/len(self.years)
             total=0
-            for val,(_,color) in zip(self.split(metric,year),GRADES.values()):
+            for val,(grade,(_,color)) in zip(self.split(metric,year),GRADES.items()):
                 if val:
                     upper=total+float(val)/scale
                     draw.rectangle((x-44,ypos(upper),x+44,ypos(total)),fill=color)
+                    self.segments[metric].append((year, grade, val,
+                        (x-44)/image.width, ypos(upper)/image.height,
+                        88/image.width, (ypos(total)-ypos(upper))/image.height))
                     total=upper
             label=f"{total:,.2f}".rstrip("0").rstrip(".")
             text(draw,(x,ypos(total)-9),label,21,anchor="mb")
