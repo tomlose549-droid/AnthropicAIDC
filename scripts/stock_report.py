@@ -1,6 +1,6 @@
 """年度图、表与明细共享同一批已采用记录。"""
 from collections import defaultdict
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 from math import ceil
 
@@ -13,7 +13,14 @@ def display_value(metric, raw):
     value = Decimal(raw)
     return value / 10000 if metric == "芯片" else value
 
-def stock_number(metric, raw):
+def report_number(value, places=1):
+    rounded = Decimal(str(value)).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+    return f"{rounded:,.{places}f}"
+
+
+def stock_number(metric, raw, places=None):
+    if places is not None:
+        return report_number(display_value(metric, raw), places)
     value = format(display_value(metric, raw), ",f")
     return value.rstrip("0").rstrip(".") if "." in value else value
 
@@ -58,7 +65,7 @@ class YearEndStock:
         for tick in range(0,ceiling+1,step):
             y=ypos(tick)
             draw.line((left,y,right,y),fill="#d3dfe3",width=2)
-            text(draw,(left-12,y),f"{tick:,}",20,anchor="rm")
+            text(draw,(left-12,y),report_number(tick),20,anchor="rm")
         for i,year in enumerate(self.years):
             x=left+(i+.5)*(right-left)/len(self.years)
             total=0
@@ -70,10 +77,10 @@ class YearEndStock:
                         (x-44)/image.width, ypos(upper)/image.height,
                         88/image.width, (ypos(total)-ypos(upper))/image.height))
                     total=upper
-            label=stock_number(metric,sum(self.split(metric,year)))
+            label=stock_number(metric,sum(self.split(metric,year)),places=1)
             text(draw,(x,ypos(total)-9),label,21,anchor="mb")
             text(draw,(x,bottom+33),year,22,anchor="mm")
-        text(draw,(54,611),"柱顶为已纳入批次的综合估计。图下可核对精确值、批次和信源。",21)
+        text(draw,(54,611),"柱顶为已纳入批次的综合估计。图下可核对批次和信源。",21)
         image.save(path)
 
     def section(self, metric, figure, table, link):
@@ -86,18 +93,18 @@ class YearEndStock:
         for y in self.years:
             anchor=f"{prefix}-{y}"
             vals=self.split(metric,y)
-            summary.append([link(y,"#"+anchor),*[stock_number(metric,v) for v in [*vals,sum(vals[:2]),sum(vals)]]])
+            summary.append([link(y,"#"+anchor),*[stock_number(metric,v,places=1) for v in [*vals,sum(vals[:2]),sum(vals)]]])
             rows=[r for r in self.rows if int(r["年末"])==y and r["指标"]==metric]
             body=[]
             for r in rows:
                 cites=" · ".join(link(k,self.sources[k]["URL"]) for k in r["信源ID"].split())
-                body.append([escape(r["批次"]),r["等级"],stock_number(metric,r["采用值"]),escape(r["采用与去重理由"]),escape(r["底稿定位"]),cites])
+                body.append([escape(r["批次"]),r["等级"],stock_number(metric,r["采用值"],places=1),escape(r["采用与去重理由"]),escape(r["底稿定位"]),cites])
             details.append(f'<details id="{anchor}"><summary>{y} 年 · {len(rows)} 个采用批次</summary>'+table(["项目 / 批次","等级",unit,"采用及去重依据","原表位置","出处"],body)+'</details>')
             if metric=="芯片":
                 vals_by_family=[]
                 for family in ("AWS","Google","NVIDIA","AMD"):
                     counts=[int(r["采用值"]) for r in rows if r["路线"]==family]
-                    vals_by_family.append(stock_number(metric,sum(counts)) if counts else "未计入")
+                    vals_by_family.append(stock_number(metric,sum(counts),places=1) if counts else "未计入")
                 families.append([y,*vals_by_family])
         blocks=[figure(prefix+".png",f"{metric}年度四色堆叠柱图，数值见下表"),table(headers,summary)]
         if families:

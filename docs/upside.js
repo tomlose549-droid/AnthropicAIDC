@@ -10,8 +10,8 @@
   const fields = ["aws", "space", "google", "awsMode", "spaceMode", "googleMode"];
   const defaults = Object.fromEntries(fields.map(name => [name, controls.namedItem(name).value]));
   const saved = {};
-  const format = new Intl.NumberFormat("zh-CN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-  const quantity = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 4});
+  const format = new Intl.NumberFormat("zh-CN", {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const rateFormat = new Intl.NumberFormat("zh-CN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const keys = ["aws", "space", "google"];
   const inputs = keys.map(key => controls.namedItem(key));
   const buttons = keys.map(key => form.querySelector('[data-upside-bar="' + key + '"]'));
@@ -38,9 +38,9 @@
     else inputs[0].removeAttribute("max");
     const units = ["万颗", "万颗", "IT GW"];
     const bounds = [
-      replacing ? "混合批次中档共 " + quantity.format(annual.awsPool) + " 万颗，替换量须与三代实际分配相符。" : "填入中档以外独立获得的四代数量。",
-      annual.spaceEarly ? "中档已包含早期合同 " + quantity.format(annual.spaceEarly) + " 万颗，填写其外的扩约量。" : "本年中档未预设早期合同续用。",
-      "按首个 5 GW 之外的项目计算。每 IT GW 的效率范围为 " + format.format(data.googleRates.low) + "–" + format.format(data.googleRates.high) + " 万颗等效。",
+      replacing ? "混合批次中档共 " + format.format(annual.awsPool) + " 万颗，替换量须与三代实际分配相符。" : "填入中档以外独立获得的四代数量。",
+      annual.spaceEarly ? "中档已包含早期合同 " + format.format(annual.spaceEarly) + " 万颗，填写其外的扩约量。" : "本年中档未预设早期合同续用。",
+      "按首个 5 GW 之外的项目计算。每 IT GW 的效率范围为 " + rateFormat.format(data.googleRates.low) + "–" + rateFormat.format(data.googleRates.high) + " 万颗等效。",
     ];
     const errors = [];
     const additions = inputs.map((input, index) => {
@@ -50,9 +50,9 @@
       const invalid = !pending && (!input.validity.valid || !Number.isFinite(amount) || amount > Number.MAX_SAFE_INTEGER);
       input.setAttribute("aria-invalid", String(invalid));
       if (invalid) errors.push(input.labels[0].textContent);
-      const counted = included[index] ? "已计入主图 " + quantity.format(included[index]) + " " + units[index] : "本批增量待披露";
+      const counted = included[index] ? "已计入主图 " + format.format(included[index]) + " " + units[index] : "本批增量待披露";
       notes[index].textContent = (invalid ? "请输入有效范围内的非负数量。 " : "") +
-        "每 " + units[index] + " 折 " + format.format(rates[index]) + " 万颗等效。 " + counted + "。 " + bounds[index];
+        "每 " + units[index] + " 折 " + rateFormat.format(rates[index]) + " 万颗等效。 " + counted + "。 " + bounds[index];
       return pending || invalid ? 0 : amount;
     });
 
@@ -69,7 +69,7 @@
     for (let tick = 0; tick <= 4; tick++) {
       const value = ceiling * tick / 4;
       chart.append(svg("line", {x1: 105, x2: 875, y1: y(value), y2: y(value), stroke: "#d3dfe3"}),
-        svg("text", {x: 94, y: y(value) + 5, "text-anchor": "end"}, quantity.format(value)));
+        svg("text", {x: 94, y: y(value) + 5, "text-anchor": "end"}, format.format(value)));
     }
     chart.append(svg("text", {x: 105, y: 28}, "万颗 H200 SXM 等效"));
 
@@ -98,7 +98,8 @@
         const hitSize = Math.max(y(start) - top, 22);
         Object.assign(button.style, {left: ((x - 44) / 9) + "%", top: ((top - 3) / 3) + "%",
           width: (88 / 9) + "%", height: (hitSize / 3) + "%"});
-        button.setAttribute("aria-label", names[index] + " · " + valueLabel + " 万颗等效，查看依据");
+        const evidenceValue = (delta && height ? "+" : "") + rateFormat.format(height);
+        button.setAttribute("aria-label", names[index] + " · " + evidenceValue + " 万颗等效，查看依据");
       }
       running = end;
     });

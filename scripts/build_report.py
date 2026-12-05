@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-from stock_report import DISPLAY_UNITS, YearEndStock, display_value, stock_number
+from stock_report import DISPLAY_UNITS, YearEndStock, display_value, report_number, stock_number
 from h200_report import H200Report
 from upside_report import upside_section
 from PIL import Image, ImageDraw, ImageFont
@@ -130,7 +130,6 @@ def table(headers, body):
     head=''.join('<th scope="col">'+esc(v)+'</th>' for v in headers)
     cells=''.join('<tr>'+''.join('<td>'+str(v)+'</td>' for v in row)+'</tr>\n' for row in body)
     return '<table><thead><tr>'+head+'</tr></thead><tbody>\n'+cells+'</tbody></table>'
-def fmt(v):return f'{v:,.1f}'.rstrip('0').rstrip('.') if isinstance(v,float) else f'{v:,}' if isinstance(v,int) else esc(v)
 
 def report(image_dir):
     sections=[]
@@ -160,8 +159,8 @@ def report(image_dir):
     section('observed','年末可用存量 · 中档',
         '<p>年末存量按 12 月 31 日计。芯片为万颗，等效算力为万颗 H200 SXM，容量为额定 IT MW。2025 年为回溯估计，2026–2030 年包含分期投产与留用假设。芯片与容量分别按可归属客户的披露覆盖，个别批次的颗数和 IT MW 覆盖范围不同。</p>',
         table(["年末","物理芯片（万颗）","H200 SXM（万颗等效）","额定容量（IT MW）"],[
-            [y,stock_number("芯片",sum(stock.split("芯片",y))),
-             f'{sum(h200.summary(y,"mid")[0].values()):,.2f}',stock_number("容量",sum(stock.split("容量",y)))]
+            [y,stock_number("芯片",sum(stock.split("芯片",y)),places=1),
+             report_number(sum(h200.summary(y,"mid")[0].values())),stock_number("容量",sum(stock.split("容量",y)),places=1)]
             for y in years]),
         '<p>A 直接核实，需有对应年末、客户与单位的披露。B 较强依据，允许有限的年末延续推断。C 有据测算，依赖分期或换算。D 情景推测，含较强的兑现、分配或远期续用假设。某级合计为零表示该年没有采用该等级的记录。等级针对具体年份和指标，同一项目的颗数与 MW 可以不同级。</p>',
         '<p>底稿　'+link('逐年采用明细',url(ledger_path))+' · '+link('信源索引',url(index_path))+' · '+link('待核与排除',url(excluded_path))+'。明细中甲指 '+link('ChatGPT 基线',url(next((BASE/'01_基线').glob('*v3_1.xlsx'))))+'，乙指 '+link('Gemini 基线',url(next((BASE/'01_基线').glob('*v3.xlsx'))))+'。原始工作簿记录估算参数；外部链接支持合同或项目事实。</p>')
@@ -175,9 +174,9 @@ def report(image_dir):
     section('allocation','Google TPU 与 SpaceX 的交付核查',
         '<h3>Google TPU · 三个园区能否另外计入？</h3>',
         table(["园区","原底稿的 2026 年容量假设（IT MW）","客户与交付证据"],[
-            ["Abernathy","168",link("得州登记",tx)+"列 Anthropic 为使用方，登记生效于 2026-01-20。未列 TPU 批次或验收容量。"],
-            ["Barber Lake","168",link("得州登记",tx)+"列 Anthropic 为使用方，登记生效于 2025-11-07。"+link("Cipher 租约修订",sec+"1819989/000181998926000043/cifr-20260924.htm")+"显示逐厅交付预计跨 2026Q4 至 2027Q1。"],
-            ["Lake Mariner","210",link("业主三季报材料",lake)+"列 Fluidstack 合同 378 MW，另有 Core42。"+link("Ars 的实地调查","https://arstechnica.com/ai/2026/09/the-ai-data-center-boom-is-causing-new-accountability-problems/")+"支持 Anthropic 与该址有关，逐厅份额与设备序列待证。"]]),
+            ["Abernathy",report_number(168),link("得州登记",tx)+"列 Anthropic 为使用方，登记生效于 2026-01-20。未列 TPU 批次或验收容量。"],
+            ["Barber Lake",report_number(168),link("得州登记",tx)+"列 Anthropic 为使用方，登记生效于 2025-11-07。"+link("Cipher 租约修订",sec+"1819989/000181998926000043/cifr-20260924.htm")+"显示逐厅交付预计跨 2026Q4 至 2027Q1。"],
+            ["Lake Mariner",report_number(210),link("业主三季报材料",lake)+"列 Fluidstack 合同 378 MW，另有 Core42。"+link("Ars 的实地调查","https://arstechnica.com/ai/2026/09/the-ai-data-center-boom-is-causing-new-accountability-problems/")+"支持 Anthropic 与该址有关，逐厅份额与设备序列待证。"]]),
         '<p>'+link("Google Cloud 公告","https://www.googlecloudpresscorner.com/2025-10-23-Anthropic-to-Expand-Use-of-Google-Cloud-TPUs-and-Services")+'给出的上限为 100 万颗。'+link("SemiAnalysis 的原始研究","https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the")+'估计约 60 万颗走云租用、40 万颗走直接采购。'+link("Anthropic 招股书",filing)+'确认直接租赁的 TPU 部分已上线，未把批次对应到上述三个园区。研究判断为存在实质重叠风险，重叠颗数待证。</p>',
         '<p>原底稿三园区合计 546 IT MW。若这些容量独立于已计框架、全数投产且装载 Ironwood，按中档采用的约 1.7 kW/颗，条件增量约为 32.12 万颗。由于客户份额和项目重叠待核，中档采用最大重叠假设。</p>',
         '<h3>SpaceX · 客户协议与交付时间</h3>',
@@ -194,12 +193,12 @@ def report(image_dir):
         table(["披露期与项目","已发生的里程碑","可核实范围"],progress_facts),
         '<h3>情景图 · 合同列示的目标窗口</h3>',
         figure('timeline.png','Barber Lake 和 Corsicana 的预计窗口，具体日期与单位见下表。'),
-        table(["项目","记录口径","披露窗口","一手来源"],[[esc(by_id[k]["对象"]),"预计逐厅交付" if k=="EV-B1" else "原交付期限" if k=="EV-C0" else f'{by_id[k]["原文数值"]} IT MW · 目标起租',esc(by_id[k]["观察期或目标期"]),source(by_id[k])] for k in ids]),
+        table(["项目","记录口径","披露窗口","一手来源"],[[esc(by_id[k]["对象"]),"预计逐厅交付" if k=="EV-B1" else "原交付期限" if k=="EV-C0" else f'{report_number(by_id[k]["原文数值"])} IT MW · 目标起租',esc(by_id[k]["观察期或目标期"]),source(by_id[k])] for k in ids]),
         '<p>按关键 IT 负载计，Barber Lake 初始合同 168 MW，追加 39 MW 后合计 207 MW。Riot 三期 400、200、310 MW 合计 910 MW，第二期跨年。'+link("Riot 季报",riot)+'已点名 Anthropic。</p>',
         '<p>合同依据　'+source(by_id["EV-C1"])+' · '+link("Barber Lake 追加合同",by_id["EV-C1"]["补注来源"])+' · '+source(by_id["EV-R0"])+'</p>')
     section('sources','实绩记录与出处',
         '<p>时点数量保留“接近”“至少”“超过”等限定词。相同集群的多次披露、集群与客户总体均有重叠可能。</p>',
-        table(["观察年度","披露日期","对象","已证实的状态或数量","证据"],[[r["发生或观察年度"],r["披露日期"],esc(r["项目或协议"]),esc(r["事实状态"]+(" · "+r["数量限定"].split("（")[0]+" "+(stock_number("芯片",r["原文数值"])+" 万颗" if r["单位"]=="颗" else fmt(int(r["原文数值"]))+" "+r["单位"]) if r["原文数值"] else "")),source(r)] for r in events]),
+        table(["观察年度","披露日期","对象","已证实的状态或数量","证据"],[[r["发生或观察年度"],r["披露日期"],esc(r["项目或协议"]),esc(r["事实状态"]+(" · "+r["数量限定"].split("（")[0]+" "+(stock_number("芯片",r["原文数值"],places=1)+" 万颗" if r["单位"]=="颗" else report_number(r["原文数值"])+" "+r["单位"]) if r["原文数值"] else "")),source(r)] for r in events]),
         '<p>第五步的 '+link("逐条披露口径",url(CLAIMS))+' 与第六步的 '+link("校核意见",url(BASE/"06_年度实绩/第六步校核意见.md"))+' 保留了补注及待补证事项。</p>')
     sections.append('<p>制图方法参考　'+link("Kassis 等，Scientific Agent Skills（2026）","https://doi.org/10.48550/arXiv.2609.00065")+'</p>')
     return '\n\n'.join(sections)

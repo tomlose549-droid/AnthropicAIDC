@@ -5,11 +5,7 @@ from html import escape
 import json
 from math import ceil
 
-from stock_report import GRADES, stock_number
-
-
-def number(value, places=2):
-    return f"{value:,.{places}f}"
+from stock_report import GRADES, report_number as number, stock_number
 
 
 def weights(choice):
@@ -124,7 +120,7 @@ class H200Report:
         for mode in ("low", "mid", "high"):
             count = stock_number("芯片",rule["counts"][mode])
             model = self.mix_text(rule[mode])
-            parts.append(f'<p>{MODES[mode]} · {model} · {count} 万颗 → {number(values[mode])} 万颗 H200 等效</p>')
+            parts.append(f'<p>{MODES[mode]} · {model} · {count} 万颗 → {number(values[mode],2)} 万颗 H200 等效</p>')
         parts.append(f'<p>年末数量依据 · {escape(row["采用与去重理由"])}（{escape(row["底稿定位"])}）</p>')
         for id_ in row["信源ID"].split():
             s = self.excerpts[id_]
@@ -182,7 +178,7 @@ class H200Report:
                        label(baseline+5,16,"H200 SXM = 1")]
             return chart(name,title,900,height,shapes,targets)
 
-        spec_table = [[s["name"],s["precision"],f'{s["tflops"]:,}',number(Decimal(s["tflops"])/self.base,3),
+        spec_table = [[s["name"],s["precision"],number(s["tflops"]),number(Decimal(s["tflops"])/self.base,3),
                        s["note"]+" "+link(s["title"],s["url"])] for s in self.specs.values()]
         section("h200-models","每颗芯片折合多少颗 H200 SXM",
                 '<p>单颗系数 = 每颗稠密矩阵峰值（TFLOPS）÷ 990。H200 SXM 取 1。等效量比较理论算力，实际吞吐还取决于内存、互联、软件和负载。悬停或点击色条可查看规格原文。</p>',
@@ -202,7 +198,7 @@ class H200Report:
             shapes.append(label(left,20,"万颗 H200 SXM 等效"))
             for tick in range(0,ceiling+1,step):
                 y = bottom-tick*scale
-                shapes += [rect(left,y,right-left,1,"#d3dfe3"),label(left-9,y+5,f"{tick:,.0f}","end")]
+                shapes += [rect(left,y,right-left,1,"#d3dfe3"),label(left-9,y+5,number(tick),"end")]
             for i,year in enumerate(years):
                 vals, _ = self.summary(year,mode)
                 x = left + (i+.5)*(right-left)/len(years)
@@ -215,7 +211,7 @@ class H200Report:
                     shapes.append(rect(x-24,y,48,h,GRADES[g][1]))
                     selected = [entry for entry in self.rows[year] if entry[2][mode] is not None and
                                 (entry[0]["等级"] if entry[1]["strict"] else "D")==g]
-                    targets.append((x-24,y,48,h,f"{year} 年 · {title} · {g} · {number(val)} 万颗 H200 等效",
+                    targets.append((x-24,y,48,h,f"{year} 年 · {title} · {g} · {number(val,2)} 万颗 H200 等效",
                                     ''.join(self.batch_evidence(entry,link) for entry in selected)))
                 shapes += [label(x,y-7,number(sum(vals.values())),"middle"),label(x,bottom+25,year,"middle")]
             return chart(filename,title,900,326,shapes,targets)
@@ -224,16 +220,16 @@ class H200Report:
         for year in years:
             strict, covered = self.summary(year,"strict")
             mid, count = self.summary(year,"mid")
-            totals.append([year,stock_number("芯片",count),stock_number("芯片",covered),stock_number("芯片",count-covered),
+            totals.append([year,stock_number("芯片",count,places=1),stock_number("芯片",covered,places=1),stock_number("芯片",count-covered,places=1),
                            number(100*Decimal(covered)/count,1)+"%",number(sum(strict.values())),
                            number(sum(mid.values()))])
             bands = [self.summary(year,mode) for mode in ("low", "mid", "high")]
             comparisons.append([year,*[number(sum(split.values())) for split, _ in bands],
-                                *[stock_number("芯片",n) for _, n in bands]])
+                                *[stock_number("芯片",n,places=1) for _, n in bands]])
             rows = []
             for row,rule,values in self.rows[year]:
                 evidence = self.batch_evidence((row,rule,values),link)
-                rows.append([escape(row["批次"]),row["等级"],stock_number("芯片",rule["counts"]["mid"]),
+                rows.append([escape(row["批次"]),row["等级"],stock_number("芯片",rule["counts"]["mid"],places=1),
                              number(values["strict"]) if values["strict"] is not None else "待折算",
                              number(values["low"]),number(values["mid"]),number(values["high"]),
                              '<details><summary>型号、计算与原文</summary>'+evidence+'</details>'])
