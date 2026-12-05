@@ -36,6 +36,9 @@ class H200Report:
                 continue
             rule = self.rules[r["批次"]]
             rule = rule | rule.get("by_year", {}).get(r["年末"], {})
+            physical = int(r["采用值"])
+            rule = {"scenario_chips": physical, **rule}
+            assert 0 < rule["scenario_chips"] <= physical
             values = {}
             for mode in ("strict", "low", "high"):
                 choice = rule[mode]
@@ -46,7 +49,8 @@ class H200Report:
                 if mode == "strict":
                     assert isinstance(choice, str) and self.specs[choice]["precision"] == "FP16"
                 peak = sum(w * self.specs[k]["tflops"] for k, w in mix.items())
-                values[mode] = Decimal(r["采用值"]) * peak / self.base / 10000
+                chips = physical if mode == "strict" else rule["scenario_chips"]
+                values[mode] = chips * peak / self.base / 10000
             assert values["low"] <= values["high"]
             if rule["strict"]:
                 assert values["low"] == values["high"] == values["strict"]
@@ -59,7 +63,7 @@ class H200Report:
             if values[mode] is not None:
                 grade = row["等级"] if rule["strict"] else "D"
                 vals[grade] += values[mode]
-                covered += int(row["采用值"])
+                covered += int(row["采用值"]) if mode == "strict" else rule["scenario_chips"]
         return vals, covered
 
     def mix_text(self, choice):
@@ -74,6 +78,7 @@ class H200Report:
         row, rule, values = record
         parts = [f'<h4>{escape(row["批次"])} · 实物 {stock_number("芯片",row["采用值"])} 万颗 · {row["等级"]} 级</h4>',
                  f'<p>{escape(rule["note"])}</p>']
+        parts.append(f'<p>情景采用实物量 · {stock_number("芯片",rule["scenario_chips"])} 万颗</p>')
         lo, hi = self.mix_text(rule["low"]), self.mix_text(rule["high"])
         parts.append(f'<p>情景型号：{lo}' + (f' 至 {hi}' if lo != hi else '') + '。</p>')
         parts.append('<p>严格折算：' + (number(values["strict"]) if values["strict"] is not None else '待折算') +
@@ -191,10 +196,10 @@ class H200Report:
             low, low_count = self.summary(year,"low")
             high, high_count = self.summary(year,"high")
             count = int(sum(self.stock.split("芯片",year)))
-            assert count == low_count == high_count
+            assert low_count == high_count <= count
             totals.append([year,stock_number("芯片",count),stock_number("芯片",covered),stock_number("芯片",count-covered),
                            number(100*Decimal(covered)/count,1)+"%",number(sum(strict.values())),
-                           number(sum(low.values())),number(sum(high.values()))])
+                           stock_number("芯片",low_count),number(sum(low.values())),number(sum(high.values()))])
             for mode_name, split in [("严格",strict),("情景低端",low),("情景高端",high)]:
                 grade_rows.append([year,mode_name,*[number(split[g]) for g in GRADES],number(sum(split.values()))])
             rows = []
@@ -211,10 +216,10 @@ class H200Report:
                 '<p>每年独立计算 12 月 31 日存量。各批次实物万颗 × 单颗系数，先求和再四舍五入。覆盖率按实物颗数计算。严格折算要求型号和 FP16 系数可核实，实物颗数仍沿用原底稿的证据等级。</p>',
                 '<p>'+legend+'</p><h3>主图 · 型号与 FP16 可核实的批次</h3>',
                 annual_chart(False),
-                '<h3>情景图 · 纳入型号假设与 BF16 代理</h3><p>每年一柱。实色到情景低端，斜纹延伸到高端，柱顶标高端。两端示意候选型号组合，均假设底稿列入的实物存量兑现。采用型号配比或 BF16 代理的部分归 D；区间只反映所选参数的变化。</p>',
+                '<h3>情景图 · 纳入型号假设与 BF16 代理</h3><p>2026 年采用中档，Google 百万颗框架按 60 万颗 Ironwood 计入。2027 年起沿用原模型的百万颗兑现假设，当年仍须核实新增交付与留用。实色到情景低端，斜纹延伸到高端，柱顶标高端。区间表示给定实物量下的型号差异，采用型号配比或 BF16 代理的部分归 D。</p>',
                 annual_chart(True),
                 table(["年末","实物总量（万颗）","严格已覆盖（万颗）","严格待折算（万颗）","严格覆盖率",
-                       "严格小计（万颗等效）","情景低端（万颗等效）","情景高端（万颗等效）"],totals),
+                       "严格小计（万颗等效）","情景实物量（万颗）","情景低端（万颗等效）","情景高端（万颗等效）"],totals),
                 '<details><summary>按 A、B、C、D 查看等效量（万颗）</summary>'+table(
                     ["年末","口径",*GRADES,"合计"],grade_rows)+'</details>',
                 '<h3>逐年复算</h3><p>下表三列等效值均以万颗 H200 SXM 计。展开批次可核对实物来源、型号映射与厂商规格。</p>',*details)

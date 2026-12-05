@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "specs": [
     {
       "id": "H200",
@@ -113,6 +113,16 @@
     }
   ],
   "refs": {
+    "AVGOQ3": {
+      "title": "Broadcom · Q3 FY2026 Earnings Call（管理层发言实录）",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/",
+      "quote": "the 1 gigawatt of Ironwood we are deploying in 2026"
+    },
+    "EPOCHGW": {
+      "title": "Epoch AI · AI chip owners documentation – Methodology",
+      "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
+      "quote": "roughly 600,000 TPUv7 chips, assuming approximately 1,700 watts of IT power per chip"
+    },
     "AZGB300": {
       "title": "NVIDIA · Claude Meets Blackwell Ultra（2026-06-29）",
       "url": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
@@ -177,6 +187,13 @@
       "low": "I7",
       "high": "I7",
       "note": "百万颗扩容公告提及 Ironwood，未逐批确认；情景假设该批全部为 TPU7x，并暂按 BF16＝FP16。",
+      "by_year": {
+        "2026": {
+          "scenario_chips": 600000,
+          "note": "2026 中档按博通披露的 1 GW 部署规模，假设为 IT 功率并采用约 1.7 kW/颗，约 58.8 万颗取整至 60 万颗，假设年底可用。百万颗为框架上限。按 Ironwood 每颗 2,307 BF16 TFLOPS 暂代 FP16。",
+          "refs": ["AVGOQ3", "EPOCHGW", "IRON", "IRONDEPLOY"]
+        }
+      },
       "refs": [
         "IRON", "IRONDEPLOY"
       ]
