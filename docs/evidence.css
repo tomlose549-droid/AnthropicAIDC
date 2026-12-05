@@ -2,9 +2,25 @@
 .stock-chart img {margin:0; width:100%; display:block}
 #h200-annual table th, #h200-models table th {border-top:0}
 #h200-annual blockquote {margin:.4em 0 .8em; padding-left:10px; border-left:3px solid #75a398; overflow-wrap:anywhere}
+.upside-toolbar {display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+#upside-form :is(input,select,button:not(.segment)) {font:inherit;color:var(--ink);background:#fff;border:1px solid #9fb6b6;border-radius:5px;padding:.32rem .55rem}
+#upside-form button:not(.segment) {cursor:pointer}
+#upside-form :is(input,select,button):focus-visible {outline:2px solid #11695c;outline-offset:2px}
+#upside-form input[aria-invalid=true] {border-color:#953f14}
+.upside-chart-window {overflow:auto}
+.upside-plot {min-width:600px;margin-bottom:0}
+.upside-plot svg {display:block;width:100%;font:16px "Microsoft YaHei",sans-serif;fill:var(--ink)}
+#upside-result {font-feature-settings:"tnum";font-weight:600;color:var(--ink)}
+.upside-inputs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.upside-inputs fieldset {border:1px solid var(--rule);border-radius:8px;min-width:0;margin:0;padding:.7rem}
+.upside-inputs legend {font-weight:600;padding:0 .3rem}
+.upside-inputs label,.upside-inputs small {display:block}
+.upside-inputs :is(input,select) {width:100%;margin-bottom:.55rem}
+.upside-inputs small {color:var(--muted)}
 @media(max-width:650px) {
   #h200-annual, #h200-models {overflow-x:auto}
   .eq-chart {min-width:600px}
+  .upside-inputs {grid-template-columns:1fr}
 }
 .segment {position:absolute; display:block; padding:0; margin:0; background:transparent; border:0; cursor:pointer}
 .segment:is(:focus-visible,[aria-expanded=true]) {outline:2px solid #173441; outline-offset:-1px; box-shadow:inset 0 0 0 3px white}

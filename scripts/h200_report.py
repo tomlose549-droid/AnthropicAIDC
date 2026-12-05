@@ -1,6 +1,6 @@
 """按原底稿的物理颗数折算稠密矩阵峰值，保留型号与精度假设。"""
 from collections import defaultdict
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 import json
 from math import ceil
@@ -20,6 +20,15 @@ def weights(choice):
     return result
 
 
+MID_IRONWOOD_MW = 1000
+TPU_POWER = {"low": Decimal("2.34"), "mid": Decimal("2.1125"), "high": Decimal("1.885")}
+MODES = {"strict": "严格", "low": "低档", "mid": "中档", "high": "高档"}
+
+
+def chips_from_mw(mw, kw):
+    return int((Decimal(mw) * 1000 / kw).to_integral_value(rounding=ROUND_HALF_UP))
+
+
 class H200Report:
     def __init__(self, path, stock, excerpts):
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -27,6 +36,8 @@ class H200Report:
         self.base = self.specs["H200"]["tflops"]
         assert self.base == 990
         self.refs = data["refs"]
+        self.as_of = data["as_of"]
+        self.upside_already_included = data["upside_already_included"]
         self.rules = {r["batch"]: r for r in data["rules"]}
         self.stock = stock
         self.excerpts = excerpts
@@ -36,11 +47,22 @@ class H200Report:
                 continue
             rule = self.rules[r["批次"]]
             rule = rule | rule.get("by_year", {}).get(r["年末"], {})
+            year = int(r["年末"])
             physical = int(r["采用值"])
-            rule = {"scenario_chips": physical, **rule}
-            assert 0 < rule["scenario_chips"] <= physical
+            rule["mid"] = rule["low"]
+            rule["counts"] = dict.fromkeys(MODES, physical)
+            if r["批次"] == "2026 TPU 扩容批次":
+                rule["counts"].update(low=340000, mid=600000, high=1000000)
+            elif r["批次"] == "新一代 TPU 框架":
+                for mode, power in TPU_POWER.items():
+                    mw = 2500 if year == 2027 and mode != "high" else 5000
+                    rule["counts"][mode] = chips_from_mw(mw, power)
+            elif r["批次"] == "Azure GPU 批次" and year >= 2027:
+                rule["counts"]["high"] = chips_from_mw(Decimal(physical) * 2 / 1000, 3)
+            elif r["批次"] == "新增 Trainium 混合批次":
+                rule["mid"] = {"T2": 50, "T3": 50}
             values = {}
-            for mode in ("strict", "low", "high"):
+            for mode in MODES:
                 choice = rule[mode]
                 if choice is None:
                     values[mode] = None
@@ -49,9 +71,8 @@ class H200Report:
                 if mode == "strict":
                     assert isinstance(choice, str) and self.specs[choice]["precision"] == "FP16"
                 peak = sum(w * self.specs[k]["tflops"] for k, w in mix.items())
-                chips = physical if mode == "strict" else rule["scenario_chips"]
-                values[mode] = chips * peak / self.base / 10000
-            assert values["low"] <= values["high"]
+                values[mode] = rule["counts"][mode] * peak / self.base / 10000
+            assert values["low"] <= values["mid"] <= values["high"]
             if rule["strict"]:
                 assert values["low"] == values["high"] == values["strict"]
             self.rows[int(r["年末"])].append((r, rule, values))
@@ -63,8 +84,30 @@ class H200Report:
             if values[mode] is not None:
                 grade = row["等级"] if rule["strict"] else "D"
                 vals[grade] += values[mode]
-                covered += int(row["采用值"]) if mode == "strict" else rule["scenario_chips"]
+                covered += rule["counts"][mode]
         return vals, covered
+
+    def middle_rows(self):
+        by_batch = {(row["年末"], row["批次"]): rule
+                    for entries in self.rows.values() for row, rule, _ in entries}
+        for row in self.stock.rows:
+            if row["指标"] == "芯片":
+                rule = by_batch[row["年末"], row["批次"]]
+                ids = " ".join(dict.fromkeys([*row["信源ID"].split(), *rule["refs"]]))
+                note = f'中档按 {self.mix_text(rule["mid"])} 折算。{rule["note"]}'
+                if row["批次"] == "新一代 TPU 框架":
+                    mw = 2500 if row["年末"] == "2027" else 5000
+                    note += f' 本年中档 {mw:,} IT MW ÷ 2.1125 kW/颗。'
+                yield {**row, "采用值": str(rule["counts"]["mid"]), "信源ID": ids,
+                       "采用与去重理由": note + " 原底稿记录：" + row["采用与去重理由"]}
+            elif row["批次"] == "TPU 容量扣除具名园区后的余额":
+                new_mw = 0 if row["年末"] == "2026" else 2500 if row["年末"] == "2027" else 5000
+                named = Decimal(1250 + new_mw) - Decimal(row["采用值"])
+                yield {**row, "采用值": str(Decimal(MID_IRONWOOD_MW + new_mw) - named),
+                       "信源ID": row["信源ID"] + " AVGOQ3 EPOCHGW" + (" AVGO8I" if new_mw else ""),
+                       "采用与去重理由": f"中档既有 Ironwood 约 {MID_IRONWOOD_MW:,} IT MW + 新框架 {new_mw:,} IT MW − 具名园区 {named:,} IT MW。按最大重叠扣除。60 万颗为按约 1.7 kW/颗换算后的规划取整。"}
+            else:
+                yield row
 
     def mix_text(self, choice):
         return " + ".join(self.specs[k]["name"] + (f" × {w * 100:g}%" if w != 1 else "")
@@ -76,13 +119,12 @@ class H200Report:
 
     def batch_evidence(self, record, link):
         row, rule, values = record
-        parts = [f'<h4>{escape(row["批次"])} · 实物 {stock_number("芯片",row["采用值"])} 万颗 · {row["等级"]} 级</h4>',
+        parts = [f'<h4>{escape(row["批次"])} · 中档实物 {stock_number("芯片",rule["counts"]["mid"])} 万颗 · {row["等级"]} 级</h4>',
                  f'<p>{escape(rule["note"])}</p>']
-        parts.append(f'<p>情景采用实物量 · {stock_number("芯片",rule["scenario_chips"])} 万颗</p>')
-        lo, hi = self.mix_text(rule["low"]), self.mix_text(rule["high"])
-        parts.append(f'<p>情景型号：{lo}' + (f' 至 {hi}' if lo != hi else '') + '。</p>')
-        parts.append('<p>严格折算：' + (number(values["strict"]) if values["strict"] is not None else '待折算') +
-                     '；情景：' + number(values["low"]) + ' 至 ' + number(values["high"]) + '（万颗 H200 等效）。</p>')
+        for mode in ("low", "mid", "high"):
+            count = stock_number("芯片",rule["counts"][mode])
+            model = self.mix_text(rule[mode])
+            parts.append(f'<p>{MODES[mode]} · {model} · {count} 万颗 → {number(values[mode])} 万颗 H200 等效</p>')
         parts.append(f'<p>年末数量依据 · {escape(row["采用与去重理由"])}（{escape(row["底稿定位"])}）</p>')
         for id_ in row["信源ID"].split():
             s = self.excerpts[id_]
@@ -90,7 +132,7 @@ class H200Report:
             parts.append(self.article({**s, "quote": relevant[0]["text"]}, link))
         for id_ in rule["refs"]:
             parts.append(self.article(self.refs[id_], link))
-        for id_ in dict.fromkeys([*weights(rule["low"]), *weights(rule["high"]), "H200"]):
+        for id_ in dict.fromkeys([*weights(rule["low"]), *weights(rule["mid"]), *weights(rule["high"]), "H200"]):
             s = self.specs[id_]
             parts.append(f'<p>{s["name"]} · {s["precision"]} {s["tflops"]:,} TFLOPS/颗。{s["note"]}</p>')
             parts.append(self.article(s, link))
@@ -145,26 +187,24 @@ class H200Report:
         section("h200-models","每颗芯片折合多少颗 H200 SXM",
                 '<p>单颗系数 = 每颗稠密矩阵峰值（TFLOPS）÷ 990。H200 SXM 取 1。等效量比较理论算力，实际吞吐还取决于内存、互联、软件和负载。悬停或点击色条可查看规格原文。</p>',
                 '<h3>主图 · 有 FP16 规格的型号</h3>',spec_chart("FP16","h200-factors","单颗 FP16 稠密折算系数"),
-                '<h3>情景图 · 仅有 BF16 规格的型号</h3><p>以下暂按 BF16 与 FP16 等同折算。</p>',
+                '<h3>情景图 · BF16 代理和推导系数</h3><p>以下暂按 BF16 与 FP16 等同折算。Trainium4 为厂商相对性能推导值。</p>',
                 spec_chart("BF16","h200-proxy","单颗 BF16 代理折算系数"),
                 table(["型号","规格精度","TFLOPS/颗","H200 等效颗/颗","采用口径与规格出处"],spec_table),
-                '<p>规格与批次映射复核于 2026-12-04。'+link("查看研究底稿和原文摘录",source_url)+'</p>')
+                f'<p>规格与批次映射复核于 {self.as_of}。'+link("查看研究底稿和原文摘录",source_url)+'</p>')
 
         years = self.stock.years
-        ceiling = max(200, ceil(max(sum(self.summary(y,"high")[0].values()) for y in years)/200)*200)
-        def annual_chart(scenario):
-            mode = "low" if scenario else "strict"
-            title = "年末情景折算区间" if scenario else "年末严格折算小计"
+        def annual_chart(mode, filename, title):
+            step = 250 if mode == "mid" else 60
+            ceiling = step * ceil(max(sum(self.summary(y,mode)[0].values()) for y in years)/step)
             shapes, targets = [], []
             left, top, bottom, right = 66, 44, 286, 877
             scale = (bottom-top)/ceiling
             shapes.append(label(left,20,"万颗 H200 SXM 等效"))
-            for i in range(6):
-                tick = ceiling*i/5
+            for tick in range(0,ceiling+1,step):
                 y = bottom-tick*scale
                 shapes += [rect(left,y,right-left,1,"#d3dfe3"),label(left-9,y+5,f"{tick:,.0f}","end")]
             for i,year in enumerate(years):
-                vals, covered = self.summary(year,mode)
+                vals, _ = self.summary(year,mode)
                 x = left + (i+.5)*(right-left)/len(years)
                 y = bottom
                 for g,val in vals.items():
@@ -177,49 +217,39 @@ class H200Report:
                                 (entry[0]["等级"] if entry[1]["strict"] else "D")==g]
                     targets.append((x-24,y,48,h,f"{year} 年 · {title} · {g} · {number(val)} 万颗 H200 等效",
                                     ''.join(self.batch_evidence(entry,link) for entry in selected)))
-                total = sum(vals.values())
-                upper = sum(self.summary(year,"high")[0].values()) if scenario else total
-                if upper > total:
-                    h = float(upper-total)*scale
-                    y -= h
-                    shapes.append(rect(x-24,y,48,h,"url(#hatch)"))
-                    targets.append((x-24,y,48,h,f"{year} 年 · 型号选择差额 · {number(upper-total)} 万颗 H200 等效",
-                                    ''.join(self.batch_evidence(e,link) for e in self.rows[year] if e[2]["low"]!=e[2]["high"])))
-                shapes += [label(x,y-7,number(upper),"middle"),label(x,bottom+25,year,"middle")]
-            if scenario:
-                shapes.insert(0,'<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f0eaf8"/><path d="M-1,1 l2,-2 M0,6 l6,-6 M5,7 l2,-2" stroke="#60487e"/></pattern></defs>')
-            return chart("h200-scenario" if scenario else "h200-strict",title,900,326,shapes,targets)
+                shapes += [label(x,y-7,number(sum(vals.values())),"middle"),label(x,bottom+25,year,"middle")]
+            return chart(filename,title,900,326,shapes,targets)
 
-        totals, grade_rows, details = [], [], []
+        totals, comparisons, details = [], [], []
         for year in years:
             strict, covered = self.summary(year,"strict")
-            low, low_count = self.summary(year,"low")
-            high, high_count = self.summary(year,"high")
-            count = int(sum(self.stock.split("芯片",year)))
-            assert low_count == high_count <= count
+            mid, count = self.summary(year,"mid")
             totals.append([year,stock_number("芯片",count),stock_number("芯片",covered),stock_number("芯片",count-covered),
                            number(100*Decimal(covered)/count,1)+"%",number(sum(strict.values())),
-                           stock_number("芯片",low_count),number(sum(low.values())),number(sum(high.values()))])
-            for mode_name, split in [("严格",strict),("情景低端",low),("情景高端",high)]:
-                grade_rows.append([year,mode_name,*[number(split[g]) for g in GRADES],number(sum(split.values()))])
+                           number(sum(mid.values()))])
+            bands = [self.summary(year,mode) for mode in ("low", "mid", "high")]
+            comparisons.append([year,*[number(sum(split.values())) for split, _ in bands],
+                                *[stock_number("芯片",n) for _, n in bands]])
             rows = []
             for row,rule,values in self.rows[year]:
                 evidence = self.batch_evidence((row,rule,values),link)
-                rows.append([escape(row["批次"]),row["等级"],stock_number("芯片",row["采用值"]),
+                rows.append([escape(row["批次"]),row["等级"],stock_number("芯片",rule["counts"]["mid"]),
                              number(values["strict"]) if values["strict"] is not None else "待折算",
-                             number(values["low"]),number(values["high"]),
+                             number(values["low"]),number(values["mid"]),number(values["high"]),
                              '<details><summary>型号、计算与原文</summary>'+evidence+'</details>'])
             details.append(f'<details><summary>{year} 年 · 批次与出处</summary>'+
-                           table(["批次","实物等级","实物万颗","严格等效","情景低端","情景高端","证据"],rows)+'</details>')
+                           table(["批次","实物等级","中档实物万颗","严格等效","低档","中档","高档","证据"],rows)+'</details>')
         legend = "　".join(f'<span style="color:{color}">■</span> {g} {description}' for g,(description,color) in GRADES.items())
         section("h200-annual","年末可用芯片折合 H200 SXM（万颗等效）",
                 '<p>每年独立计算 12 月 31 日存量。各批次实物万颗 × 单颗系数，先求和再四舍五入。覆盖率按实物颗数计算。严格折算要求型号和 FP16 系数可核实，实物颗数仍沿用原底稿的证据等级。</p>',
-                '<p>'+legend+'</p><h3>主图 · 型号与 FP16 可核实的批次</h3>',
-                annual_chart(False),
-                '<h3>情景图 · 纳入型号假设与 BF16 代理</h3><p>2026 年采用中档，Google 百万颗框架按 60 万颗 Ironwood 计入。2027 年起沿用原模型的百万颗兑现假设，当年仍须核实新增交付与留用。实色到情景低端，斜纹延伸到高端，柱顶标高端。区间表示给定实物量下的型号差异，采用型号配比或 BF16 代理的部分归 D。</p>',
-                annual_chart(True),
-                table(["年末","实物总量（万颗）","严格已覆盖（万颗）","严格待折算（万颗）","严格覆盖率",
-                       "严格小计（万颗等效）","情景实物量（万颗）","情景低端（万颗等效）","情景高端（万颗等效）"],totals),
-                '<details><summary>按 A、B、C、D 查看等效量（万颗）</summary>'+table(
-                    ["年末","口径",*GRADES,"合计"],grade_rows)+'</details>',
-                '<h3>逐年复算</h3><p>下表三列等效值均以万颗 H200 SXM 计。展开批次可核对实物来源、型号映射与厂商规格。</p>',*details)
+                '<p>'+legend+'</p><h3>主图 · 年末中档，按证据等级</h3>',
+                annual_chart("mid","h200-scenario","年末中档 H200 等效量"),
+                '<p>采用型号配比或 BF16 代理的折算归 D。悬停或点击色段可查各批次数量、型号和规格。</p>',
+                table(["年末","中档实物（万颗）","严格已覆盖（万颗）","严格待折算（万颗）","严格覆盖率",
+                       "严格小计（万颗等效）","中档合计（万颗等效）"],totals),
+                '<h3>低、中、高对照</h3><p>旧 Ironwood 框架按 34／60／100 万颗并假设留用。首个新 TPU 8i 框架的 2027 年投产量和机架功率按档位变化。远期 Azure 高档按同等 IT MW 换装 Rubin。</p>',
+                table(["年末","低档等效","中档等效","高档等效","低档实物","中档实物","高档实物"],comparisons),
+                '<p>等效与实物单位均为万颗。另见 <a href="#h200-upside">远期增量情景图</a>。</p>',
+                '<details><summary>查看严格折算主图</summary>'+
+                annual_chart("strict","h200-strict","年末严格折算小计")+'</details>',
+                '<h3>逐年复算</h3><p>各档等效值以万颗 H200 SXM 计。展开批次可核对实物来源、型号映射与厂商规格。</p>',*details)

@@ -11,6 +11,7 @@ from urllib.parse import quote
 
 from stock_report import DISPLAY_UNITS, YearEndStock, display_value, stock_number
 from h200_report import H200Report
+from upside_report import upside_section
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,11 +35,19 @@ EVIDENCE = BASE / "信源与采用依据"
 ledger_path = EVIDENCE / "逐年采用明细.csv"
 index_path = EVIDENCE / "信源索引.csv"
 excluded_path = EVIDENCE / "待核与排除.csv"
-stock = YearEndStock(read_csv(ledger_path),read_csv(index_path))
+source_index = read_csv(index_path)
+stock = YearEndStock(read_csv(ledger_path),source_index)
 excerpt_path = EVIDENCE / "原文摘录" / "采用批次引文.json"
 excerpts = json.loads(excerpt_path.read_text(encoding="utf-8"))
 h200_path = EVIDENCE / "H200折算" / "规格与批次映射.json"
 h200 = H200Report(h200_path, stock, excerpts)
+extra_excerpts = {}
+for key, ref in h200.refs.items():
+    source_index.append({"信源ID":key, "URL":ref["url"], "发布方":ref["title"].split(" · ")[0],
+                         "日期":"", "原文定位":ref["title"]})
+    extra_excerpts[key] = {**ref, "passages":[{"text":ref["quote"]}]}
+stock = YearEndStock(list(h200.middle_rows()),source_index)
+excerpts = {**excerpts, **extra_excerpts}
 for row in stock.rows:
     for key in row["信源ID"].split():
         passages = excerpts[key]["passages"]
@@ -148,14 +157,19 @@ def report(image_dir):
                 + '<div class="stock-chart">'+img+''.join(buttons)+'</div>')
     def section(id,title,*blocks):
         sections.append('<section id="'+id+'">\n<h2>'+title+'</h2>\n'+'\n'.join(blocks)+'\n</section>')
-    section('observed','年末可用存量 · 综合估计',
-        '<p>每年 12 月 31 日可供 Anthropic 使用的物理芯片按万颗列示（1 万颗 = 10,000 颗）；客户额定关键 IT 容量按兆瓦列示（IT MW）。2025 年为回溯估计，2026–2030 年包含交付与续用假设。总量只覆盖可纳入的批次，缺少依据的项目列在待核清单。</p>',
-        table(["年末","物理芯片（万颗）","额定容量（IT MW）"],[[y,*[stock_number(m,sum(stock.split(m,y))) for m in ("芯片","容量")]] for y in years]),
+    section('observed','年末可用存量 · 中档',
+        '<p>年末存量按 12 月 31 日计。芯片为万颗，等效算力为万颗 H200 SXM，容量为额定 IT MW。2025 年为回溯估计，2026–2030 年包含分期投产与留用假设。芯片与容量分别按可归属客户的披露覆盖，个别批次的颗数和 IT MW 覆盖范围不同。</p>',
+        table(["年末","物理芯片（万颗）","H200 SXM（万颗等效）","额定容量（IT MW）"],[
+            [y,stock_number("芯片",sum(stock.split("芯片",y))),
+             f'{sum(h200.summary(y,"mid")[0].values()):,.2f}',stock_number("容量",sum(stock.split("容量",y)))]
+            for y in years]),
         '<p>A 直接核实，需有对应年末、客户与单位的披露。B 较强依据，允许有限的年末延续推断。C 有据测算，依赖分期或换算。D 情景推测，含较强的兑现、分配或远期续用假设。某级合计为零表示该年没有采用该等级的记录。等级针对具体年份和指标，同一项目的颗数与 MW 可以不同级。</p>',
         '<p>底稿　'+link('逐年采用明细',url(ledger_path))+' · '+link('信源索引',url(index_path))+' · '+link('待核与排除',url(excluded_path))+'。明细中甲指 '+link('ChatGPT 基线',url(next((BASE/'01_基线').glob('*v3_1.xlsx'))))+'，乙指 '+link('Gemini 基线',url(next((BASE/'01_基线').glob('*v3.xlsx'))))+'。原始工作簿记录估算参数；外部链接支持合同或项目事实。</p>')
-    section('chips','年末可用芯片（万颗）',*stock.section("芯片",figure,table,link))
+    section('chips','年末可用芯片 · 中档（万颗）',*stock.section("芯片",figure,table,link))
     h200.render(section,table,link,IMG,image_dir,url(h200_path))
-    section('capacity','年末园区与云端可用容量（IT MW）',
+    upside_section(h200,section,link,image_dir,url(h200_path))
+    section('capacity','年末园区与云端可用容量 · 中档（IT MW）',
+        '<p>Google 既有 Ironwood 框架按约 1,000 IT MW 计，与 60 万颗的取整估算对应。新增 8i 框架按 2027 年 2,500 IT MW、2028 年起 5,000 IT MW 计。</p>',
         '<p>具名场址优先列示。为防止场地与设备合同重叠，六个可能承载框架设备的园区全额冲减未映射 TPU 容量，再计余额。这是最大重叠假设，各站的实际芯片归属仍待核实。AWS、Azure NVIDIA、SpaceX、Nscale 及 AMD 首批分别按所列客户批次估计。功率边界或排期依赖假设的行已降级。</p>',
         *stock.section("容量",figure,table,link))
     section('allocation','Google TPU 与 SpaceX 的交付核查',
@@ -165,7 +179,7 @@ def report(image_dir):
             ["Barber Lake","168",link("得州登记",tx)+"列 Anthropic 为使用方，登记生效于 2025-11-07。"+link("Cipher 租约修订",sec+"1819989/000181998926000043/cifr-20260924.htm")+"显示逐厅交付预计跨 2026Q4 至 2027Q1。"],
             ["Lake Mariner","210",link("业主三季报材料",lake)+"列 Fluidstack 合同 378 MW，另有 Core42。"+link("Ars 的实地调查","https://arstechnica.com/ai/2026/09/the-ai-data-center-boom-is-causing-new-accountability-problems/")+"支持 Anthropic 与该址有关，逐厅份额与设备序列待证。"]]),
         '<p>'+link("Google Cloud 公告","https://www.googlecloudpresscorner.com/2025-10-23-Anthropic-to-Expand-Use-of-Google-Cloud-TPUs-and-Services")+'给出的上限为 100 万颗。'+link("SemiAnalysis 的原始研究","https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the")+'估计约 60 万颗走云租用、40 万颗走直接采购。'+link("Anthropic 招股书",filing)+'确认直接租赁的 TPU 部分已上线，未把批次对应到上述三个园区。研究判断为存在实质重叠风险，重叠颗数待证。</p>',
-        '<p>三园区合计 546 IT MW，按乙表假设的 1.25 kW/颗换算，即 546 × 1,000 ÷ 1.25 ÷ 10,000 = 43.68 万颗。综合主图采用最大重叠假设，这部分不另外计入。若三批均独立且足额交付，2026 年芯片柱会增加 43.68 万颗。</p>',
+        '<p>原底稿三园区合计 546 IT MW。若这些容量独立于已计框架、全数投产且装载 Ironwood，按中档采用的约 1.7 kW/颗，条件增量约为 32.12 万颗。由于客户份额和项目重叠待核，中档采用最大重叠假设。</p>',
         '<h3>SpaceX · 客户协议与交付时间</h3>',
         table(["披露","可核实的规模或日期","研究采用"],[
             [link("Anthropic · 5 月 6 日",c1),"Colossus 1 超过 22 万颗 NVIDIA GPU、超过 300 MW（公告未限定为关键 IT 负载），预计一个月内开放。","一号园区协议规模。"],
@@ -208,8 +222,8 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}
 @media(max-width:650px){table{display:block;overflow-x:auto}th,td{min-width:76px;padding:8px}nav a{font-size:.94rem}}
 """
 title="Anthropic 芯片与算力中心"
-intro=f'2025–2030 年末存量研究 · 工作簿截止 {cutoff} · 证据复核至 2026-12-03'
-nav=' '.join(f'<a href="#{k}">{v}</a>' for k,v in [('observed','年末总览'),('chips','芯片规模'),('h200-models','单颗 H200 折算'),('h200-annual','年度 H200 等效'),('capacity','园区容量'),('allocation','专项核查'),('timeline','交付时间线'),('sources','证据表')])
+intro=f'2025–2030 年末存量研究 · 工作簿截止 {cutoff} · 折算依据复核至 {h200.as_of}'
+nav=' '.join(f'<a href="#{k}">{v}</a>' for k,v in [('observed','年末总览'),('chips','芯片规模'),('h200-models','单颗 H200 折算'),('h200-annual','年度 H200 等效'),('h200-upside','远期增量试算'),('capacity','园区容量'),('allocation','专项核查'),('timeline','交付时间线'),('sources','证据表')])
 page=f'<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{style}</style></head><body><header><div class="wrap"><span class="brand">AnthropicAIDC</span><h1>{title}</h1><p>{intro}</p></div></header><nav aria-label="图表导航"><div class="wrap">{nav}</div></nav><main>{report('figures')}</main></body></html>'
 sources = {key: {**excerpt, "publisher": stock.sources[key]["发布方"],
                  "indexedUrl": stock.sources[key]["URL"],
@@ -229,11 +243,11 @@ panel = ('<aside hidden id="source-panel" role="dialog" aria-labelledby="source-
          '<div class="panel-head"><h3 id="source-heading"></h3><button type="button" class="close-panel" aria-label="关闭证据浮框">关闭</button></div>'
          '<div class="panel-body"></div></aside>'
          f'<script id="stock-evidence" type="application/json">{payload}</script>'
-         '<script defer src="evidence.js"></script>')
+         '<script defer src="evidence.js"></script><script defer src="upside.js"></script>')
 page = page.replace("</head>", '<link rel="stylesheet" href="evidence.css"></head>').replace("</body>", panel+"</body>")
 (DOCS/"index.html").write_text(page,encoding="utf-8")
 # 首页采用 GitHub 可直接渲染的 HTML 子集；复用同一表格和图片。
-preview=report('docs/figures')
+preview=report('docs/figures').replace('href="#h200-upside"', 'href="https://tomlose549-droid.github.io/AnthropicAIDC/index.html#h200-upside"')
 preview=re.sub(r'<section id="[^"]+">\n|\n</section>','',preview)
 path=ROOT/"README.md"
 old=path.read_text(encoding="utf-8")

@@ -1,5 +1,6 @@
 {
   "as_of": "2026-12-05",
+  "upside_already_included": {},
   "specs": [
     {
       "id": "H200",
@@ -30,6 +31,16 @@
       "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.28.1/about-neuron/arch/neuron-hardware/trainium3.html",
       "quote": "671 BF16/FP16/TF32 TFLOPS",
       "note": "单颗合计，另列 sparse 档。"
+    },
+    {
+      "id": "T4",
+      "name": "Trainium4（推导）",
+      "tflops": 6039,
+      "precision": "BF16",
+      "title": "AWS · Trainium 产品比较",
+      "url": "https://aws.amazon.com/ai/machine-learning/trainium/",
+      "quote": "9x BF16 compute",
+      "note": "按三代 671 TFLOPS × 9 推导，假定可比单颗稠密峰值。BF16 代理系数仅用于增量试算。"
     },
     {
       "id": "H100",
@@ -113,6 +124,31 @@
     }
   ],
   "refs": {
+    "AVGO8I": {
+      "title": "Broadcom · 2027 年 8i 与 2028 年新增路线图（管理层发言实录）",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/",
+      "quote": "We expect Anthropic to deploy another 5 gigawatts of TPU version 8i in 2027."
+    },
+    "TPU8IPOWER": {
+      "title": "ToAlpha · The Great Unbundling of AI ASICs，第 5 页",
+      "url": "https://toalpha.tw/reports/toalpha-ai-asic-unbundling-20261016-en.pdf#page=5",
+      "quote": "Using an 8i chip power of about 1.3kW (per our supply-chain checks) and a rack-level factor of 1.45–1.8x"
+    },
+    "EPOCHQ3": {
+      "title": "Epoch AI · Broadcom TPU compute shipments doubled from Q2 to Q3 2026",
+      "url": "https://epoch.ai/data-insights/tpu-production-doubling",
+      "quote": "340,000 we estimate from chip prices"
+    },
+    "T4DATE": {
+      "title": "Amazon · Trainium4 供货时间",
+      "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+      "quote": "Trainium4 will be available in the second half of 2027."
+    },
+    "SPEXT": {
+      "title": "Anthropic 最终招股书 · SpaceXAI Arrangements",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "quote": "once all capacity has been delivered, which we expect in December 2026"
+    },
     "AVGOQ3": {
       "title": "Broadcom · Q3 FY2026 Earnings Call（管理层发言实录）",
       "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/",
@@ -178,7 +214,7 @@
       "strict": null,
       "low": "T2",
       "high": "T3",
-      "note": "2026 年按 Trainium2、Trainium3 两个端点测算，32 万颗源于 400 IT MW 的分期和 1.25 kW/颗假设。2027 年起仅测试延用两代的情景，长期协议还覆盖 Trainium4，其逐年份额待核。",
+      "note": "2026 年按 Trainium2、Trainium3 两个端点测算，32 万颗源于 400 IT MW 的分期和 1.25 kW/颗假设。中档取两代单颗规格的算术平均，客户配比待核。2027 年起沿用二、三代情景，长期协议还覆盖 Trainium4。",
       "refs": ["TR4"]
     },
     {
@@ -186,35 +222,26 @@
       "strict": null,
       "low": "I7",
       "high": "I7",
-      "note": "百万颗扩容公告提及 Ironwood，未逐批确认；情景假设该批全部为 TPU7x，并暂按 BF16＝FP16。",
-      "by_year": {
-        "2026": {
-          "scenario_chips": 600000,
-          "note": "2026 中档按博通披露的 1 GW 部署规模，假设为 IT 功率并采用约 1.7 kW/颗，约 58.8 万颗取整至 60 万颗，假设年底可用。百万颗为框架上限。按 Ironwood 每颗 2,307 BF16 TFLOPS 暂代 FP16。",
-          "refs": ["AVGOQ3", "EPOCHGW", "IRON", "IRONDEPLOY"]
-        }
-      },
-      "refs": [
-        "IRON", "IRONDEPLOY"
-      ]
+      "note": "低档 34 万颗参考 Epoch 按芯片价格推算的单季出货，假设年底可用。中档按博通约 1 GW ÷ 约 1.7 kW/颗，取整至 60 万颗。高档取百万颗框架上限。各档假设之后年度留用。按 Ironwood BF16 代理 FP16。",
+      "refs": ["AVGOQ3", "EPOCHGW", "EPOCHQ3", "IRON", "IRONDEPLOY"]
     },
     {
       "batch": "新一代 TPU 框架",
       "strict": null,
-      "low": "8T",
+      "low": "8I",
       "high": "8I",
-      "note": "合同只称下一代 TPU。以 Google 已发布的第八代 8t、8i 做两端敏感性假设；暂按 BF16＝FP16。实际部署也可能采用其他代际。",
+      "note": "博通管理层点名 2027 年目标为 5 GW TPU 8i。低、中档 2027 年按底稿先投 2.5 IT GW，高档取目标 5 IT GW。2028 年起三档均假设首个 5 GW 足额可用。按机架功率折实物颗数，BF16 暂代 FP16。",
       "refs": [
-        "GEN8"
+        "AVGO8I", "TPU8IPOWER"
       ]
     },
     {
       "batch": "Azure GPU 批次",
       "strict": null,
-      "low": "GB200",
+      "low": "GB300",
       "high": "R",
-      "note": "远期合同列 Grace Blackwell 和 Vera Rubin，逐年配比待核。固定底稿实物颗数，以 GB200、Rubin 对比型号影响；按固定 IT MW 建模时须另按各型号系统功率重算颗数。",
-      "refs": [],
+      "note": "合同覆盖 Grace Blackwell 和 Vera Rubin。低、中档取已知已运行的 GB300，按原底稿 2 kW/颗。高档假设在相同 IT MW 下全换 Rubin，按 3 kW/颗重算。",
+      "refs": ["AZGB300", "FOUNDRY"],
       "by_year": {
         "2026": {
           "low": "GB300",
