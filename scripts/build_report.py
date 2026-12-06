@@ -45,10 +45,7 @@ h200_path = EVIDENCE / "H200折算" / "规格与批次映射.json"
 h200 = H200Report(h200_path, stock, excerpts)
 extra_excerpts = {}
 for key, ref in h200.refs.items():
-    source_index.append({"信源ID":key, "URL":ref["url"], "发布方":ref["title"].split(" · ")[0],
-                         "日期":"", "原文定位":ref["title"]})
     extra_excerpts[key] = {**ref, "passages":[{"text":ref["quote"]}]}
-stock = YearEndStock(list(h200.middle_rows()),source_index)
 excerpts = {**excerpts, **extra_excerpts}
 popup = PopupPresentation(EVIDENCE / "浮框资料索引.json", {**excerpts, **h200.specs})
 for row in stock.rows:
@@ -166,7 +163,7 @@ def report(image_dir):
              report_number(sum(h200.summary(y,"mid")[0].values())),stock_number("容量",sum(stock.split("容量",y)),places=1)]
             for y in years]),
         '<p>A 直接核实，需有对应年末、客户与单位的披露。B 较强依据，允许有限的年末延续推断。C 有据测算，依赖分期或换算。D 情景推测，含较强的兑现、分配或远期续用假设。某级合计为零表示该年没有采用该等级的记录。等级针对具体年份和指标，同一项目的颗数与 MW 可以不同级。</p>',
-        '<p>底稿　'+link('逐年采用明细',url(ledger_path))+' · '+link('信源资料索引','sources/index.html')+' · '+link('待核与排除',url(excluded_path))+'。明细中甲指 '+link('ChatGPT 基线',url(next((BASE/'01_基线').glob('*v3_1.xlsx'))))+'，乙指 '+link('Gemini 基线',url(next((BASE/'01_基线').glob('*v3.xlsx'))))+'。原始工作簿记录估算参数；外部链接支持合同或项目事实。</p>')
+        '<p>年末测算按项目与批次汇总。各项采用值、证据等级、分期及去重依据见'+link('《逐年采用明细》',url(ledger_path))+'，待确认事项见'+link('《待核与排除》',url(excluded_path))+'。原文可按信源编号在'+link('信源资料索引','sources/index.html')+'中查阅。</p>')
     section('chips','年末可用芯片 · 中档（万颗）',*stock.section("芯片",figure,table,link))
     h200.render(section,table,link,IMG,image_dir,url(h200_path),popup)
     upside_section(h200,section,link,image_dir,url(h200_path),popup)
@@ -223,12 +220,12 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}
 
 @media(max-width:650px){table{display:block;overflow-x:auto}th,td{min-width:76px;padding:8px}nav a{font-size:.94rem}}
 """
-title="Anthropic 芯片与算力中心"
-intro=f'2025–2030 年末存量研究 · 工作簿截止 {cutoff} · 折算依据复核至 {h200.as_of}'
+title="Anthropic 年末算力测算"
+intro=f'2025–2030 年末存量 · 实绩资料截止 {cutoff} · 折算依据复核至 {h200.as_of}'
 nav=' '.join(f'<a href="#{k}">{v}</a>' for k,v in [('observed','年末总览'),('chips','芯片规模'),('h200-models','单颗 H200 折算'),('h200-annual','年度 H200 等效'),('h200-upside','远期增量试算'),('capacity','园区容量'),('allocation','专项核查'),('timeline','交付时间线'),('sources','证据表')]) + ' ' + link('信源资料索引','sources/index.html')
 page=f'<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{style}</style></head><body><header><div class="wrap"><span class="brand">AnthropicAIDC</span><h1>{title}</h1><p>{intro}</p></div></header><nav aria-label="图表导航"><div class="wrap">{nav}</div></nav><main>{report('figures')}</main></body></html>'
 source_library = Library(ROOT)
-source_library.build(page, effective_rows=stock.rows)
+source_library.build(page)
 archive_links = {url: row["id"] for row in source_library.records.values() for url in row["urls"]}
 sources = {key: {**excerpt, "publisher": stock.sources[key]["发布方"],
                  "indexedUrl": stock.sources[key]["URL"],
@@ -243,11 +240,9 @@ for row in stock.rows:
     assert primary in refs and primary in popup.sources, (row["批次"], primary)
     groups.setdefault(key, []).append({
         "name": row["批次"], "value": float(display_value(row["指标"], row["采用值"])), "unit": DISPLAY_UNITS[row["指标"]],
-        "caption": caption, "site": site, "reason": row["采用与去重理由"], "cell": row["底稿定位"],
+        "caption": caption, "site": site, "reason": row["采用与去重理由"],
         "sources": [primary, *[key for key in refs if key != primary]]})
-books = {prefix: url(next((BASE / "01_基线").glob(pattern)))
-         for prefix, pattern in [("甲", "*v3_1.xlsx"), ("乙", "*v3.xlsx")]}
-payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources, "books": books,
+payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,
                       "archiveLinks": archive_links},
                      ensure_ascii=False).replace("<", "\\u003c")
 panel = ('<aside hidden id="source-panel" role="dialog" aria-labelledby="source-heading">'

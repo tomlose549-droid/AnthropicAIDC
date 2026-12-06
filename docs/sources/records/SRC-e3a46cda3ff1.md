@@ -11,5 +11,4 @@
 ## 引用位置
 
 - GitHub Pages 展示页
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 原始信源!K137
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 原始信源!L137
+- 历史测算引用

@@ -6,8 +6,8 @@
 - 原文 <https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-06
-- 项目使用 基线链接待核
+- 项目使用 历史引用待核
 
 ## 引用位置
 
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · V2来源复核!F26
+- 历史测算引用

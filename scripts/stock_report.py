@@ -98,8 +98,8 @@ class YearEndStock:
             body=[]
             for r in rows:
                 cites=" · ".join(link(k,self.sources[k]["URL"]) for k in r["信源ID"].split())
-                body.append([escape(r["批次"]),r["等级"],stock_number(metric,r["采用值"],places=1),escape(r["采用与去重理由"]),escape(r["底稿定位"]),cites])
-            details.append(f'<details id="{anchor}"><summary>{y} 年 · {len(rows)} 个采用批次</summary>'+table(["项目 / 批次","等级",unit,"采用及去重依据","原表位置","出处"],body)+'</details>')
+                body.append([escape(r["批次"]),r["等级"],stock_number(metric,r["采用值"],places=1),escape(r["采用与去重理由"]),cites])
+            details.append(f'<details id="{anchor}"><summary>{y} 年 · {len(rows)} 个采用批次</summary>'+table(["项目 / 批次","等级",unit,"采用及去重依据","出处"],body)+'</details>')
             if metric=="芯片":
                 vals_by_family=[]
                 for family in ("AWS","Google","NVIDIA","AMD"):

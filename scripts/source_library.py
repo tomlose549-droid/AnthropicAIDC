@@ -1,4 +1,4 @@
-"""从项目引用和基线工作簿的链接生成资料索引及逐份归档记录。"""
+"""从采用明细和历史测算引用生成信源索引及逐份归档记录。"""
 import csv
 import hashlib
 import json
@@ -7,7 +7,7 @@ import sys
 from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import quote, unquote, urlsplit, urlunsplit
+from urllib.parse import unquote, urlsplit, urlunsplit
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
@@ -28,10 +28,6 @@ def canonical(url):
     if parts.scheme not in ("https", "http") or not parts.hostname or "." not in parts.hostname:
         return ""
     return urlunsplit(("https", parts.netloc.lower(), parts.path.rstrip("/") or "/", parts.query, ""))
-
-
-def file_link(path):
-    return "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/" + quote(path, safe="/")
 
 
 def read_rows(path):
@@ -119,7 +115,7 @@ class Library:
             return None
         if key not in self.records:
             digest = hashlib.sha256(key.encode()).hexdigest()[:12]
-            self.records[key] = {"id": id_ or self.manifest["ids"].get(key, "SRC-" + digest),
+            self.records[key] = {"id": self.manifest["ids"].get(key, id_ or "SRC-" + digest),
                                  "title": title, "publisher": publisher, "url": url,
                                  "dates": [], "locations": [], "uses": [], "data": [], "states": [],
                                  "aliases": [], "urls": [], "quotes": [], "archive": {}, "support": [], "gaps": []}
@@ -139,7 +135,7 @@ class Library:
     def evidence_sources(self):
         for r in read_rows(self.evidence / "信源索引.csv"):
             self.add(r["URL"], id_=r["信源ID"], title=r["标题"], publisher=r["发布方"],
-                     dates=r["日期"] if r["日期"] != "乙表收录" else "", location=r["原文定位"])
+                     dates=r["日期"], location=r["原文定位"])
         excerpts = json_file(self.evidence / "原文摘录/采用批次引文.json")
         for key, source in excerpts.items():
             row = self.aliases[key]
@@ -172,15 +168,12 @@ class Library:
                     source = self.aliases.get(key)
                     if source is None:
                         raise ValueError(f"底稿引用了未登记的信源 {key}")
-                    use = (f'{row["年末"]} · {row["批次"]} · {row["等级"]} 级 · '
-                           f'模型原底稿 {row["采用值"]} {row["单位"]}' if "年末" in row else row["对象"])
+                    use = (f'{row["年末"]} 年 · {row["批次"]} · 中档采用 {row["采用值"]} {row["单位"]}。'
+                           + row["采用与去重理由"] if "年末" in row else row["对象"])
                     if use not in source["uses"]:
                         source["uses"].append(use)
                     if state not in source["states"]:
                         source["states"].append(state)
-                    loc = row.get("底稿定位", "")
-                    if loc and loc not in source["locations"]:
-                        source["locations"].append(loc)
 
     def claim_sources(self):
         files = ("05_展示原型/dist/claims.csv", "06_年度实绩/实绩证据.csv")
@@ -202,7 +195,7 @@ class Library:
                         self.add(url, use=f'{row["证据ID"]} · {title} · 补注', datum=row.get("校核补注", ""),
                                  state="已引用")
 
-    def build(self, report, effective_rows=()):
+    def build(self, report):
         self.evidence_sources()
         self.claim_sources()
         parser = ReportLinks()
@@ -222,14 +215,9 @@ class Library:
             for url in URLS.findall((self.base / rel).read_text(encoding="utf-8")):
                 if "github.com/tomlose549-droid/AnthropicAIDC" not in url:
                     self.add(url, use=rel, state="底稿引用")
-        for path in sorted((self.base / "01_基线").glob("Anthropic*.xlsx")):
-            relative = path.relative_to(self.root).as_posix()
-            row = self.add(file_link(relative), title=path.name, publisher="本项目",
-                           use="原始工作簿 · 研究底稿", state="已引用")
-            row["title"] = path.name
-            row["archive"] = {"kind": "项目原件", "path": relative}
-            for url, position in workbook_links(path):
-                self.add(url, use=f'{path.name} · {position}', state="基线链接待核")
+        for path in sorted((self.base / "01_历史测算").glob("Anthropic*.xlsx")):
+            for url, _ in workbook_links(path):
+                self.add(url, use="历史测算引用", state="历史引用待核")
         for extra in self.manifest["additional"]:
             item = {k: v for k, v in extra.items() if k not in ("archive", "quote")}
             row = self.add(**item)
@@ -250,13 +238,6 @@ class Library:
                 note = f'{topic["name"]} · {topic["gap"]}'
                 if note not in row["gaps"]:
                     row["gaps"].append(note)
-        for row in effective_rows:
-            adopted = (f'{row["年末"]} 年 · {row["批次"]} · 中档采用 {row["采用值"]} {row["单位"]}。'
-                       + row["采用与去重理由"].split(" 原底稿记录：")[0])
-            for key in row["信源ID"].split():
-                record = self.aliases[key]
-                if adopted not in record["uses"]:
-                    record["uses"].append(adopted)
         for key, row in self.records.items():
             row["archive"].update(self.manifest["copies"].get(key, {}))
             row["registered"] = self.manifest["inventory_date"]
@@ -264,16 +245,19 @@ class Library:
                 path = urlsplit(row["url"]).path.rstrip("/").split("/")[-1]
                 row["title"] = "原标题待核 · " + (path or urlsplit(row["url"]).hostname)
             row["states"] = [state for state in row["states"]
-                             if state != "基线链接待核" or len(row["states"]) == 1]
+                             if state != "历史引用待核" or len(row["states"]) == 1]
             if not row["states"]:
                 row["states"].append("登记待核")
         history = self.output / "history.json"
         if history.is_file():
             for key, previous in json_file(history).items():
+                if previous["archive"].get("path", "").startswith("研究底稿/01_基线/"):
+                    (self.output / "records" / f'{previous["id"]}.md').unlink(missing_ok=True)
+                    continue
                 if key not in self.records:
                     self.records[key] = previous
         write_file(history, json.dumps(self.records, ensure_ascii=False, indent=2) + "\n")
-        records = sorted(self.records.values(), key=lambda row: (row["states"] == ["基线链接待核"], row["id"]))
+        records = sorted(self.records.values(), key=lambda row: (row["states"] == ["历史引用待核"], row["id"]))
         stable_ids = {canonical(row["url"]): row["id"] for row in records}
         self.manifest["ids"] = dict(sorted(stable_ids.items()))
         write_file(self.output / "archive.json", json.dumps(self.manifest, ensure_ascii=False, indent=2) + "\n")

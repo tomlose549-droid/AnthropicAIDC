@@ -22,11 +22,7 @@
 
 - H200 折算与远期试算
 - GitHub Pages 展示页
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 芯片参数!P13
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 原始信源!K72
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 原始信源!L72
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 修订与未决清单!J57
-- Anthropic_Compute_Campus_Chip_Analysis_2025_2030_v3.xlsx · 表5_H200折算基准与来源索引!I9
+- 历史测算引用
 
 ## 引用短摘
 

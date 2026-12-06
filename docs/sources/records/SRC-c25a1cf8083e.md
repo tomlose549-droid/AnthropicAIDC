@@ -16,8 +16,4 @@
 
 - 浮框主来源，关联 AVGO8I
 - GitHub Pages 展示页
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 原始信源!K27
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 原始信源!L27
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 2031后及待确认!I7
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 修订与未决清单!J27
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 修订与未决清单!J33
+- 历史测算引用

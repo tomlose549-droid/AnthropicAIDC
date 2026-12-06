@@ -22,11 +22,7 @@
 
 ## 引用位置
 
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 年度路线与去重!H18
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 原始信源!K115
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 原始信源!L115
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 二轮补证与修订!H14
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 修订与未决清单!J145
+- 历史测算引用
 
 ## 引用短摘
 

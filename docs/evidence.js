@@ -1,5 +1,5 @@
 (() => {
-  const {groups, sources, popupSources, books, archiveLinks} = JSON.parse(document.getElementById("stock-evidence").textContent);
+  const {groups, sources, popupSources, archiveLinks} = JSON.parse(document.getElementById("stock-evidence").textContent);
   const panel = document.getElementById("source-panel");
   const heading = document.getElementById("source-heading");
   const subheading = document.getElementById("source-subheading");
@@ -87,11 +87,7 @@
       detail.append(summary);
       const site = presentation?.site ?? (row.site && "园区 · " + row.site);
       if (site) detail.append(node("p", site));
-      detail.append(sourceArticle(primary, row.name, presentation), node("p", "研究采用 · " + row.reason),
-        node("small", "底稿位置 · " + row.cell));
-      for (const [prefix, url] of Object.entries(books)) {
-        if (row.cell.includes(prefix + "·")) detail.append(externalLink(prefix + "表", url), " ");
-      }
+      detail.append(sourceArticle(primary, row.name, presentation), node("p", "研究采用 · " + row.reason));
       if (others.length) {
         const more = node("details");
         more.append(node("summary", "其他依据（" + others.length + "）"));

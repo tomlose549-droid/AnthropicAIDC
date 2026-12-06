@@ -6,9 +6,8 @@
 - 原文 <https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-06
-- 项目使用 基线链接待核
+- 项目使用 历史引用待核
 
 ## 引用位置
 
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 原始信源!K140
-- Anthropic_2025-2030_Chip_Campus_Research_v3_1.xlsx · 原始信源!L140
+- 历史测算引用

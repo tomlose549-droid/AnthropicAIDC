@@ -1,4 +1,4 @@
-"""按原底稿的物理颗数折算稠密矩阵峰值，保留型号与精度假设。"""
+"""按逐年采用明细折算稠密矩阵峰值，保留型号与精度假设。"""
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 from html import escape
@@ -17,12 +17,19 @@ def weights(choice):
 
 
 MID_IRONWOOD_MW = 1000
+IRONWOOD_COUNTS = {"low": 340_000, "mid": 600_000, "high": 1_000_000}
 TPU_POWER = {"low": Decimal("2.34"), "mid": Decimal("2.1125"), "high": Decimal("1.885")}
 MODES = {"strict": "严格", "low": "低档", "mid": "中档", "high": "高档"}
 
 
 def chips_from_mw(mw, kw):
     return int((Decimal(mw) * 1000 / kw).to_integral_value(rounding=ROUND_HALF_UP))
+
+
+def tpu_framework_mw(year, mode="mid"):
+    if year < 2027:
+        return 0
+    return 2500 if year == 2027 and mode != "high" else 5000
 
 
 class H200Report:
@@ -48,11 +55,10 @@ class H200Report:
             rule["mid"] = rule["low"]
             rule["counts"] = dict.fromkeys(MODES, physical)
             if r["批次"] == "2026 TPU 扩容批次":
-                rule["counts"].update(low=340000, mid=600000, high=1000000)
+                rule["counts"].update(low=IRONWOOD_COUNTS["low"], high=IRONWOOD_COUNTS["high"])
             elif r["批次"] == "新一代 TPU 框架":
-                for mode, power in TPU_POWER.items():
-                    mw = 2500 if year == 2027 and mode != "high" else 5000
-                    rule["counts"][mode] = chips_from_mw(mw, power)
+                for mode in ("low", "high"):
+                    rule["counts"][mode] = chips_from_mw(tpu_framework_mw(year, mode), TPU_POWER[mode])
             elif r["批次"] == "Azure GPU 批次" and year >= 2027:
                 rule["counts"]["high"] = chips_from_mw(Decimal(physical) * 2 / 1000, 3)
             elif r["批次"] == "新增 Trainium 混合批次":
@@ -83,28 +89,6 @@ class H200Report:
                 covered += rule["counts"][mode]
         return vals, covered
 
-    def middle_rows(self):
-        by_batch = {(row["年末"], row["批次"]): rule
-                    for entries in self.rows.values() for row, rule, _ in entries}
-        for row in self.stock.rows:
-            if row["指标"] == "芯片":
-                rule = by_batch[row["年末"], row["批次"]]
-                ids = " ".join(dict.fromkeys([*row["信源ID"].split(), *rule["refs"]]))
-                note = f'中档按 {self.mix_text(rule["mid"])} 折算。{rule["note"]}'
-                if row["批次"] == "新一代 TPU 框架":
-                    mw = 2500 if row["年末"] == "2027" else 5000
-                    note += f' 本年中档 {mw:,} IT MW ÷ 2.1125 kW/颗。'
-                yield {**row, "采用值": str(rule["counts"]["mid"]), "信源ID": ids,
-                       "采用与去重理由": note + " 原底稿记录：" + row["采用与去重理由"]}
-            elif row["批次"] == "TPU 容量扣除具名园区后的余额":
-                new_mw = 0 if row["年末"] == "2026" else 2500 if row["年末"] == "2027" else 5000
-                named = Decimal(1250 + new_mw) - Decimal(row["采用值"])
-                yield {**row, "采用值": str(Decimal(MID_IRONWOOD_MW + new_mw) - named),
-                       "信源ID": row["信源ID"] + " AVGOQ3 EPOCHGW" + (" AVGO8I" if new_mw else ""),
-                       "采用与去重理由": f"中档既有 Ironwood 约 {MID_IRONWOOD_MW:,} IT MW + 新框架 {new_mw:,} IT MW − 具名园区 {named:,} IT MW。按最大重叠扣除。60 万颗为按约 1.7 kW/颗换算后的规划取整。"}
-            else:
-                yield row
-
     def mix_text(self, choice):
         return " + ".join(self.specs[k]["name"] + (f" × {w * 100:g}%" if w != 1 else "")
                           for k, w in weights(choice).items())
@@ -123,13 +107,14 @@ class H200Report:
             count = stock_number("芯片",rule["counts"][mode])
             model = self.mix_text(rule[mode])
             parts.append(f'<p>{MODES[mode]} · {model} · {count} 万颗 → {number(values[mode],2)} 万颗 H200 等效</p>')
-        parts.append(f'<p>年末数量依据 · {escape(row["采用与去重理由"])}（{escape(row["底稿定位"])}）</p>')
-        for id_ in row["信源ID"].split():
-            s = self.excerpts[id_]
-            relevant = [p for p in s["passages"] if "batches" not in p or row["批次"] in p["batches"]]
-            parts.append(self.article({**s, "quote": relevant[0]["text"]}, link))
-        for id_ in rule["refs"]:
-            parts.append(self.article(self.refs[id_], link))
+        parts.append(f'<p>年末数量依据 · {escape(row["采用与去重理由"])}</p>')
+        for id_ in dict.fromkeys([*row["信源ID"].split(), *rule["refs"]]):
+            if id_ in self.refs:
+                parts.append(self.article(self.refs[id_], link))
+            else:
+                source = self.excerpts[id_]
+                passage = next(p for p in source["passages"] if "batches" not in p or row["批次"] in p["batches"])
+                parts.append(self.article({**source, "quote": passage["text"]}, link))
         for id_ in dict.fromkeys([*weights(rule["low"]), *weights(rule["mid"]), *weights(rule["high"]), "H200"]):
             s = self.specs[id_]
             parts.append(f'<p>{s["name"]} · {s["precision"]} {s["tflops"]:,} TFLOPS/颗。{s["note"]}</p>')
