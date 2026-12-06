@@ -1,5 +1,5 @@
 (() => {
-  const {groups, sources, popupSources, books} = JSON.parse(document.getElementById("stock-evidence").textContent);
+  const {groups, sources, popupSources, books, archiveLinks} = JSON.parse(document.getElementById("stock-evidence").textContent);
   const panel = document.getElementById("source-panel");
   const heading = document.getElementById("source-heading");
   const subheading = document.getElementById("source-subheading");
@@ -36,6 +36,14 @@
     }
     if (s.indexedUrl !== s.url) article.append(externalLink("底稿收录的完整文件", s.indexedUrl));
     return article;
+  }
+  function linkArchive(article) {
+    const url = article.querySelector("a").getAttribute("href");
+    if (archiveLinks[url]) {
+      const index = node("small");
+      index.append(externalLink("信源资料索引", "sources/index.html#" + encodeURIComponent(archiveLinks[url])));
+      article.append(index);
+    }
   }
   function sourceLine(id) {
     const source = popupSources[id];
@@ -121,6 +129,7 @@
       } else {
         render(trigger.dataset.group);
       }
+      for (const article of body.querySelectorAll("article")) linkArchive(article);
     }
     pinned = pin || pinned;
     trigger.setAttribute("aria-expanded", "true");

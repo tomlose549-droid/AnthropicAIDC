@@ -1,0 +1,17 @@
+# AWS Neuron SDK Release Notes - v2.28.1
+
+- 信源 ID AWSNEURON228
+- 发布方 AWS
+- 日期 2026-03-13 · SDK 版本发布
+- 原文 <https://awsdocs-neuron.readthedocs-hosted.com/en/v2.33.0/release-notes/prev/2.28.1.html>
+- 归档状态 出处与短摘
+- 盘点登记日期 2026-12-06
+- 项目使用 日期补证
+
+## 关键数据与口径
+
+- 补证 Trainium3 架构文档所用 SDK 版本的发行日期。架构单页首发日期仍待核。
+
+## 原文与底稿定位
+
+- 页面顶部 Release Date
