@@ -33,6 +33,7 @@
     "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php": "G19",
     "https://coreweave.com/news/coreweave-announces-multi-year-agreement-with-anthropic": "H08",
     "https://cryptobriefing.com/anthropic-lambda-compute-deal-terminable-lease": "SRC-2407cb63fb70",
+    "https://d1io3yog0oux5.cloudfront.net/_c1ad7d73d77cdd466a86ae8b4c4d1df2/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf": "AMDQ3CALL",
     "https://d1io3yog0oux5.cloudfront.net/_c6535fc3a678e68d3bb60c4bb4dc902e/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf": "SRC-80f68cb42037",
     "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf": "SRC-da0d5dea6cb8",
     "https://datacenter.news/story/aws-s-11bn-indiana-data-centre-powers-anthropic-s-ai-growth": "SRC-876222cca618",
@@ -77,6 +78,8 @@
     "https://inferencex.semianalysis.com/hardware/tpu-v7-ironwood-vs-gb300-nvl72-agentx-results": "SRC-c31d59af1f8e",
     "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call": "SRC-c25a1cf8083e",
     "https://investors.broadcom.com/financial-information/financial-news-releases": "SRC-5d43008f45ad",
+    "https://investors.broadcom.com/news-releases/news-release-details/bank-america-blackstone-citi-and-morgan-stanley-announce": "GOOGLEFUND",
+    "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026": "AVGOQ4DATE",
     "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial": "SRC-d7f5a8dc4001",
     "https://investors.broadcom.com/node/64396/pdf": "SRC-a54d6e8ce5a5",
     "https://investors.broadcom.com/static-files/c906d370-921b-4bc2-bb7b-57877dfcf1ae": "SRC-3083236d2af7",
@@ -84,6 +87,7 @@
     "https://investors.cipherdigital.com/news-releases/news-release-details/cipher-digital-expands-barber-lake-lease-term-20-years": "SRC-260bcfa28ca5",
     "https://investors.cipherdigital.com/news-releases/news-release-details/cipher-digital-provides-second-quarter-2026-business-update": "SRC-9ff77cdeaa3a",
     "https://investors.cipherdigital.com/news-releases/news-release-details/cipher-mining-signs-additional-56-mw-10-year-ai-hosting": "SRC-fc0610e647f1",
+    "https://investors.cipherdigital.com/static-files/2fbbb1c7-59b4-4f0c-8a01-1868499d05cd": "CIPHERENTRY",
     "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-Multi-Year-Agreement-With-Anthropic": "SRC-6b7d6716016f",
     "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001104659-26-080583/tm2619468d1_ex99-1.htm": "SRC-34cb4a5c890e",
     "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-069810/wulf-20261104.htm": "G12",
@@ -246,6 +250,60 @@
       "dates": "2026-03-13 · SDK 2.28.1 版本发布",
       "use": "日期补证 · AWS 官方发行说明",
       "location": "版本对应的架构页。版本发布日期另见索引 AWSNEURON233 / AWSNEURON228。"
+    },
+    {
+      "id_": "AMDQ3CALL",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_c1ad7d73d77cdd466a86ae8b4c4d1df2/amd/db/841/9247/webcast_transcript/AMD_Q3_2026_Earnings_Call.pdf#page=3",
+      "title": "AMD Q3 2026 Earnings Call",
+      "publisher": "AMD",
+      "dates": "2026-11-03 · 财报会",
+      "location": "第 3 页，Lisa Su 开场发言，Data Center AI 与 MI455X 段",
+      "datum": "多家领先客户（明确包括 Anthropic）已有首批 Helios 机架上线。同期 MI455X 开始量产出货。未披露 Anthropic 首批机架数、芯片数或上线日期。",
+      "state": "补充交付证据",
+      "quote": "lead customers, including Anthropic, Meta, Microsoft, OpenAI, and Oracle, brought their first Helios racks online quickly."
+    },
+    {
+      "id_": "NSCALEORDER",
+      "url": "https://www.sec.gov/Archives/edgar/data/2110365/000119312526395475/ck0002110365-ex10_25.htm",
+      "title": "Nscale GPU MCC B1.1 LLC 与 Anthropic GPU 服务订单",
+      "publisher": "Nscale／SEC",
+      "dates": "2026-09-18 · SEC 申报附件",
+      "location": "Exhibit 10.25，GPU Services、Location、Delivery Schedule；交付表首行",
+      "datum": "订单列 Vera Rubin NVL72，每系统 72 GPU。具体站点、系统数量、总 GPU 数、容量和预计交付日期的表格字段均为遮盖值。",
+      "state": "补充合同原件",
+      "quote": "Total GPUs | Total Capacity | Expected Delivery Date"
+    },
+    {
+      "id_": "CIPHERENTRY",
+      "url": "https://investors.cipherdigital.com/static-files/2fbbb1c7-59b4-4f0c-8a01-1868499d05cd#page=22",
+      "title": "Cipher Digital 2026 年第三季度资料 · Barber Lake Construction Update",
+      "publisher": "Cipher",
+      "dates": "2026-11-02 · 8-K 附件",
+      "location": "PDF 第 22 页，Barber Lake Construction Update",
+      "datum": "披露承租方正在部署计算设备，首批 HPC 容量预计于 2026 Q4 交付。未给出 Anthropic 对该批实际验收的 MW。",
+      "state": "补充交付证据",
+      "quote": "Expected to deliver first HPC capacity in Q4 2026"
+    },
+    {
+      "id_": "AVGOQ4DATE",
+      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026",
+      "title": "Broadcom FY2026 Q4 财报日程公告",
+      "publisher": "博通",
+      "location": "正文首段",
+      "datum": "预计于美国时间 2026 年 12 月 9 日收盘后发布财报。该资料为披露日程，未提供 Anthropic 设备数量。",
+      "state": "后续核查节点",
+      "quote": "will report its fourth quarter and fiscal year 2026 financial results and business outlook on Wednesday, December 9, 2026"
+    },
+    {
+      "id_": "GOOGLEFUND",
+      "url": "https://investors.broadcom.com/news-releases/news-release-details/bank-america-blackstone-citi-and-morgan-stanley-announce",
+      "title": "Broadcom 与融资方关于 Anthropic 算力融资的联合公告",
+      "publisher": "博通及融资方",
+      "dates": "2026-10-26 · 联合公告",
+      "location": "正文第二、三段",
+      "datum": "630 亿美元融资框架属于现有战略算力安排，预计自 2027 年起交付。融资涵盖芯片及网络设备，未披露投产 IT MW 或客户已验收颗数。",
+      "state": "补充合同与融资证据",
+      "quote": "with expected deliveries starting in calendar 2027"
     }
   ],
   "copies": {

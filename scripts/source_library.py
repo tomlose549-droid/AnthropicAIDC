@@ -122,7 +122,7 @@ class Library:
             self.records[key] = {"id": id_ or self.manifest["ids"].get(key, "SRC-" + digest),
                                  "title": title, "publisher": publisher, "url": url,
                                  "dates": [], "locations": [], "uses": [], "data": [], "states": [],
-                                 "aliases": [], "urls": [], "quotes": [], "archive": {}}
+                                 "aliases": [], "urls": [], "quotes": [], "archive": {}, "support": [], "gaps": []}
         row = self.records[key]
         if not row["title"] or (title and row["title"] == row["url"]):
             row["title"] = title
@@ -155,7 +155,7 @@ class Library:
             metadata = popup.get(key, {})
             row = self.add(source["url"], id_=key, title=source["title"],
                            publisher=metadata.get("publisher", source["title"].split(" · ")[0]),
-                           dates=metadata.get("month", ""), use="H200 折算与远期试算",
+                           dates=metadata.get("date_detail",metadata.get("month", "")), use="H200 折算与远期试算",
                            datum=source.get("note", ""), state="已进入模型或试算说明")
             row["quotes"].append(source["quote"])
             if key in specs:
@@ -231,10 +231,25 @@ class Library:
             for url, position in workbook_links(path):
                 self.add(url, use=f'{path.name} · {position}', state="基线链接待核")
         for extra in self.manifest["additional"]:
-            item = {k: v for k, v in extra.items() if k != "archive"}
+            item = {k: v for k, v in extra.items() if k not in ("archive", "quote")}
             row = self.add(**item)
             if "archive" in extra:
                 row["archive"] = extra["archive"]
+            if extra.get("quote"):
+                row["quotes"].append(extra["quote"])
+        audit = json_file(self.output / "field_audit.json")
+        popup = json_file(self.evidence / "浮框资料索引.json")
+        for key, label in popup.items():
+            if label.get("support") and key in self.aliases:
+                row = self.aliases[key]
+                if label["support"] not in row["support"]:
+                    row["support"].append(label["support"])
+        for topic in audit["topics"]:
+            for key in topic["sources"]:
+                row = self.aliases[key]
+                note = f'{topic["name"]} · {topic["gap"]}'
+                if note not in row["gaps"]:
+                    row["gaps"].append(note)
         for row in effective_rows:
             adopted = (f'{row["年末"]} 年 · {row["批次"]} · 中档采用 {row["采用值"]} {row["单位"]}。'
                        + row["采用与去重理由"].split(" 原底稿记录：")[0])
@@ -263,7 +278,8 @@ class Library:
         self.manifest["ids"] = dict(sorted(stable_ids.items()))
         write_file(self.output / "archive.json", json.dumps(self.manifest, ensure_ascii=False, indent=2) + "\n")
         from source_library_view import render_library
-        render_library(self.output, records, self.manifest["inventory_date"])
+        render_library(self.output, records, self.manifest["inventory_date"], audit,
+                       {key: row["id"] for key, row in self.aliases.items()})
 
 
 if __name__ == "__main__":

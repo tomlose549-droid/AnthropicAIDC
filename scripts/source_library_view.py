@@ -30,6 +30,9 @@ summary { cursor:pointer;color:#12695d }
 blockquote { border-left:3px solid #75a398;margin:.35rem 0 0;padding-left:.7rem;overflow-wrap:anywhere }
 li { overflow-wrap:anywhere }
 footer { margin-top:24px;color:#445f65 }
+#field-audit { background:white;border:1px solid #cbd8d8;border-radius:8px;padding:12px 15px;margin-bottom:12px }
+.audit-topic { margin-top:1rem;border-top:1px solid #d0deda;padding-top:.5rem }
+.audit-topic :is(h3,p) { margin:.32rem 0 }
 """
 
 
@@ -57,7 +60,7 @@ def list_items(title, items):
     return f'<h3>{title}</h3><ul>' + "".join(f'<li>{escape(item)}</li>' for item in items) + '</ul>'
 
 
-def render_library(folder, records, as_of):
+def render_library(folder, records, as_of, audit, record_ids):
     from source_library import write_file
 
     cards = []
@@ -88,7 +91,9 @@ def render_library(folder, records, as_of):
             actions.append(f'<a class="local-copy" hidden href="../../{quote(archive_path)}">本地原件</a>')
         primary = row["data"][:1]
         details = '<p>原始网址 ' + link(row["url"], row["url"]) + '</p>'
+        details += list_items("信源支持", row.get("support", []))
         details += list_items("关键数据与口径", row["data"])
+        details += list_items("待补证据", row.get("gaps", []))
         details += list_items("原文与底稿定位", row["locations"])
         details += list_items("引用位置", row["uses"])
         if quotes:
@@ -137,7 +142,8 @@ def render_library(folder, records, as_of):
         md = [f'# {row["title"]}', "", f'- 信源 ID {aliases}', f'- 发布方 {publisher}',
               f'- 日期 {dates}', f'- 原文 <{row["url"]}>', f'- 归档状态 {kind}',
               f'- 盘点登记日期 {row.get("registered", as_of)}', f'- 项目使用 {status}', *archived]
-        for title, items in (("关键数据与口径", row["data"]), ("原文与底稿定位", row["locations"]),
+        for title, items in (("信源支持", row.get("support", [])), ("关键数据与口径", row["data"]),
+                             ("待补证据", row.get("gaps", [])), ("原文与底稿定位", row["locations"]),
                              ("引用位置", row["uses"]), ("其他入口", [f'<{u}>' for u in urls[1:]])):
             if items:
                 md.extend(["", "## " + title, "", *["- " + item for item in items]])
@@ -146,12 +152,21 @@ def render_library(folder, records, as_of):
         write_file(folder / "records" / (row["id"] + ".md"), "\n".join(md) + "\n")
     options = "".join(f'<option value="{escape(k)}">{escape(k)}（{n}）</option>'
                       for k, n in kind_counts.items())
+    audit_rows = []
+    for topic in audit["topics"]:
+        links = " · ".join(link(key, "#" + quote(record_ids[key])) for key in topic["sources"])
+        audit_rows.append(f'<section class="audit-topic"><h3>{escape(topic["name"])}</h3>'
+                          f'<p><strong>已证实</strong> · {escape(topic["finding"])}</p>'
+                          f'<p><strong>仍缺</strong> · {escape(topic["gap"])}</p>'
+                          f'<p><strong>更新条件</strong> · {escape(topic["trigger"])}</p><p>{links}</p></section>')
     page = f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>信源资料索引 · AnthropicAIDC</title><style>{STYLE}</style></head>
 <body><header><div class="wrap"><a href="../index.html">返回 AnthropicAIDC</a><h1>信源资料索引</h1>
 <p>查找原始资料、关键数据、引用位置和项目取值依据。盘点日期 {escape(as_of)}。</p></div></header>
 <main class="wrap">
+<details id="field-audit"><summary>标题缺项与不确定性核查 · {escape(audit["as_of"])}</summary>
+{"".join(audit_rows)}</details>
 <form id="filters"><label>搜索资料、关键词或信源 ID <input id="query" type="search" autocomplete="off"></label>
 <label>归档状态 <select id="kind"><option value="">全部</option>{options}</select></label>
 <label>项目使用 <select id="status"><option value="">全部</option><option value="待核">含待核</option>

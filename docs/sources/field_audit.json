@@ -1,0 +1,75 @@
+{
+  "as_of": "2026-12-06",
+  "topics": [
+    {
+      "name": "AWS 架构文档日期",
+      "finding": "Trainium2 所引 Neuron SDK 2.33.0 于 2026-10-19 发行；Trainium3 所引 2.28.1 于 2026-03-13 发行。",
+      "gap": "两张架构单页的首发日期未注明。浮框显示 SDK 版本发布月。",
+      "trigger": "取得单页官方发布日期或首次加入该架构页面的可核查版本记录。",
+      "sources": ["T2", "AWSNEURON233", "T3", "AWSNEURON228"]
+    },
+    {
+      "name": "AWS 已用 Trainium2 与新增 Trainium2／3",
+      "finding": "Amazon 12 月更新指出 Claude 在超过 100 万颗 Trainium2 上运行。4 月客户公告把接近 1 GW 描述为两代混合扩容计划。",
+      "gap": "缺每代独立新增已交付颗数、逐园区分配及年底可用状态。项目新增 32 万颗仍按中档假设。",
+      "trigger": "客户或 AWS 按期披露两代分别可用的颗数或 IT MW，并明确与基础百万颗是否重叠。",
+      "sources": ["AWS01", "AWSDEC"]
+    },
+    {
+      "name": "Google Ironwood 百万颗框架",
+      "finding": "博通点名 2026 年约 1 GW Ironwood 部署。Anthropic 招股书确认其 TPU 租赁容量部分自 2026 年上线。60 万颗为项目按约 1.7 kW/颗取整。",
+      "gap": "缺 Anthropic 年末验收颗数、客户 IT MW 和园区分配。季度供应链出货估算仍需与可用日期核对。",
+      "trigger": "博通美国时间 2026-12-09 财报及客户后续披露，核对部署、发货、上线、验收的实际口径。",
+      "sources": ["AVGOQ3", "EPOCHGW", "EPOCHQ3", "H02", "AVGOQ4DATE"]
+    },
+    {
+      "name": "Google TPU 8i 新框架",
+      "finding": "博通管理层点名 2027 年 5 GW 的 8i 计划。10 月融资公告确认该框架相关设备预计自 2027 年交付；3.5 GW 的博通渠道属于多吉瓦合作的一部分。",
+      "gap": "缺逐年客户验收 IT MW、场址和系统功率。首个 5 GW 之外的路线图也缺逐批确认。",
+      "trigger": "取得客户分期、设备型号、场址和可用的关键 IT MW，再用同一功率边界折算。",
+      "sources": ["AVGO8I", "G04", "GOOGLEFUND", "TPU8IPOWER", "8I"]
+    },
+    {
+      "name": "Azure GB300 与未来 Rubin",
+      "finding": "NVIDIA 确认 Microsoft Foundry 上的 Claude 已在 Azure 使用 GB300 NVL72；合作公告包含 Grace Blackwell 和 Vera Rubin。",
+      "gap": "缺客户具体园区、各年客户专属或可调用的颗数和未来换型比例。2026 年 10 万颗仍来自 200 IT MW 分期假设。",
+      "trigger": "寻找明确点名 Anthropic 的上线或验收记录及 GPU 数量，区分 Azure 平台其他客户的部署。",
+      "sources": ["AZGB300", "H05", "H02", "R"]
+    },
+    {
+      "name": "SpaceX Colossus 扩约",
+      "finding": "SpaceX 披露早期合同约 32.5 万颗 NVIDIA GPU。Anthropic 招股书披露扩约预计 2026 年 12 月全部交付，以及届时的月费。",
+      "gap": "缺扩约后实际验收日、客户总颗数和型号分布。费用无法直接换算为净新增 GPU。",
+      "trigger": "寻找客户披露的生效或验收记录，取得扩约后总数时先扣除与早期合同重合的部分。",
+      "sources": ["H03", "SPEXT", "H02", "JPM"]
+    },
+    {
+      "name": "AMD Helios／MI455X",
+      "finding": "AMD 三季度财报会称包括 Anthropic 在内的首批客户已有 Helios 机架上线。合作公告另列首个 1 GW 自 2027 年上半年开始部署。",
+      "gap": "缺 2026 年早期机架的园区、上线日、验收量和客户芯片数。后续 1 GW 也是分期计划。",
+      "trigger": "下一次项目或客户公告明确数量、年份与统计边界后，才决定是否增加年份或调整颗数。",
+      "sources": ["AMDQ3CALL", "H01", "MI", "H38"]
+    },
+    {
+      "name": "Nscale Monarch／Vera Rubin",
+      "finding": "Nscale 合同附件明确列出 Vera Rubin NVL72，每套 72 GPU。招股书确认 Monarch 四个客户批次按验收开始提供服务。",
+      "gap": "订单交付表对站点、系统数、GPU 总数、容量和预期交付日期作了遮盖。年度中档仍使用项目分期估计。",
+      "trigger": "等待可公开引用的逐批验收记录或客户分项公告。",
+      "sources": ["NSCALEORDER", "H06", "H07", "R"]
+    },
+    {
+      "name": "具名园区与客户容量",
+      "finding": "Cipher 披露 Barber Lake 承租方正在部署设备，首批 HPC 预计 2026 Q4 交付。TeraWulf 披露 Justified 约 401 MW 客户关键 IT 负载，按其计划从 2027 年末分期。Corsicana、Rockdale、River Bend 有具名租约或计划，Barber Lake 和 Abernathy 有客户登记。",
+      "gap": "主要缺 Anthropic 分园区实际验收的 IT MW、单厅验收日期及设备归属。州登记仅用于确认参与方。Lake Mariner 仍缺可单列的客户份额。",
+      "trigger": "按同一站点核对业主交付、客户验收、IT 边界及 TPU 框架重叠，再调整可用容量。",
+      "sources": ["CIPHERENTRY", "CIPHER", "G12", "G08", "G15", "G19", "G13"]
+    },
+    {
+      "name": "Trainium4、TPU 与 H200 折算",
+      "finding": "AWS 官方对比明确列出 Trainium4 对比 Trainium3 的 BF16 相对倍数；Google 和 JAX 可核对 TPU 的 BF16 单颗或单核峰值。",
+      "gap": "仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU 的原生同口径稠密 FP16 未核实，因此沿用 BF16 代理。",
+      "trigger": "厂商发布同口径的每颗稠密 FP16 规格或明确换算口径，并披露独立可归属的交付量。",
+      "sources": ["T4", "T4DATE", "I7", "8T", "8I"]
+    }
+  ]
+}

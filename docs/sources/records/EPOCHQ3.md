@@ -13,6 +13,10 @@
 - 公开许可 <https://creativecommons.org/licenses/by/4.0/>
 - 归档说明 保留 Epoch AI 正文和表格文字；图像等原件见原网址。
 
+## 待补证据
+
+- Google Ironwood 百万颗框架 · 缺 Anthropic 年末验收颗数、客户 IT MW 和园区分配。季度供应链出货估算仍需与可用日期核对。
+
 ## 引用位置
 
 - H200 折算与远期试算

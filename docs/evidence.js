@@ -59,6 +59,7 @@
     line.className = "popup-source";
     if (!announcement) line.append(source.month + " · " + source.publisher + " · ");
     line.append(externalLink(announcement ?? source.label, source.url));
+    if (source.support) line.append(" · " + source.support);
     return line;
   }
   function render(key) {

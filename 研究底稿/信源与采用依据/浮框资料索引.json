@@ -10,41 +10,190 @@
       "site": "具体AIDC园区未披露",
       "location": "Anthropic官方公告（2026-04-20）·首段·第2段·末段",
       "passages": [
-        {"paragraph": "首段", "text": "nearly 1GW total of Trainium2 and Trainium3"},
-        {"paragraph": "第2段", "text": "we currently use over one million Trainium2 chips"},
-        {"paragraph": "末段", "text": "nearly 1GW in total before the end of the year"}
+        {
+          "paragraph": "首段",
+          "text": "nearly 1GW total of Trainium2 and Trainium3"
+        },
+        {
+          "paragraph": "第2段",
+          "text": "we currently use over one million Trainium2 chips"
+        },
+        {
+          "paragraph": "末段",
+          "text": "nearly 1GW in total before the end of the year"
+        }
       ]
-    }
+    },
+    "support": "支持型号和扩容计划"
   },
-  "AWS03": {"month": "2025.10", "publisher": "Amazon", "label": "三季度业绩与 Rainier"},
-  "AWSDEC": {"month": "2026.12", "publisher": "Amazon", "label": "Trainium 供货与应用进展"},
-  "AVGOQ3": {"month": "2026.09", "publisher": "博通", "label": "财年三季度财报会", "url": "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call"},
-  "AVGO8I": {"month": "2026.09", "publisher": "博通", "label": "财年三季度财报会", "url": "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call"},
-  "AZGB300": {"month": "2026.06", "publisher": "NVIDIA", "label": "Claude 在 Azure 上线公告"},
-  "H03": {"month": "2026.06", "publisher": "SpaceX", "label": "最终招股书"},
-  "H01": {"month": "2026.07", "publisher": "AMD", "label": "Anthropic Helios 合作公告"},
-  "H05": {"month": "2025.11", "publisher": "Anthropic", "label": "Azure 与 NVIDIA 合作公告"},
-  "H06": {"month": "2026.11", "publisher": "Nscale", "label": "招股书修订稿"},
-  "H07": {"month": "2026.11", "publisher": "Aker", "label": "三季度业绩会材料"},
-  "H28": {"month": "2026.06", "publisher": "Epoch AI", "label": "Colossus 1 项目档案（更新）"},
-  "G08": {"month": "2026.11", "publisher": "Riot", "label": "三季度 10-Q"},
-  "G12": {"month": "2026.11", "publisher": "TeraWulf", "label": "Justified 项目 8-K"},
-  "G15": {"month": "2025.12", "publisher": "Hut 8", "label": "River Bend 合作公告"},
-  "G20": {"month": "2026.02", "publisher": "TeraWulf", "label": "2025 财年 10-K"},
-  "G24": {"month": "2025.11", "publisher": "Cipher", "label": "Barber Lake 追加容量公告"},
-  "SR2_06": {"month": "2026.11", "publisher": "Cipher", "label": "三季度财报会实录"},
-  "TR4": {"month": "2026.04", "publisher": "Anthropic", "label": "AWS 算力扩容公告"},
-  "SPEXT": {"month": "2026.11", "publisher": "Anthropic", "label": "最终招股书 · SpaceX 协议"},
-  "H200": {"month": "2025.11（更新）", "publisher": "联想", "label": "ThinkSystem H200 规格"},
-  "T2": {"publisher": "AWS", "label": "Trainium2 架构文档"},
-  "T3": {"publisher": "AWS", "label": "Trainium3 架构文档"},
-  "T4": {"publisher": "AWS", "label": "Trainium 产品比较"},
-  "H100": {"publisher": "NVIDIA", "label": "NeMo H100 算力参考"},
-  "GB200": {"publisher": "NVIDIA", "label": "GB200 NVL72 规格"},
-  "GB300": {"month": "2026.11", "publisher": "NVIDIA", "label": "GR00T 2 技术报告"},
-  "R": {"publisher": "NVIDIA", "label": "Vera Rubin NVL72 规格"},
-  "MI": {"month": "2026.07（产品发布）", "publisher": "AMD", "label": "MI455X 产品规格"},
-  "I7": {"month": "2026.12（更新）", "publisher": "Google Cloud", "label": "TPU7x 规格"},
-  "8T": {"publisher": "JAX", "label": "TPU 硬件参考"},
-  "8I": {"publisher": "JAX", "label": "TPU 硬件参考"}
+  "AWS03": {
+    "month": "2025.10",
+    "publisher": "Amazon",
+    "label": "三季度业绩与 Rainier",
+    "support": "支持集群规模"
+  },
+  "AWSDEC": {
+    "month": "2026.12",
+    "publisher": "Amazon",
+    "label": "Trainium 供货与应用进展",
+    "support": "支持使用规模下限"
+  },
+  "AVGOQ3": {
+    "month": "2026.09",
+    "publisher": "博通",
+    "label": "财年三季度财报会",
+    "url": "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call",
+    "support": "支持部署功率"
+  },
+  "AVGO8I": {
+    "month": "2026.09",
+    "publisher": "博通",
+    "label": "财年三季度财报会",
+    "url": "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call",
+    "support": "支持型号与部署计划"
+  },
+  "AZGB300": {
+    "month": "2026.06",
+    "publisher": "NVIDIA",
+    "label": "Claude 在 Azure 上线公告",
+    "support": "支持型号与上线"
+  },
+  "H03": {
+    "month": "2026.06",
+    "publisher": "SpaceX",
+    "label": "最终招股书",
+    "support": "支持早期合同总量"
+  },
+  "H01": {
+    "month": "2026.07",
+    "publisher": "AMD",
+    "label": "Anthropic Helios 合作公告",
+    "support": "支持型号与分期计划"
+  },
+  "H05": {
+    "month": "2025.11",
+    "publisher": "Anthropic",
+    "label": "Azure 与 NVIDIA 合作公告",
+    "support": "支持合同上限"
+  },
+  "H06": {
+    "month": "2026.11",
+    "publisher": "Nscale",
+    "label": "招股书修订稿",
+    "support": "支持园区和型号"
+  },
+  "H07": {
+    "month": "2026.11",
+    "publisher": "Aker",
+    "label": "三季度业绩会材料"
+  },
+  "H28": {
+    "month": "2026.06",
+    "publisher": "Epoch AI",
+    "label": "Colossus 1 项目档案（更新）"
+  },
+  "G08": {
+    "month": "2026.11",
+    "publisher": "Riot",
+    "label": "三季度 10-Q"
+  },
+  "G12": {
+    "month": "2026.11",
+    "publisher": "TeraWulf",
+    "label": "Justified 项目 8-K",
+    "support": "支持客户、合同容量与排期"
+  },
+  "G15": {
+    "month": "2025.12",
+    "publisher": "Hut 8",
+    "label": "River Bend 合作公告"
+  },
+  "G20": {
+    "month": "2026.02",
+    "publisher": "TeraWulf",
+    "label": "2025 财年 10-K"
+  },
+  "G24": {
+    "month": "2025.11",
+    "publisher": "Cipher",
+    "label": "Barber Lake 追加容量公告"
+  },
+  "SR2_06": {
+    "month": "2026.11",
+    "publisher": "Cipher",
+    "label": "三季度财报会实录",
+    "support": "支持项目进度"
+  },
+  "TR4": {
+    "month": "2026.04",
+    "publisher": "Anthropic",
+    "label": "AWS 算力扩容公告"
+  },
+  "SPEXT": {
+    "month": "2026.11",
+    "publisher": "Anthropic",
+    "label": "最终招股书 · SpaceX 协议"
+  },
+  "H200": {
+    "month": "2025.11（更新）",
+    "publisher": "联想",
+    "label": "ThinkSystem H200 规格"
+  },
+  "T2": {
+    "publisher": "AWS",
+    "label": "Trainium2 架构文档",
+    "support": "支持单颗规格",
+    "month": "2026.10（SDK 版本发布）",
+    "date_detail": "2026-10-19 · SDK 2.33.0 版本发布"
+  },
+  "T3": {
+    "publisher": "AWS",
+    "label": "Trainium3 架构文档",
+    "support": "支持单颗规格",
+    "month": "2026.03（SDK 版本发布）",
+    "date_detail": "2026-03-13 · SDK 2.28.1 版本发布"
+  },
+  "T4": {
+    "publisher": "AWS",
+    "label": "Trainium 产品比较",
+    "support": "支持 BF16 相对倍数"
+  },
+  "H100": {
+    "publisher": "NVIDIA",
+    "label": "NeMo H100 算力参考"
+  },
+  "GB200": {
+    "publisher": "NVIDIA",
+    "label": "GB200 NVL72 规格"
+  },
+  "GB300": {
+    "month": "2026.11",
+    "publisher": "NVIDIA",
+    "label": "GR00T 2 技术报告"
+  },
+  "R": {
+    "publisher": "NVIDIA",
+    "label": "Vera Rubin NVL72 规格"
+  },
+  "MI": {
+    "month": "2026.07（产品发布）",
+    "publisher": "AMD",
+    "label": "MI455X 产品规格"
+  },
+  "I7": {
+    "month": "2026.12（更新）",
+    "publisher": "Google Cloud",
+    "label": "TPU7x 规格",
+    "support": "支持 BF16 规格"
+  },
+  "8T": {
+    "publisher": "JAX",
+    "label": "TPU 硬件参考",
+    "support": "支持 BF16 规格"
+  },
+  "8I": {
+    "publisher": "JAX",
+    "label": "TPU 硬件参考",
+    "support": "支持 BF16 规格"
+  }
 }
