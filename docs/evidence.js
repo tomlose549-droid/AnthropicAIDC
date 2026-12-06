@@ -23,12 +23,20 @@
     link.rel = "noopener noreferrer";
     return link;
   }
-  function sourceArticle(id, batch) {
+  function sourceArticle(id, batch, presentation) {
     const s = sources[id];
     const article = node("article");
-    article.append(externalLink(s.title, s.url), node("small", [s.publisher, s.date, s.location].join(" · ")));
-    for (const p of s.passages) {
+    const location = presentation?.location ?? [s.publisher, s.date, s.location].join(" · ");
+    article.append(externalLink(s.title, s.url), node("small", location));
+    for (const p of presentation?.passages ?? s.passages) {
       if (!p.batches || p.batches.includes(batch)) {
+        if (p.paragraph) {
+          const paragraphUrl = new URL(s.url);
+          paragraphUrl.hash = ":~:text=" + encodeURIComponent(p.text).replace(/-/g, "%2D");
+          const label = node("p");
+          label.append(externalLink("官方公告·" + p.paragraph, paragraphUrl.href));
+          article.append(label);
+        }
         const excerpt = node("blockquote", p.text);
         excerpt.lang = "en";
         article.append(excerpt);
@@ -45,11 +53,12 @@
       article.append(index);
     }
   }
-  function sourceLine(id) {
+  function sourceLine(id, announcement) {
     const source = popupSources[id];
-    const line = node("span", source.month + " · " + source.publisher + " · ");
+    const line = node("span");
     line.className = "popup-source";
-    line.append(externalLink(source.label, source.url));
+    if (!announcement) line.append(source.month + " · " + source.publisher + " · ");
+    line.append(externalLink(announcement ?? source.label, source.url));
     return line;
   }
   function render(key) {
@@ -65,14 +74,19 @@
       const summary = node("summary");
       const lines = node("span");
       lines.className = "popup-lines";
-      const name = node("span", row.caption + " · " + format.format(row.value) + " " + row.unit);
-      name.className = "popup-name";
       const [primary, ...others] = row.sources;
-      lines.append(name, sourceLine(primary));
+      const {chipBatch} = popupSources[primary];
+      const presentation = metric === "芯片" && chipBatch?.name === row.name ? chipBatch : null;
+      const quantity = format.format(row.value) + " " + row.unit;
+      const caption = presentation?.caption.replace("{quantity}", quantity) ?? row.caption + " · " + quantity;
+      const name = node("span", caption);
+      name.className = "popup-name";
+      lines.append(name, sourceLine(primary, presentation?.announcement));
       summary.append(lines);
       detail.append(summary);
-      if (row.site) detail.append(node("p", "园区 · " + row.site));
-      detail.append(sourceArticle(primary, row.name), node("p", "研究采用 · " + row.reason),
+      const site = presentation?.site ?? (row.site && "园区 · " + row.site);
+      if (site) detail.append(node("p", site));
+      detail.append(sourceArticle(primary, row.name, presentation), node("p", "研究采用 · " + row.reason),
         node("small", "底稿位置 · " + row.cell));
       for (const [prefix, url] of Object.entries(books)) {
         if (row.cell.includes(prefix + "·")) detail.append(externalLink(prefix + "表", url), " ");

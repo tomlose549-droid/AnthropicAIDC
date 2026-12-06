@@ -1,5 +1,21 @@
 {
-  "AWS01": {"month": "2026.04", "publisher": "Anthropic", "label": "AWS 算力扩容公告"},
+  "AWS01": {
+    "month": "2026.04",
+    "publisher": "Anthropic",
+    "label": "AWS 算力扩容公告",
+    "chipBatch": {
+      "name": "新增 Trainium 混合批次",
+      "caption": "AWS 新增{quantity} · Trainium2／3",
+      "announcement": "Anthropic（2026.04）发布的官方公告",
+      "site": "具体AIDC园区未披露",
+      "location": "Anthropic官方公告（2026-04-20）·首段·第2段·末段",
+      "passages": [
+        {"paragraph": "首段", "text": "nearly 1GW total of Trainium2 and Trainium3"},
+        {"paragraph": "第2段", "text": "we currently use over one million Trainium2 chips"},
+        {"paragraph": "末段", "text": "nearly 1GW in total before the end of the year"}
+      ]
+    }
+  },
   "AWS03": {"month": "2025.10", "publisher": "Amazon", "label": "三季度业绩与 Rainier"},
   "AWSDEC": {"month": "2026.12", "publisher": "Amazon", "label": "Trainium 供货与应用进展"},
   "AVGOQ3": {"month": "2026.09", "publisher": "博通", "label": "财年三季度财报会", "url": "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call"},
