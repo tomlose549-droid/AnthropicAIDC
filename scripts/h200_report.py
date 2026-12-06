@@ -113,10 +113,12 @@ class H200Report:
         return (f'<article>{link(s["title"], s["url"])}'
                 f'<blockquote lang="en">{escape(s["quote"])}</blockquote></article>')
 
-    def batch_evidence(self, record, link):
+    def batch_evidence(self, record, link, include_heading=True):
         row, rule, values = record
-        parts = [f'<h4>{escape(row["批次"])} · 中档实物 {stock_number("芯片",rule["counts"]["mid"])} 万颗 · {row["等级"]} 级</h4>',
-                 f'<p>{escape(rule["note"])}</p>']
+        parts = []
+        if include_heading:
+            parts.append(f'<h4>{escape(row["批次"])} · 中档实物 {stock_number("芯片",rule["counts"]["mid"])} 万颗 · {row["等级"]} 级</h4>')
+        parts.append(f'<p>{escape(rule["note"])}</p>')
         for mode in ("low", "mid", "high"):
             count = stock_number("芯片",rule["counts"][mode])
             model = self.mix_text(rule[mode])
@@ -134,7 +136,7 @@ class H200Report:
             parts.append(self.article(s, link))
         return ''.join(parts)
 
-    def render(self, section, table, link, img, image_dir, source_url):
+    def render(self, section, table, link, img, image_dir, source_url, popup):
         live = image_dir == "figures"
         def chart(name, title, width, height, shapes, targets):
             svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}"><title>{title}</title>'
@@ -171,6 +173,7 @@ class H200Report:
                 shapes += [label(8,y+14,s["name"]),rect(x0,y,width,19,"#167b70" if precision=="FP16" else "#8266a8"),
                            label(x0+width+9,y+15,number(rate,3))]
                 targets.append((x0,y,width,19,f'{s["name"]} · {number(rate,3)} 颗 H200 等效',
+                                popup.source_line(s["id"],link) +
                                 f'<p>{s["precision"]} · {s["tflops"]:,} ÷ 990。{s["note"]}</p>'+self.article(s,link)
                                 + (self.article(self.specs["H200"],link) if s["id"]!="H200" else "")))
             baseline = x0+scale
@@ -189,6 +192,14 @@ class H200Report:
                 f'<p>规格与批次映射复核于 {self.as_of}。'+link("查看研究底稿和原文摘录",source_url)+'</p>')
 
         years = self.stock.years
+        def popup_batch(record, mode):
+            row, _, values = record
+            name, primary, site = popup.stock_item(row)
+            return (f'<details class="popup-entry"><summary><span class="popup-lines">'
+                    f'<span class="popup-name">{escape(name)} · {number(values[mode],2)} 万颗 H200 等效</span>'
+                    + popup.source_line(primary,link) + f'</span></summary><p>园区 · {escape(site)}</p>'
+                    + self.batch_evidence(record,link,include_heading=False) + '</details>')
+
         def annual_chart(mode, filename, title):
             step = 250 if mode == "mid" else 60
             ceiling = step * ceil(max(sum(self.summary(y,mode)[0].values()) for y in years)/step)
@@ -212,7 +223,7 @@ class H200Report:
                     selected = [entry for entry in self.rows[year] if entry[2][mode] is not None and
                                 (entry[0]["等级"] if entry[1]["strict"] else "D")==g]
                     targets.append((x-24,y,48,h,f"{year} 年 · {title} · {g} · {number(val,2)} 万颗 H200 等效",
-                                    ''.join(self.batch_evidence(entry,link) for entry in selected)))
+                                    ''.join(popup_batch(entry,mode) for entry in selected)))
                 shapes += [label(x,y-7,number(sum(vals.values())),"middle"),label(x,bottom+25,year,"middle")]
             return chart(filename,title,900,326,shapes,targets)
 

@@ -1,7 +1,8 @@
 (() => {
-  const {groups, sources, books} = JSON.parse(document.getElementById("stock-evidence").textContent);
+  const {groups, sources, popupSources, books} = JSON.parse(document.getElementById("stock-evidence").textContent);
   const panel = document.getElementById("source-panel");
   const heading = document.getElementById("source-heading");
+  const subheading = document.getElementById("source-subheading");
   const body = panel.querySelector(".panel-body");
   const close = panel.querySelector(".close-panel");
   const format = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 4});
@@ -36,31 +37,42 @@
     if (s.indexedUrl !== s.url) article.append(externalLink("底稿收录的完整文件", s.indexedUrl));
     return article;
   }
+  function sourceLine(id) {
+    const source = popupSources[id];
+    const line = node("span", source.month + " · " + source.publisher + " · ");
+    line.className = "popup-source";
+    line.append(externalLink(source.label, source.url));
+    return line;
+  }
   function render(key) {
     const [metric, year, grade] = key.split("/");
     const rows = groups[key];
     const total = rows.reduce((n, row) => n + row.value, 0);
     heading.textContent = year + " 年 · " + metric + " · " + grade + " " + grades[grade] + " · " + format.format(total) + " " + rows[0].unit;
+    subheading.textContent = "规模为项目中档估算";
     body.replaceChildren();
-    for (const [index, row] of rows.entries()) {
+    for (const row of rows) {
       const detail = node("details");
-      detail.open = index === 0;
-      detail.append(node("summary", row.name + " · " + format.format(row.value) + " " + row.unit));
-      const refs = [...row.sources];
-      // Put the disclosure closest to the adopted number above the supporting context.
-      const primary = {"Barber Lake": year === "2026" ? "SR2_06" : "G24", "Abernathy": "G20",
-        "TPU 容量扣除具名园区后的余额": "G01", "Colossus 1 客户份额": "H28",
-        "Monarch 专属 Rubin 批次": "H07"}[row.name];
-      if (primary && refs.includes(primary)) refs.unshift(...refs.splice(refs.indexOf(primary), 1));
-      detail.append(sourceArticle(refs[0], row.name), node("p", "研究采用 · " + row.reason),
+      detail.className = "popup-entry";
+      const summary = node("summary");
+      const lines = node("span");
+      lines.className = "popup-lines";
+      const name = node("span", row.caption + " · " + format.format(row.value) + " " + row.unit);
+      name.className = "popup-name";
+      const [primary, ...others] = row.sources;
+      lines.append(name, sourceLine(primary));
+      summary.append(lines);
+      detail.append(summary);
+      if (row.site) detail.append(node("p", "园区 · " + row.site));
+      detail.append(sourceArticle(primary, row.name), node("p", "研究采用 · " + row.reason),
         node("small", "底稿位置 · " + row.cell));
       for (const [prefix, url] of Object.entries(books)) {
         if (row.cell.includes(prefix + "·")) detail.append(externalLink(prefix + "表", url), " ");
       }
-      if (refs.length > 1) {
+      if (others.length) {
         const more = node("details");
-        more.append(node("summary", "其他依据（" + (refs.length - 1) + "）"));
-        for (const id of refs.slice(1)) more.append(sourceArticle(id, row.name));
+        more.append(node("summary", "其他依据（" + others.length + "）"));
+        for (const id of others) more.append(sourceArticle(id, row.name));
         detail.append(more);
       }
       body.append(detail);
@@ -96,9 +108,12 @@
       if (active) active.setAttribute("aria-expanded", "false");
       active = trigger;
       if (trigger.dataset.proof) {
-        heading.textContent = trigger.getAttribute("aria-label");
+        heading.textContent = trigger.getAttribute("aria-label").replace(/，查看依据$/, "");
         body.replaceChildren(document.getElementById(trigger.dataset.proof).content.cloneNode(true));
-        for (const a of body.querySelectorAll("a")) {
+        const mainSource = body.firstElementChild;
+        if (mainSource?.classList.contains("popup-source")) subheading.replaceChildren(mainSource);
+        else subheading.textContent = "按批次列示规模与主要来源";
+        for (const a of panel.querySelectorAll("a")) {
           a.target = "_blank";
           a.rel = "noopener noreferrer";
         }

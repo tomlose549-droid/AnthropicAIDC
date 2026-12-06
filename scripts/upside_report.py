@@ -6,7 +6,7 @@ from html import escape
 from h200_report import TPU_POWER, weights
 
 
-def upside_section(h200, section, link, image_dir, source_url):
+def upside_section(h200, section, link, image_dir, source_url, popup):
     if image_dir != "figures":
         section("h200-upside", "远期增量试算",
                 '<p><a href="https://tomlose549-droid.github.io/AnthropicAIDC/index.html#h200-upside">打开 2027–2030 年交互式瀑布图</a></p>')
@@ -44,17 +44,17 @@ def upside_section(h200, section, link, image_dir, source_url):
     data = json.dumps(settings).replace("<", "\\u003c")
     options = "".join(f'<option value="{year}">{year} 年末</option>' for year in years)
     notes = {
-        "aws": ("替换已计入的三代时扣回三代算力。仅在客户明确获得独立新增量时选净新增。",
+        "aws": ("TR4", "替换已计入的三代时扣回三代算力。仅在客户明确获得独立新增量时选净新增。",
                 [h200.refs["TR4"], h200.refs["T4DATE"], h200.specs["T3"], h200.specs["T4"]]),
-        "space": ("填入超过当年中档早期合同的扩约量。2029 年起中档未预设续期，可填该年获证仍可用的客户净增量。",
+        "space": ("SPEXT", "填入超过当年中档早期合同的扩约量。2029 年起中档未预设续期，可填该年获证仍可用的客户净增量。",
                   [h200.refs["SPEXT"], h200.refs["JPM"], h200.specs["H200"], h200.specs["GB300"]]),
-        "google": ("填写首个 5 GW 框架之外、年末可用的客户 IT GW。博通将后续增量指向 2028 年。试算假设后续仍采用 TPU 8i，系统功率按 1.885–2.340 kW/颗。",
+        "google": ("AVGO8I", "填写首个 5 GW 框架之外、年末可用的客户 IT GW。博通将后续增量指向 2028 年。试算假设后续仍采用 TPU 8i，系统功率按 1.885–2.340 kW/颗。",
                    [h200.refs["AVGO8I"], h200.refs["TPU8IPOWER"], h200.specs["8I"]]),
     }
     templates = "".join(
-        f'<template id="upside-proof-{key}"><p>{escape(note)}</p>' +
+        f'<template id="upside-proof-{key}">{popup.source_line(primary,link)}<p>{escape(note)}</p>' +
         "".join(h200.article(source, link) for source in sources) + "</template>"
-        for key, (note, sources) in notes.items()
+        for key, (primary, note, sources) in notes.items()
     )
     controls = f"""
 <form id="upside-form">

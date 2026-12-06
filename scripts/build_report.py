@@ -11,6 +11,7 @@ from urllib.parse import quote
 
 from stock_report import DISPLAY_UNITS, YearEndStock, display_value, report_number, stock_number
 from h200_report import H200Report
+from popup_presentation import PopupPresentation
 from upside_report import upside_section
 from PIL import Image, ImageDraw, ImageFont
 
@@ -48,6 +49,7 @@ for key, ref in h200.refs.items():
     extra_excerpts[key] = {**ref, "passages":[{"text":ref["quote"]}]}
 stock = YearEndStock(list(h200.middle_rows()),source_index)
 excerpts = {**excerpts, **extra_excerpts}
+popup = PopupPresentation(EVIDENCE / "浮框资料索引.json", {**excerpts, **h200.specs})
 for row in stock.rows:
     for key in row["信源ID"].split():
         passages = excerpts[key]["passages"]
@@ -165,8 +167,8 @@ def report(image_dir):
         '<p>A 直接核实，需有对应年末、客户与单位的披露。B 较强依据，允许有限的年末延续推断。C 有据测算，依赖分期或换算。D 情景推测，含较强的兑现、分配或远期续用假设。某级合计为零表示该年没有采用该等级的记录。等级针对具体年份和指标，同一项目的颗数与 MW 可以不同级。</p>',
         '<p>底稿　'+link('逐年采用明细',url(ledger_path))+' · '+link('信源索引',url(index_path))+' · '+link('待核与排除',url(excluded_path))+'。明细中甲指 '+link('ChatGPT 基线',url(next((BASE/'01_基线').glob('*v3_1.xlsx'))))+'，乙指 '+link('Gemini 基线',url(next((BASE/'01_基线').glob('*v3.xlsx'))))+'。原始工作簿记录估算参数；外部链接支持合同或项目事实。</p>')
     section('chips','年末可用芯片 · 中档（万颗）',*stock.section("芯片",figure,table,link))
-    h200.render(section,table,link,IMG,image_dir,url(h200_path))
-    upside_section(h200,section,link,image_dir,url(h200_path))
+    h200.render(section,table,link,IMG,image_dir,url(h200_path),popup)
+    upside_section(h200,section,link,image_dir,url(h200_path),popup)
     section('capacity','年末园区与云端可用容量 · 中档（IT MW）',
         '<p>Google 既有 Ironwood 框架按约 1,000 IT MW 计，与 60 万颗的取整估算对应。新增 8i 框架按 2027 年 2,500 IT MW、2028 年起 5,000 IT MW 计。</p>',
         '<p>具名场址优先列示。为防止场地与设备合同重叠，六个可能承载框架设备的园区全额冲减未映射 TPU 容量，再计余额。这是最大重叠假设，各站的实际芯片归属仍待核实。AWS、Azure NVIDIA、SpaceX、Nscale 及 AMD 首批分别按所列客户批次估计。功率边界或排期依赖假设的行已降级。</p>',
@@ -232,14 +234,20 @@ sources = {key: {**excerpt, "publisher": stock.sources[key]["发布方"],
 groups = {}
 for row in stock.rows:
     key = "/".join(row[column] for column in ("指标", "年末", "等级"))
+    caption, primary, site = popup.stock_item(row)
+    refs = row["信源ID"].split()
+    assert primary in refs and primary in popup.sources, (row["批次"], primary)
     groups.setdefault(key, []).append({
         "name": row["批次"], "value": float(display_value(row["指标"], row["采用值"])), "unit": DISPLAY_UNITS[row["指标"]],
-        "reason": row["采用与去重理由"], "cell": row["底稿定位"], "sources": row["信源ID"].split()})
+        "caption": caption, "site": site, "reason": row["采用与去重理由"], "cell": row["底稿定位"],
+        "sources": [primary, *[key for key in refs if key != primary]]})
 books = {prefix: url(next((BASE / "01_基线").glob(pattern)))
          for prefix, pattern in [("甲", "*v3_1.xlsx"), ("乙", "*v3.xlsx")]}
-payload = json.dumps({"groups": groups, "sources": sources, "books": books}, ensure_ascii=False).replace("<", "\\u003c")
+payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources, "books": books},
+                     ensure_ascii=False).replace("<", "\\u003c")
 panel = ('<aside hidden id="source-panel" role="dialog" aria-labelledby="source-heading">'
-         '<div class="panel-head"><h3 id="source-heading"></h3><button type="button" class="close-panel" aria-label="关闭证据浮框">关闭</button></div>'
+         '<div class="panel-head"><div class="panel-heading"><h3 id="source-heading"></h3><div id="source-subheading"></div></div>'
+         '<button type="button" class="close-panel" aria-label="关闭证据浮框">关闭</button></div>'
          '<div class="panel-body"></div></aside>'
          f'<script id="stock-evidence" type="application/json">{payload}</script>'
          '<script defer src="evidence.js"></script><script defer src="upside.js"></script>')
