@@ -1,8 +1,8 @@
 # Trainium3SR and Trainium4
 
-- 信源 ID AWSDEC、T4DATE
+- 信源 ID AWSDEC、T4DATE、PWR-AWSDEC
 - 发布方 Amazon
-- 日期 2026-12-01
+- 日期 2026-12-01 · 公告发布 2026-12-01
 - 原文 <https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-06
@@ -12,15 +12,21 @@
 
 - 支持使用规模下限
 
+## 关键数据与口径
+
+- Claude 用逾 100 万颗 Trainium2。Trainium4 预计 2027 年下半年可用。
+
 ## 待补证据
 
-- AWS 已用 Trainium2 与新增 Trainium2／3 · 缺每代独立新增已交付颗数、逐园区分配及年底可用状态。项目新增 32 万颗仍按中档假设。
+- AWS 已用 Trainium2 与新增 Trainium2／3 · 项目以第三方估计的 900 MW 暂按集群 IT 功率折算，中档约 82.5 万颗。实际交付、逐园区分配及与基础百万颗的重叠待核。
 - Trainium4、TPU 与 H200 折算 · 仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU7x 以 BF16 代理，TPU 8t／8i 采用 FP8÷2 情景估算。
+- 集群 IT 功耗、园区功率和芯片颗数 · Trainium2／3 的中档分摊仍含跨架网络、存储和管理功耗假设。900 MW 的 IT 边界、实际交付量和基础百万颗的重叠待核。Trainium4 系统功耗待核。
 
 ## 原文与底稿定位
 
 - Trainium / Claude models
 - Amazon · Trainium4 供货时间
+- Trainium4: ahead of early performance goals、From chatbots to robots
 
 ## 引用位置
 
@@ -37,6 +43,7 @@
 - 2030 年 · Trainium2 基础批次 · 中档采用 1200.0 IT MW。2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
 - GitHub Pages 展示页
 - 06_年度实绩/第六步校核意见.md
+- 芯片与集群功耗折算.xlsx · 信源表 AWSDEC · 主页面「芯片与集群功耗参数」· Trainium4
 
 ## 引用短摘
 

@@ -1,12 +1,16 @@
 # ToAlpha · The Great Unbundling of AI ASICs，第 5 页
 
-- 信源 ID TPU8IPOWER
+- 信源 ID TPU8IPOWER、PWR-TOALPHA
 - 发布方 ToAlpha
-- 日期 发布时间待核
+- 日期 报告发布 2026-10
 - 原文 <https://toalpha.tw/reports/toalpha-ai-asic-unbundling-20261016-en.pdf#page=5>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-06
 - 项目使用 已进入模型或试算说明、已进入年度模型、已引用
+
+## 关键数据与口径
+
+- 8i 估计 1.3 kW/颗，机架系数 1.45–1.8 倍。
 
 ## 待补证据
 
@@ -15,6 +19,7 @@
 ## 原文与底稿定位
 
 - ToAlpha · The Great Unbundling of AI ASICs，第 5 页
+- PDF 第 5 页，8i 芯片功耗及 rack-level factor
 
 ## 引用位置
 
@@ -24,6 +29,7 @@
 - 2029 年 · 新一代 TPU 框架 · 中档采用 2366864 颗。中档按 5,000 IT MW ÷ 2.1125 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。
 - 2030 年 · 新一代 TPU 框架 · 中档采用 2366864 颗。中档按 5,000 IT MW ÷ 2.1125 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。
 - GitHub Pages 展示页
+- 芯片与集群功耗折算.xlsx · 信源表 TOALPHA · 主页面「芯片与集群功耗参数」· TPU 8i、TPU 8t
 
 ## 引用短摘
 

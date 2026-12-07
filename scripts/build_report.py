@@ -9,6 +9,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
+from cluster_parameters import WORKBOOK_NAME, load_parameters, parameter_section
 from stock_report import DISPLAY_UNITS, YearEndStock, display_value, report_number, stock_number
 from h200_report import H200Report
 from popup_presentation import PopupPresentation
@@ -42,7 +43,9 @@ stock = YearEndStock(read_csv(ledger_path),source_index)
 excerpt_path = EVIDENCE / "原文摘录" / "采用批次引文.json"
 excerpts = json.loads(excerpt_path.read_text(encoding="utf-8"))
 h200_path = EVIDENCE / "H200折算" / "规格与批次映射.json"
-h200 = H200Report(h200_path, stock, excerpts)
+power_workbook = EVIDENCE / WORKBOOK_NAME
+power_chips, _, aws_2026 = load_parameters(power_workbook)
+h200 = H200Report(h200_path, stock, excerpts, aws_2026)
 extra_excerpts = {}
 for key, ref in h200.refs.items():
     extra_excerpts[key] = {**ref, "passages":[{"text":ref["quote"]}]}
@@ -165,6 +168,11 @@ def report(image_dir):
         '<p>A 直接核实，需有对应年末、客户与单位的披露。B 较强依据，允许有限的年末延续推断。C 有据测算，依赖分期或换算。D 情景推测，含较强的兑现、分配或远期续用假设。某级合计为零表示该年没有采用该等级的记录。等级针对具体年份和指标，同一项目的颗数与 MW 可以不同级。</p>',
         '<p>年末测算按项目与批次汇总。各项采用值、证据等级、分期及去重依据见'+link('《逐年采用明细》',url(ledger_path))+'，待确认事项见'+link('《待核与排除》',url(excluded_path))+'。原文可按信源编号在'+link('信源资料索引','sources/index.html')+'中查阅。</p>')
     section('chips','年末可用芯片 · 中档（万颗）',*stock.section("芯片",figure,table,link))
+    power_index = ("sources/index.html" if image_dir == "figures" else
+                   "https://tomlose549-droid.github.io/AnthropicAIDC/sources/index.html")
+    local_workbook = "../" + quote(power_workbook.relative_to(ROOT).as_posix()) if image_dir == "figures" else ""
+    section('cluster-parameters','芯片与集群功耗参数',
+            *parameter_section(power_chips, h200.specs, table, link, url(power_workbook), power_index, local_workbook))
     h200.render(section,table,link,IMG,image_dir,url(h200_path),popup)
     upside_section(h200,section,link,image_dir,url(h200_path),popup)
     section('capacity','年末园区与云端可用容量 · 中档（IT MW）',
@@ -217,12 +225,21 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 table:has(th:nth-child(7)):not(:has(th:nth-child(8))) th:nth-child(2){border-top:5px solid #234979} table:has(th:nth-child(7)) th:nth-child(3){border-top:5px solid #168577} table:has(th:nth-child(7)) th:nth-child(4){border-top:5px solid #e4ae3a} table:has(th:nth-child(7)) th:nth-child(5){border-top:5px solid #8266a8}
 th{background:#e9f2ef;color:#1b4a47}tbody tr:nth-child(even){background:#f7faf9}
 details{margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}
+.cluster-table-scroll{overflow-x:auto}
+.cluster-table-scroll:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.cluster-table-scroll table{min-width:960px}
+.cluster-table-scroll table thead th{border-top:0}
+.cluster-table-scroll th,.cluster-table-scroll td{padding:9px 8px}
+.cluster-table-scroll td:nth-child(n+5):nth-child(-n+8){text-align:right;white-space:nowrap}
+.cluster-table-scroll details{margin:0;min-width:6em}
+.cluster-table-scroll details[open]{min-width:14em}
+.cluster-table-scroll details p{font-size:.87rem;overflow-wrap:anywhere}
 
-@media(max-width:650px){table{display:block;overflow-x:auto}th,td{min-width:76px;padding:8px}nav a{font-size:.94rem}}
+@media(max-width:650px){table{display:block;overflow-x:auto}th,td{min-width:76px;padding:8px}nav a{font-size:.94rem}.cluster-table-scroll table{display:table}}
 """
 title="Anthropic 年末算力测算"
 intro=f'2025–2030 年末存量 · 实绩资料截止 {cutoff} · 折算依据复核至 {h200.as_of}'
-nav=' '.join(f'<a href="#{k}">{v}</a>' for k,v in [('observed','年末总览'),('chips','芯片规模'),('h200-models','单颗 H200 折算'),('h200-annual','年度 H200 等效'),('h200-upside','远期增量试算'),('capacity','园区容量'),('allocation','专项核查'),('timeline','交付时间线'),('sources','证据表')]) + ' ' + link('信源资料索引','sources/index.html')
+nav=' '.join(f'<a href="#{k}">{v}</a>' for k,v in [('observed','年末总览'),('chips','芯片规模'),('cluster-parameters','芯片与功耗'),('h200-models','单颗 H200 折算'),('h200-annual','年度 H200 等效'),('h200-upside','远期增量试算'),('capacity','园区容量'),('allocation','专项核查'),('timeline','交付时间线'),('sources','证据表')]) + ' ' + link('信源资料索引','sources/index.html')
 page=f'<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{style}</style></head><body><header><div class="wrap"><span class="brand">AnthropicAIDC</span><h1>{title}</h1><p>{intro}</p></div></header><nav aria-label="图表导航"><div class="wrap">{nav}</div></nav><main>{report('figures')}</main></body></html>'
 source_library = Library(ROOT)
 source_library.build(page)

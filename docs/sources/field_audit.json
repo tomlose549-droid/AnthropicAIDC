@@ -16,11 +16,12 @@
     {
       "name": "AWS 已用 Trainium2 与新增 Trainium2／3",
       "finding": "Amazon 12 月更新指出 Claude 在超过 100 万颗 Trainium2 上运行。4 月客户公告把接近 1 GW 描述为两代混合扩容计划。",
-      "gap": "缺每代独立新增已交付颗数、逐园区分配及年底可用状态。项目新增 32 万颗仍按中档假设。",
+      "gap": "项目以第三方估计的 900 MW 暂按集群 IT 功率折算，中档约 82.5 万颗。实际交付、逐园区分配及与基础百万颗的重叠待核。",
       "trigger": "客户或 AWS 按期披露两代分别可用的颗数或 IT MW，并明确与基础百万颗是否重叠。",
       "sources": [
         "AWS01",
-        "AWSDEC"
+        "AWSDEC",
+        "PWR-CTSC"
       ]
     },
     {
@@ -153,6 +154,29 @@
         "8T",
         "8I",
         "SRC-7fcb28f15481"
+      ]
+    },
+    {
+      "name": "集群 IT 功耗、园区功率和芯片颗数",
+      "finding": "参数表收录单芯片 TDP 或估计值，以及每颗分摊的集群 IT 功耗。GB300 和 MI455X 分别有施耐德参考设计，Colossus 首批有招股书项目校验。",
+      "gap": "Trainium2／3 的中档分摊仍含跨架网络、存储和管理功耗假设。900 MW 的 IT 边界、实际交付量和基础百万颗的重叠待核。Trainium4 系统功耗待核。",
+      "trigger": "取得同部署的供应商整机与网络存储功率清单，或客户明确披露可归属的年末 IT MW、验收颗数和批次覆盖。",
+      "sources": [
+        "PWR-CTSC",
+        "PWR-AWS01",
+        "PWR-EPOCH2",
+        "PWR-SEMI3",
+        "PWR-AWSDEC",
+        "PWR-GB300D",
+        "PWR-HELIOS",
+        "PWR-COL"
+      ],
+      "gap_sources": [
+        "PWR-CTSC",
+        "PWR-AWS01",
+        "PWR-EPOCH2",
+        "PWR-SEMI3",
+        "PWR-AWSDEC"
       ]
     }
   ]

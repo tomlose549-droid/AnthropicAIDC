@@ -17,6 +17,19 @@
       }
     ]
   },
+  "PWR-CTSC": {
+    "title": "A US-China Net Assessment in AI Compute",
+    "url": "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total",
+    "location": "Anthropic 小节的 Amazon Trainium 条目",
+    "passages": [
+      {
+        "text": "We estimate 900 MW total, split equally between the two chips.",
+        "batches": [
+          "新增 Trainium 混合批次"
+        ]
+      }
+    ]
+  },
   "AWS03": {
     "title": "Amazon.com Announces Third Quarter Results",
     "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/",

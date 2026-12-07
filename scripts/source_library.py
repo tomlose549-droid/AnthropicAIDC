@@ -228,6 +228,8 @@ class Library:
                 row["quotes"].append(extra["quote"])
         audit = json_file(self.output / "field_audit.json")
         popup = json_file(self.evidence / "浮框资料索引.json")
+        history = self.output / "history.json"
+        previous_records = json_file(history) if history.is_file() else {}
         for key, label in popup.items():
             if label.get("support") and key in self.aliases:
                 row = self.aliases[key]
@@ -241,7 +243,7 @@ class Library:
                     row["gaps"].append(note)
         for key, row in self.records.items():
             row["archive"].update(self.manifest["copies"].get(key, {}))
-            row["registered"] = self.manifest["inventory_date"]
+            row["registered"] = previous_records.get(key, {}).get("registered", self.manifest["inventory_date"])
             if not row["title"]:
                 path = urlsplit(row["url"]).path.rstrip("/").split("/")[-1]
                 row["title"] = "原标题待核 · " + (path or urlsplit(row["url"]).hostname)
@@ -249,14 +251,12 @@ class Library:
                              if state != "历史引用待核" or len(row["states"]) == 1]
             if not row["states"]:
                 row["states"].append("登记待核")
-        history = self.output / "history.json"
-        if history.is_file():
-            for key, previous in json_file(history).items():
-                if previous["archive"].get("path", "").startswith("研究底稿/01_基线/"):
-                    (self.output / "records" / f'{previous["id"]}.md').unlink(missing_ok=True)
-                    continue
-                if key not in self.records:
-                    self.records[key] = previous
+        for key, previous in previous_records.items():
+            if previous["archive"].get("path", "").startswith("研究底稿/01_基线/"):
+                (self.output / "records" / f'{previous["id"]}.md').unlink(missing_ok=True)
+                continue
+            if key not in self.records:
+                self.records[key] = previous
         write_file(history, json.dumps(self.records, ensure_ascii=False, indent=2) + "\n")
         records = sorted(self.records.values(), key=lambda row: (row["states"] == ["历史引用待核"], row["id"]))
         stable_ids = {canonical(row["url"]): row["id"] for row in records}

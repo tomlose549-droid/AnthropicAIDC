@@ -1,6 +1,6 @@
 # AMD · Instinct MI455X GPU Datasheet
 
-- 信源 ID MI
+- 信源 ID MI、PWR-SPEC-MI
 - 发布方 AMD
 - 日期 2026-07 · 规格表页脚版本 LE-93204-00 07/26
 - 原文 <https://www.amd.com/content/dam/amd/en/documents/products/accelerators/instinct/amd-instinct-mi455x_brochure.pdf#page=1>
@@ -16,6 +16,7 @@
 
 - 官方技术规格表给出单颗稠密矩阵 FP16 5,033 TFLOPS，结构化稀疏 10,066。AMD 产品页简写为 5 PFLOPS，向量 FP16 另列 315 TFLOPS。
 - Instinct MI455X · 项目采用 5,033 TFLOPS/颗 · FP16
+- Instinct MI455X，项目采用 5,033 TFLOPS/颗（FP16）。
 
 ## 待补证据
 
@@ -29,6 +30,7 @@
 
 - H200 折算与远期试算
 - GitHub Pages 展示页
+- 芯片与集群功耗折算.xlsx · 信源表 规格 MI · 主页面「芯片与集群功耗参数」· Instinct MI455X / Helios
 
 ## 引用短摘
 

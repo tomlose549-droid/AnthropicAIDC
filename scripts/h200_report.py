@@ -33,7 +33,7 @@ def tpu_framework_mw(year, mode="mid"):
 
 
 class H200Report:
-    def __init__(self, path, stock, excerpts):
+    def __init__(self, path, stock, excerpts, aws_2026):
         data = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
         self.specs = {s["id"]: s for s in data["specs"]}
         self.base = self.specs["H200"]["tflops"]
@@ -62,7 +62,12 @@ class H200Report:
             elif r["批次"] == "Azure GPU 批次" and year >= 2027:
                 rule["counts"]["high"] = chips_from_mw(Decimal(physical) * 2 / 1000, 3)
             elif r["批次"] == "新增 Trainium 混合批次":
-                rule["mid"] = {"T2": 50, "T3": 50}
+                if year == 2026:
+                    assert physical == sum(part["count"] for part in aws_2026.values())
+                    rule["mid"] = {id_: Decimal(part["count"]) * 100 / physical
+                                   for id_, part in aws_2026.items()}
+                else:
+                    rule["mid"] = {"T2": 50, "T3": 50}
             values = {}
             for mode in MODES:
                 choice = rule[mode]
@@ -90,7 +95,7 @@ class H200Report:
         return vals, covered
 
     def mix_text(self, choice):
-        return " + ".join(self.specs[k]["name"] + (f" × {w * 100:g}%" if w != 1 else "")
+        return " + ".join(self.specs[k]["name"] + (f' × {number(w * 100, 2).rstrip("0").rstrip(".")}%' if w != 1 else "")
                           for k, w in weights(choice).items())
 
     def article(self, s, link):

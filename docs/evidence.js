@@ -1,4 +1,8 @@
 (() => {
+  if (location.protocol === "file:") {
+    const workbookLink = document.querySelector("[data-local-workbook]");
+    if (workbookLink) workbookLink.href = workbookLink.dataset.localWorkbook;
+  }
   const {groups, sources, popupSources, archiveLinks} = JSON.parse(document.getElementById("stock-evidence").textContent);
   const panel = document.getElementById("source-panel");
   const heading = document.getElementById("source-heading");

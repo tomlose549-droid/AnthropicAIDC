@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 from openpyxl import load_workbook
 
+from cluster_parameters import WORKBOOK_NAME, load_parameters, source_id
 from h200_report import IRONWOOD_COUNTS, MID_IRONWOOD_MW, TPU_POWER, chips_from_mw, tpu_framework_mw
+from stock_report import report_number
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "研究底稿" / "01_历史测算"
@@ -12,6 +14,9 @@ OUT = BASE.parent / "信源与采用依据"
 OUT.mkdir(exist_ok=True)
 a, b = [load_workbook(next(BASE.glob(g)), read_only=True, data_only=True)
         for g in ("*v3_1.xlsx", "*v3.xlsx")]
+_, power_sources, aws_2026 = load_parameters(OUT / WORKBOOK_NAME)
+ctsc = power_sources["CTSC"]
+ctsc_id = source_id("CTSC")
 sources = {}
 for r in list(a["原始信源"].values)[4:]:
     if r[0] and str(r[10]).startswith("http"):
@@ -19,6 +24,8 @@ for r in list(a["原始信源"].values)[4:]:
 sources["AWSDEC"] = ("Amazon", "2026-12-01", "Trainium3SR and Trainium4", "Trainium / Claude models", "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip")
 sources["SEMI"] = ("SemiAnalysis", "2025", "Google TPUv7", "600k rented / 400k upfront，研究者估计", "https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the")
 sources["CIPHER"] = ("Cipher / SEC","2026-09-25","Barber Lake Lease Amendment","分厅交付窗口","https://www.sec.gov/Archives/edgar/data/1819989/000181998926000043/cifr-20260924.htm")
+sources[ctsc_id] = (ctsc["发布方"], "2026-12", "A US-China Net Assessment in AI Compute",
+                    "Anthropic 小节的 Amazon Trainium 条目", ctsc["原文 URL"])
 inputs = {r[0]:(i,r) for i,r in enumerate(a["模型输入"].values,1) if r[2]=="当前采用"}
 sites = {}
 for i,r in enumerate(b.worksheets[2].values,1):
@@ -61,11 +68,29 @@ for y in years:
          ("Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。" if y==2025 else "2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。")+"系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。")
     if y==2025:
         continue
-    aws_row=[10,18,30,42,54][j-1]
-    aws_count=b.worksheets[1].cell(aws_row,4).value
-    aws_mw=aws_count*1.25/1000
-    both("AWS","新增 Trainium 混合批次",aws_count,aws_mw,"D","D","AWS01",
-         f"新增代际批次与基础百万颗分别计入。年末分期按 {aws_mw:,.0f} IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。")
+    if y == 2026:
+        aws_count = sum(part["count"] for part in aws_2026.values())
+        aws_mw = sum(part["mw"] for part in aws_2026.values())
+        detail = "。".join(
+            f'{part["name"]} 按 {part["mw"]:,.0f} MW ÷ {part["kw"]:.2f} kW/颗折合 {part["count"]:,} 颗'
+            for part in aws_2026.values()
+        )
+        aws_note = (
+            f'Center for Technology & Statecraft（2026 年 12 月）中档估计 {aws_mw:,.0f} MW。'
+            f'暂按集群 IT 功率折算。{detail}。两代合计约 {report_number(aws_count / 10000)} 万颗。'
+            '中档汇总假设新增批次可单列。实际交付、功率口径及与基础百万颗的重叠待核。'
+        )
+        aws_refs = f"AWS01 {ctsc_id}"
+    else:
+        aws_row = [18, 30, 42, 54][y - 2027]
+        aws_count = b.worksheets[1].cell(aws_row, 4).value
+        aws_mw = aws_count * 1.25 / 1000
+        aws_note = (
+            f'新增代际批次与基础百万颗分别计入。年末分期按 {aws_mw:,.0f} IT MW、1.25 kW/颗测算。'
+            '站点、云池及新协议上限不再叠加。'
+        )
+        aws_refs = "AWS01"
+    both("AWS", "新增 Trainium 混合批次", aws_count, aws_mw, "D", "D", aws_refs, aws_note)
     chips("Google","2026 TPU 扩容批次",IRONWOOD_COUNTS["mid"],"D","G01 H02 SEMI",
           f"中档按约 {MID_IRONWOOD_MW:,} IT MW ÷ 约 1.7 kW/颗取整，后续年度假定留用。百万颗为协议上限。托管园区和早期未分配 TPU 均不另加。")
     # 同一去重预算覆盖场地与可能部署在其中的设备。归类是模型分配，而非机型鉴定。

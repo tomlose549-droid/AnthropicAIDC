@@ -58,11 +58,13 @@
     "publisher": "Broadcom",
     "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/",
     "dates": [
-      "2026.09"
+      "2026.09",
+      "会议文字稿 2026-09"
     ],
     "locations": [
       "Broadcom · 2027 年 8i 与 2028 年新增路线图（管理层发言实录）",
-      "Broadcom · Q3 FY2026 Earnings Call（管理层发言实录）"
+      "Broadcom · Q3 FY2026 Earnings Call（管理层发言实录）",
+      "管理层 AWS 之外的 Anthropic TPU 路线说明，Ironwood 部署与后续 TPU 8i"
     ],
     "uses": [
       "H200 折算与远期试算",
@@ -81,9 +83,12 @@
       "2030 年 · 新一代 TPU 框架 · 中档采用 2366864 颗。中档按 5,000 IT MW ÷ 2.1125 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。",
       "2030 年 · TPU 容量扣除具名园区后的余额 · 中档采用 3878.2 IT MW。中档既有 Ironwood 约 1,000 IT MW + 新框架 5,000 IT MW − 具名园区 2121.8 IT MW。按最大重叠假设扣减，场地与设备的实际对应关系待核。",
       "GitHub Pages 展示页",
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 IRONDEP"
     ],
-    "data": [],
+    "data": [
+      "2026 年部署约 1 GW Ironwood 的厂商口径，客户可用量待核。"
+    ],
     "states": [
       "已进入模型或试算说明",
       "已进入年度模型",
@@ -91,7 +96,8 @@
     ],
     "aliases": [
       "AVGO8I",
-      "AVGOQ3"
+      "AVGOQ3",
+      "PWR-IRONDEP"
     ],
     "urls": [
       "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/",
@@ -119,20 +125,22 @@
     "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
     "dates": [
       "2026-04-20",
-      "2026.04"
+      "2026.04",
+      "公告发布 2026-04-20"
     ],
     "locations": [
       "HTML无固定页码；正文首段、第2段；Infrastructure at scale；Meeting record demand末段",
       "Anthropic · Anthropic and Amazon expand compute collaboration",
       "正文首两段",
-      "新协议公告正文第 2 段"
+      "新协议公告正文第 2 段",
+      "正文首段、Infrastructure at scale、Meeting record demand 末段"
     ],
     "uses": [
       "H200 折算与远期试算",
       "2026 年 · Trainium2 基础批次 · 中档采用 1000000 颗。2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。",
       "2026 年 · Trainium2 基础批次 · 中档采用 1200.0 IT MW。2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。",
-      "2026 年 · 新增 Trainium 混合批次 · 中档采用 320000 颗。新增代际批次与基础百万颗分别计入。年末分期按 400 IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。",
-      "2026 年 · 新增 Trainium 混合批次 · 中档采用 400.0 IT MW。新增代际批次与基础百万颗分别计入。年末分期按 400 IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。",
+      "2026 年 · 新增 Trainium 混合批次 · 中档采用 825000 颗。Center for Technology & Statecraft（2026 年 12 月）中档估计 900 MW。暂按集群 IT 功率折算。Trainium2 按 450 MW ÷ 1.00 kW/颗折合 450,000 颗。Trainium3 按 450 MW ÷ 1.20 kW/颗折合 375,000 颗。两代合计约 82.5 万颗。中档汇总假设新增批次可单列。实际交付、功率口径及与基础百万颗的重叠待核。",
+      "2026 年 · 新增 Trainium 混合批次 · 中档采用 900.000 IT MW。Center for Technology & Statecraft（2026 年 12 月）中档估计 900 MW。暂按集群 IT 功率折算。Trainium2 按 450 MW ÷ 1.00 kW/颗折合 450,000 颗。Trainium3 按 450 MW ÷ 1.20 kW/颗折合 375,000 颗。两代合计约 82.5 万颗。中档汇总假设新增批次可单列。实际交付、功率口径及与基础百万颗的重叠待核。",
       "2027 年 · Trainium2 基础批次 · 中档采用 1000000 颗。2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。",
       "2027 年 · Trainium2 基础批次 · 中档采用 1200.0 IT MW。2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。",
       "2027 年 · 新增 Trainium 混合批次 · 中档采用 1280000 颗。新增代际批次与基础百万颗分别计入。年末分期按 1,600 IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。",
@@ -158,13 +166,15 @@
       "05_展示原型/第五步校核记录.md",
       "06_年度实绩/第六步校核意见.md",
       "05_展示原型/dist/index.html",
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 AWS01"
     ],
     "data": [
       "已在用 · 物理芯片数 大于 1000000 颗 · 公告当日 · 当日用于训练和服务 Claude 的 Trainium2 超过 100 万颗。不能将此值外推为年末存量或全年芯片小时。",
       "已签约 · 容量 至多 5 GW · 新协议，跨年；各年的分配未知 · 新协议最高 5 GW，云端算力口径未披露具体电力边界。T3 为协议内的时间节点。",
       "计划交付 · 容量 接近 1 GW · 截至 2026 年底 · 接近 1 GW 指 2026 年底前预计上线的两代 Trainium 合计容量；不可叠加至 T2。",
-      "已在用 · 客户在用芯片 大于 1000000 颗 · 2026-04-20 · 沿用第五步同一主张。与 Rainier 可能重叠；不是年末或全年平均值。"
+      "已在用 · 客户在用芯片 大于 1000000 颗 · 2026-04-20 · 沿用第五步同一主张。与 Rainier 可能重叠；不是年末或全年平均值。",
+      "新协议的两代 Trainium 年末上线计划接近 1 GW，功率边界未披露。"
     ],
     "states": [
       "已进入模型或试算说明",
@@ -175,7 +185,8 @@
     ],
     "aliases": [
       "AWS01",
-      "TR4"
+      "TR4",
+      "PWR-AWS01"
     ],
     "urls": [
       "https://www.anthropic.com/news/anthropic-amazon-compute"
@@ -190,7 +201,8 @@
       "支持型号和扩容计划"
     ],
     "gaps": [
-      "AWS 已用 Trainium2 与新增 Trainium2／3 · 缺每代独立新增已交付颗数、逐园区分配及年底可用状态。项目新增 32 万颗仍按中档假设。"
+      "AWS 已用 Trainium2 与新增 Trainium2／3 · 项目以第三方估计的 900 MW 暂按集群 IT 功率折算，中档约 82.5 万颗。实际交付、逐园区分配及与基础百万颗的重叠待核。",
+      "集群 IT 功耗、园区功率和芯片颗数 · Trainium2／3 的中档分摊仍含跨架网络、存储和管理功耗假设。900 MW 的 IT 边界、实际交付量和基础百万颗的重叠待核。Trainium4 系统功耗待核。"
     ],
     "registered": "2026-12-06"
   },
@@ -289,11 +301,13 @@
     "publisher": "Amazon",
     "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
     "dates": [
-      "2026-12-01"
+      "2026-12-01",
+      "公告发布 2026-12-01"
     ],
     "locations": [
       "Trainium / Claude models",
-      "Amazon · Trainium4 供货时间"
+      "Amazon · Trainium4 供货时间",
+      "Trainium4: ahead of early performance goals、From chatbots to robots"
     ],
     "uses": [
       "H200 折算与远期试算",
@@ -308,9 +322,12 @@
       "2030 年 · Trainium2 基础批次 · 中档采用 1000000 颗。2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。",
       "2030 年 · Trainium2 基础批次 · 中档采用 1200.0 IT MW。2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。",
       "GitHub Pages 展示页",
-      "06_年度实绩/第六步校核意见.md"
+      "06_年度实绩/第六步校核意见.md",
+      "芯片与集群功耗折算.xlsx · 信源表 AWSDEC · 主页面「芯片与集群功耗参数」· Trainium4"
     ],
-    "data": [],
+    "data": [
+      "Claude 用逾 100 万颗 Trainium2。Trainium4 预计 2027 年下半年可用。"
+    ],
     "states": [
       "已进入模型或试算说明",
       "已进入年度模型",
@@ -319,7 +336,8 @@
     ],
     "aliases": [
       "AWSDEC",
-      "T4DATE"
+      "T4DATE",
+      "PWR-AWSDEC"
     ],
     "urls": [
       "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
@@ -333,8 +351,9 @@
       "支持使用规模下限"
     ],
     "gaps": [
-      "AWS 已用 Trainium2 与新增 Trainium2／3 · 缺每代独立新增已交付颗数、逐园区分配及年底可用状态。项目新增 32 万颗仍按中档假设。",
-      "Trainium4、TPU 与 H200 折算 · 仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU7x 以 BF16 代理，TPU 8t／8i 采用 FP8÷2 情景估算。"
+      "AWS 已用 Trainium2 与新增 Trainium2／3 · 项目以第三方估计的 900 MW 暂按集群 IT 功率折算，中档约 82.5 万颗。实际交付、逐园区分配及与基础百万颗的重叠待核。",
+      "Trainium4、TPU 与 H200 折算 · 仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU7x 以 BF16 代理，TPU 8t／8i 采用 FP8÷2 情景估算。",
+      "集群 IT 功耗、园区功率和芯片颗数 · Trainium2／3 的中档分摊仍含跨架网络、存储和管理功耗假设。900 MW 的 IT 边界、实际交付量和基础百万颗的重叠待核。Trainium4 系统功耗待核。"
     ],
     "registered": "2026-12-06"
   },
@@ -1138,19 +1157,27 @@
     "title": "Google · Two chips for the agentic era",
     "publisher": "Google",
     "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/",
-    "dates": [],
+    "dates": [
+      "产品发布 2026-04-22"
+    ],
     "locations": [
-      "Google · Two chips for the agentic era"
+      "Google · Two chips for the agentic era",
+      "第八代 TPU 发布说明，8t 训练、8i 推理及组网"
     ],
     "uses": [
-      "H200 折算与远期试算"
+      "H200 折算与远期试算",
+      "芯片与集群功耗折算.xlsx · 信源表 G8 · 主页面「芯片与集群功耗参数」· TPU 8i、TPU 8t"
     ],
-    "data": [],
+    "data": [
+      "发布 8t 和 8i，分别面向训练和推理。可用与交付日期独立。"
+    ],
     "states": [
-      "已进入模型或试算说明"
+      "已进入模型或试算说明",
+      "已引用"
     ],
     "aliases": [
-      "GEN8"
+      "GEN8",
+      "PWR-G8"
     ],
     "urls": [
       "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/"
@@ -1266,10 +1293,12 @@
     "publisher": "SpaceX / SEC",
     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
     "dates": [
-      "2026-06-11"
+      "2026-06-11",
+      "招股书 2026"
     ],
     "locations": [
-      "原文p.v Glossary；p132基建；p147 Compute Services Agreements；p211地理"
+      "原文p.v Glossary；p132基建；p147 Compute Services Agreements；p211地理",
+      "COLOSSUS 与 COLOSSUS II 首批集群的处理器数量及 compute power 段落"
     ],
     "uses": [
       "2026 年 · Colossus 1+2 早期合约 · 中档采用 325000 颗。早期两园区约 32.5 万颗，假设 2026 年爬坡完成，2027–2028 年继续使用。",
@@ -1277,22 +1306,28 @@
       "2028 年 · Colossus 1+2 早期合约 · 中档采用 325000 颗。早期两园区约 32.5 万颗，假设 2026 年爬坡完成，2027–2028 年继续使用。",
       "SpaceX 扩约、2029–2030 年续用",
       "GitHub Pages 展示页",
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 COL · 主页面「芯片与集群功耗参数」· H100 SXM、GB200 NVL72 单 GPU"
     ],
-    "data": [],
+    "data": [
+      "Colossus 约 10 万 H100 / 130 MW。Colossus II 首批约 11 万 GB200 / 210 MW。"
+    ],
     "states": [
       "已进入年度模型",
       "待核或排除",
       "已引用"
     ],
     "aliases": [
-      "H03"
+      "H03",
+      "PWR-COL"
     ],
     "urls": [
-      "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm"
+      "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+      "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm#:~:text=130%20megawatts%20of%20compute%20power"
     ],
     "quotes": [
-      "access to compute capacity across COLOSSUS and COLOSSUS II. Compute capacity provided includes approximately 325,000 NVIDIA GPUs"
+      "access to compute capacity across COLOSSUS and COLOSSUS II. Compute capacity provided includes approximately 325,000 NVIDIA GPUs",
+      "100,000 H100 processors, approximately 130 megawatts of compute power"
     ],
     "archive": {},
     "support": [
@@ -1654,6 +1689,50 @@
     ],
     "registered": "2026-12-06"
   },
+  "https://techstatecraft.org/compute": {
+    "id": "PWR-CTSC",
+    "title": "A US-China Net Assessment in AI Compute",
+    "publisher": "Center for Technology & Statecraft",
+    "url": "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total",
+    "dates": [
+      "2026-12",
+      "报告发布 2026-12"
+    ],
+    "locations": [
+      "Anthropic 小节的 Amazon Trainium 条目",
+      "客户算力估算的 Anthropic 小节，Amazon Trainium 条目"
+    ],
+    "uses": [
+      "2026 年 · 新增 Trainium 混合批次 · 中档采用 825000 颗。Center for Technology & Statecraft（2026 年 12 月）中档估计 900 MW。暂按集群 IT 功率折算。Trainium2 按 450 MW ÷ 1.00 kW/颗折合 450,000 颗。Trainium3 按 450 MW ÷ 1.20 kW/颗折合 375,000 颗。两代合计约 82.5 万颗。中档汇总假设新增批次可单列。实际交付、功率口径及与基础百万颗的重叠待核。",
+      "2026 年 · 新增 Trainium 混合批次 · 中档采用 900.000 IT MW。Center for Technology & Statecraft（2026 年 12 月）中档估计 900 MW。暂按集群 IT 功率折算。Trainium2 按 450 MW ÷ 1.00 kW/颗折合 450,000 颗。Trainium3 按 450 MW ÷ 1.20 kW/颗折合 375,000 颗。两代合计约 82.5 万颗。中档汇总假设新增批次可单列。实际交付、功率口径及与基础百万颗的重叠待核。",
+      "GitHub Pages 展示页",
+      "芯片与集群功耗折算.xlsx · 信源表 CTSC"
+    ],
+    "data": [
+      "新增 Trainium 中档估 900 MW，两代各半功率。B300e 是算力当量。"
+    ],
+    "states": [
+      "已进入年度模型",
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-CTSC"
+    ],
+    "urls": [
+      "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total"
+    ],
+    "quotes": [
+      "We estimate 900 MW total, split equally between the two chips.",
+      "We estimate 900 MW total, split equally between the two chips."
+    ],
+    "archive": {},
+    "support": [],
+    "gaps": [
+      "AWS 已用 Trainium2 与新增 Trainium2／3 · 项目以第三方估计的 900 MW 暂按集群 IT 功率折算，中档约 82.5 万颗。实际交付、逐园区分配及与基础百万颗的重叠待核。",
+      "集群 IT 功耗、园区功率和芯片颗数 · Trainium2／3 的中档分摊仍含跨架网络、存储和管理功耗假设。900 MW 的 IT 边界、实际交付量和基础百万颗的重叠待核。Trainium4 系统功耗待核。"
+    ],
+    "registered": "2026-12-07"
+  },
   "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure": {
     "id": "R01",
     "title": "Anthropic invests $50 billion in American AI infrastructure",
@@ -1817,9 +1896,12 @@
     "title": "ToAlpha · The Great Unbundling of AI ASICs，第 5 页",
     "publisher": "ToAlpha",
     "url": "https://toalpha.tw/reports/toalpha-ai-asic-unbundling-20261016-en.pdf#page=5",
-    "dates": [],
+    "dates": [
+      "报告发布 2026-10"
+    ],
     "locations": [
-      "ToAlpha · The Great Unbundling of AI ASICs，第 5 页"
+      "ToAlpha · The Great Unbundling of AI ASICs，第 5 页",
+      "PDF 第 5 页，8i 芯片功耗及 rack-level factor"
     ],
     "uses": [
       "H200 折算与远期试算",
@@ -1827,16 +1909,20 @@
       "2028 年 · 新一代 TPU 框架 · 中档采用 2366864 颗。中档按 5,000 IT MW ÷ 2.1125 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。",
       "2029 年 · 新一代 TPU 框架 · 中档采用 2366864 颗。中档按 5,000 IT MW ÷ 2.1125 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。",
       "2030 年 · 新一代 TPU 框架 · 中档采用 2366864 颗。中档按 5,000 IT MW ÷ 2.1125 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。",
-      "GitHub Pages 展示页"
+      "GitHub Pages 展示页",
+      "芯片与集群功耗折算.xlsx · 信源表 TOALPHA · 主页面「芯片与集群功耗参数」· TPU 8i、TPU 8t"
     ],
-    "data": [],
+    "data": [
+      "8i 估计 1.3 kW/颗，机架系数 1.45–1.8 倍。"
+    ],
     "states": [
       "已进入模型或试算说明",
       "已进入年度模型",
       "已引用"
     ],
     "aliases": [
-      "TPU8IPOWER"
+      "TPU8IPOWER",
+      "PWR-TOALPHA"
     ],
     "urls": [
       "https://toalpha.tw/reports/toalpha-ai-asic-unbundling-20261016-en.pdf#page=5"
@@ -1981,11 +2067,13 @@
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页",
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 H200 · 主页面「芯片与集群功耗参数」· H200 SXM"
     ],
     "data": [
       "NVIDIA 标明 1,979 TFLOPS 为稀疏峰值。按 Hopper 2:4 理论吞吐折半约 989.5，联想同款规格表列稠密 990。沿用项目分母 990 TFLOPS/颗。",
-      "H200 SXM · 项目采用 990 TFLOPS/颗 · FP16"
+      "H200 SXM · 项目采用 990 TFLOPS/颗 · FP16",
+      "H200 SXM，项目采用 990 TFLOPS/颗（FP16）。"
     ],
     "states": [
       "已进入模型或试算说明",
@@ -1993,7 +2081,8 @@
     ],
     "aliases": [
       "H200",
-      "SRC-da0d5dea6cb8"
+      "SRC-da0d5dea6cb8",
+      "PWR-SPEC-H200"
     ],
     "urls": [
       "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf#page=4",
@@ -2024,18 +2113,21 @@
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页",
-      "日期补证 · AWS 官方发行说明"
+      "日期补证 · AWS 官方发行说明",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 T2 · 主页面「芯片与集群功耗参数」· Trainium2"
     ],
     "data": [
       "AWS Neuron 直接列出芯片 8 核合计的稠密 FP16/BF16 峰值，稀疏峰值单列。",
-      "Trainium2 · 项目采用 667 TFLOPS/颗 · FP16"
+      "Trainium2 · 项目采用 667 TFLOPS/颗 · FP16",
+      "Trainium2，项目采用 667 TFLOPS/颗（FP16）。"
     ],
     "states": [
       "已进入模型或试算说明",
       "已引用"
     ],
     "aliases": [
-      "T2"
+      "T2",
+      "PWR-SPEC-T2"
     ],
     "urls": [
       "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.33.0/about-neuron/arch/neuron-hardware/trainium2.html"
@@ -2067,18 +2159,21 @@
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页",
-      "日期补证 · AWS 官方发行说明"
+      "日期补证 · AWS 官方发行说明",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 T3 · 主页面「芯片与集群功耗参数」· Trainium3"
     ],
     "data": [
       "AWS Neuron 直接列出芯片 8 核合计的稠密 FP16/BF16 峰值，稀疏峰值单列。",
-      "Trainium3 · 项目采用 671 TFLOPS/颗 · FP16"
+      "Trainium3 · 项目采用 671 TFLOPS/颗 · FP16",
+      "Trainium3，项目采用 671 TFLOPS/颗（FP16）。"
     ],
     "states": [
       "已进入模型或试算说明",
       "已引用"
     ],
     "aliases": [
-      "T3"
+      "T3",
+      "PWR-SPEC-T3"
     ],
     "urls": [
       "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.28.1/about-neuron/arch/neuron-hardware/trainium3.html"
@@ -2106,18 +2201,21 @@
     ],
     "uses": [
       "H200 折算与远期试算",
-      "GitHub Pages 展示页"
+      "GitHub Pages 展示页",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 T4 · 主页面「芯片与集群功耗参数」· Trainium4"
     ],
     "data": [
       "AWS 仅公布 BF16 算力相对 Trainium3 为 9 倍。项目按 671 × 9 = 6,039 TFLOPS/颗推导，假定比较基于可比单颗稠密吞吐，仅用于远期增量情景。",
-      "Trainium4（推导） · 项目采用 6,039 TFLOPS/颗 · BF16"
+      "Trainium4（推导） · 项目采用 6,039 TFLOPS/颗 · BF16",
+      "Trainium4（推导），项目采用 6,039 TFLOPS/颗（BF16）。绝对值为项目情景推导。"
     ],
     "states": [
       "已进入模型或试算说明",
       "已引用"
     ],
     "aliases": [
-      "T4"
+      "T4",
+      "PWR-SPEC-T4"
     ],
     "urls": [
       "https://aws.amazon.com/ai/machine-learning/trainium/"
@@ -2148,18 +2246,21 @@
     ],
     "uses": [
       "H200 折算与远期试算",
-      "GitHub Pages 展示页"
+      "GitHub Pages 展示页",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 H100 · 主页面「芯片与集群功耗参数」· H100 SXM"
     ],
     "data": [
       "NVIDIA 架构白皮书采用单颗稠密 989.4 TFLOPS，结构化稀疏为 1,978.9。旧版 NeMo 的 989 为整数参考。",
-      "H100 SXM · 项目采用 989.4 TFLOPS/颗 · FP16"
+      "H100 SXM · 项目采用 989.4 TFLOPS/颗 · FP16",
+      "H100 SXM，项目采用 989.4 TFLOPS/颗（FP16）。"
     ],
     "states": [
       "已进入模型或试算说明",
       "已引用"
     ],
     "aliases": [
-      "H100"
+      "H100",
+      "PWR-SPEC-H100"
     ],
     "urls": [
       "https://dam-cdn.nvd.orangelogic.com/AssetLink/705n6ur546g0uk43w0117r17n8042d73.pdf#page=20"
@@ -2180,25 +2281,33 @@
     "publisher": "NVIDIA",
     "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/y441155802qub41q118b2852i557jem5.pdf#page=8",
     "dates": [
-      "2025-10 · 规格表页脚版本 4204213 Oct25"
+      "2025-10 · 规格表页脚版本 4204213 Oct25",
+      "平台发布 2024-03；规格版本见原件"
     ],
     "locations": [
-      "第 8 页 Individual Blackwell GPU Specifications，GB200 NVL72 列，脚注 2"
+      "第 8 页 Individual Blackwell GPU Specifications，GB200 NVL72 列，脚注 2",
+      "PDF 第 8 页，GB200 NVL72 的 Individual Blackwell GPU Specifications 列"
     ],
     "uses": [
       "H200 折算与远期试算",
-      "GitHub Pages 展示页"
+      "GitHub Pages 展示页",
+      "芯片与集群功耗折算.xlsx · 信源表 B200SPEC · 主页面「芯片与集群功耗参数」· GB200 NVL72 单 GPU",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 GB200 · 主页面「芯片与集群功耗参数」· GB200 NVL72 单 GPU"
     ],
     "data": [
       "单 GPU 稀疏 FP16/BF16 为 5 PFLOPS，按 NVIDIA 脚注除以 2，得稠密 2,500 TFLOPS。产品页整架 360 PFLOPS 稀疏值与 72 GPU 可交叉核对。",
-      "GB200 中的单颗 GPU · 项目采用 2,500 TFLOPS/颗 · FP16"
+      "GB200 中的单颗 GPU · 项目采用 2,500 TFLOPS/颗 · FP16",
+      "GB200 NVL72 版每颗 GPU 的可配置 TDP 上限为 1,200 W。",
+      "GB200 中的单颗 GPU，项目采用 2,500 TFLOPS/颗（FP16）。"
     ],
     "states": [
       "已进入模型或试算说明",
       "已引用"
     ],
     "aliases": [
-      "GB200"
+      "GB200",
+      "PWR-B200SPEC",
+      "PWR-SPEC-GB200"
     ],
     "urls": [
       "https://dam-cdn.nvd.orangelogic.com/AssetLink/y441155802qub41q118b2852i557jem5.pdf#page=8"
@@ -2219,25 +2328,33 @@
     "publisher": "NVIDIA",
     "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/1k0p832eq8r5ca0u5383ie5o4tp3bst1.pdf#page=5",
     "dates": [
-      "2025-10 · 规格表页脚版本 4169750 Oct25"
+      "2025-10 · 规格表页脚版本 4169750 Oct25",
+      "平台发布 2025-03；规格版本见原件"
     ],
     "locations": [
-      "第 5 页 Individual Blackwell Ultra GPU Specifications，GB300 NVL72 列，脚注 2"
+      "第 5 页 Individual Blackwell Ultra GPU Specifications，GB300 NVL72 列，脚注 2",
+      "PDF 第 5 页，GB300 NVL72 版单 GPU 规格与 TDP 脚注"
     ],
     "uses": [
       "H200 折算与远期试算",
-      "GitHub Pages 展示页"
+      "GitHub Pages 展示页",
+      "芯片与集群功耗折算.xlsx · 信源表 B300SPEC · 主页面「芯片与集群功耗参数」· GB300 NVL72 单 GPU",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 GB300 · 主页面「芯片与集群功耗参数」· GB300 NVL72 单 GPU"
     ],
     "data": [
       "GB300 NVL72 单 GPU 稀疏 FP16/BF16 为 5 PFLOPS，按 NVIDIA 脚注除以 2，得稠密 2,500 TFLOPS。HGX B300 另有独立规格。",
-      "GB300 中的单颗 GPU · 项目采用 2,500 TFLOPS/颗 · FP16"
+      "GB300 中的单颗 GPU · 项目采用 2,500 TFLOPS/颗 · FP16",
+      "GB300 NVL72 版每颗 GPU 的可配置 TDP 上限为 1,400 W。",
+      "GB300 中的单颗 GPU，项目采用 2,500 TFLOPS/颗（FP16）。"
     ],
     "states": [
       "已进入模型或试算说明",
       "已引用"
     ],
     "aliases": [
-      "GB300"
+      "GB300",
+      "PWR-B300SPEC",
+      "PWR-SPEC-GB300"
     ],
     "urls": [
       "https://dam-cdn.nvd.orangelogic.com/AssetLink/1k0p832eq8r5ca0u5383ie5o4tp3bst1.pdf#page=5"
@@ -2257,25 +2374,34 @@
     "title": "NVIDIA · Vera Rubin NVL72",
     "publisher": "NVIDIA",
     "url": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/",
-    "dates": [],
+    "dates": [
+      "读取 2026-12-07"
+    ],
     "locations": [
-      "NVIDIA Vera Rubin NVL72 Specs，NVIDIA Rubin GPU 列，FP16/BF16 行和脚注 3"
+      "NVIDIA Vera Rubin NVL72 Specs，NVIDIA Rubin GPU 列，FP16/BF16 行和脚注 3",
+      "Specifications，Vera Rubin NVL72 机架及稠密峰值"
     ],
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页",
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 RUBIN · 主页面「芯片与集群功耗参数」· Vera Rubin NVL72 单 GPU",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 R · 主页面「芯片与集群功耗参数」· Vera Rubin NVL72 单 GPU"
     ],
     "data": [
       "NVIDIA 直接列出单 GPU 稠密 FP16/BF16 峰值 4 PFLOPS，即 4,000 TFLOPS。",
-      "Rubin（NVL72 单 GPU） · 项目采用 4,000 TFLOPS/颗 · FP16"
+      "Rubin（NVL72 单 GPU） · 项目采用 4,000 TFLOPS/颗 · FP16",
+      "Rubin NVL72 的峰值和 72 GPU 机架。TDP 采购配置待核。",
+      "Rubin（NVL72 单 GPU），项目采用 4,000 TFLOPS/颗（FP16）。"
     ],
     "states": [
       "已进入模型或试算说明",
       "已引用"
     ],
     "aliases": [
-      "R"
+      "R",
+      "PWR-RUBIN",
+      "PWR-SPEC-R"
     ],
     "urls": [
       "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/"
@@ -2306,18 +2432,21 @@
     ],
     "uses": [
       "H200 折算与远期试算",
-      "GitHub Pages 展示页"
+      "GitHub Pages 展示页",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 MI · 主页面「芯片与集群功耗参数」· Instinct MI455X / Helios"
     ],
     "data": [
       "官方技术规格表给出单颗稠密矩阵 FP16 5,033 TFLOPS，结构化稀疏 10,066。AMD 产品页简写为 5 PFLOPS，向量 FP16 另列 315 TFLOPS。",
-      "Instinct MI455X · 项目采用 5,033 TFLOPS/颗 · FP16"
+      "Instinct MI455X · 项目采用 5,033 TFLOPS/颗 · FP16",
+      "Instinct MI455X，项目采用 5,033 TFLOPS/颗（FP16）。"
     ],
     "states": [
       "已进入模型或试算说明",
       "已引用"
     ],
     "aliases": [
-      "MI"
+      "MI",
+      "PWR-SPEC-MI"
     ],
     "urls": [
       "https://www.amd.com/content/dam/amd/en/documents/products/accelerators/instinct/amd-instinct-mi455x_brochure.pdf#page=1"
@@ -2348,18 +2477,21 @@
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页",
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 I7 · 主页面「芯片与集群功耗参数」· TPU7x / Ironwood"
     ],
     "data": [
       "Google Cloud 的 TPU7x 单颗 BF16 峰值为 2,307 TFLOPS，情景按 BF16 代理 FP16。",
-      "TPU7x（Ironwood） · 项目采用 2,307 TFLOPS/颗 · BF16"
+      "TPU7x（Ironwood） · 项目采用 2,307 TFLOPS/颗 · BF16",
+      "TPU7x（Ironwood），项目采用 2,307 TFLOPS/颗（BF16）。"
     ],
     "states": [
       "已进入模型或试算说明",
       "已引用"
     ],
     "aliases": [
-      "I7"
+      "I7",
+      "PWR-SPEC-I7"
     ],
     "urls": [
       "https://docs.cloud.google.com/tpu/docs/tpu7x"
@@ -2397,13 +2529,17 @@
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页",
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 8I · 主页面「芯片与集群功耗参数」· TPU 8i",
+      "芯片与集群功耗折算.xlsx · 信源表 规格 8T · 主页面「芯片与集群功耗参数」· TPU 8t"
     ],
     "data": [
       "JAX 源码的单颗 FP8 峰值为 5,976.9 TFLOPS，情景按其一半取 2,988.45。JAX 同时列出单颗 BF16 参考值 996.1 TFLOPS。",
       "TPU 8t · 项目采用 2,988.45 TFLOPS/颗 · FP8÷2 估算",
       "JAX 单颗 FP8 峰值为 8,808 TFLOPS（每核 4,404 × 2 核），情景按其一半取 4,404。JAX 源码的单颗 BF16 参考值为 1,101 TFLOPS。",
-      "TPU 8i · 项目采用 4,404 TFLOPS/颗 · FP8÷2 估算"
+      "TPU 8i · 项目采用 4,404 TFLOPS/颗 · FP8÷2 估算",
+      "TPU 8i，项目采用 4,404 TFLOPS/颗（FP8÷2 估算）。",
+      "TPU 8t，项目采用 2,988.45 TFLOPS/颗（FP8÷2 估算）。"
     ],
     "states": [
       "已进入模型或试算说明",
@@ -2411,7 +2547,9 @@
     ],
     "aliases": [
       "8T",
-      "8I"
+      "8I",
+      "PWR-SPEC-8I",
+      "PWR-SPEC-8T"
     ],
     "urls": [
       "https://docs.jax.dev/en/latest/pallas/tpu/hardware.html",
@@ -2741,6 +2879,33 @@
     "gaps": [],
     "registered": "2026-12-06"
   },
+  "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E8%8A%AF%E7%89%87%E4%B8%8E%E9%9B%86%E7%BE%A4%E5%8A%9F%E8%80%97%E6%8A%98%E7%AE%97.xlsx": {
+    "id": "SRC-0e68cb3c1796",
+    "title": "芯片与集群功耗折算.xlsx",
+    "publisher": "本项目",
+    "url": "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E8%8A%AF%E7%89%87%E4%B8%8E%E9%9B%86%E7%BE%A4%E5%8A%9F%E8%80%97%E6%8A%98%E7%AE%97.xlsx",
+    "dates": [],
+    "locations": [],
+    "uses": [
+      "GitHub Pages 展示页"
+    ],
+    "data": [],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [],
+    "urls": [
+      "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E8%8A%AF%E7%89%87%E4%B8%8E%E9%9B%86%E7%BE%A4%E5%8A%9F%E8%80%97%E6%8A%98%E7%AE%97.xlsx"
+    ],
+    "quotes": [],
+    "archive": {
+      "kind": "项目原件",
+      "path": "研究底稿/信源与采用依据/芯片与集群功耗折算.xlsx"
+    },
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
   "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/H200%E6%8A%98%E7%AE%97/%E8%A7%84%E6%A0%BC%E4%B8%8E%E6%89%B9%E6%AC%A1%E6%98%A0%E5%B0%84.json": {
     "id": "SRC-17644bb2ad18",
     "title": "规格与批次映射.json",
@@ -2868,26 +3033,40 @@
   "https://epoch.ai/data/ai-chip-users-documentation/methodology": {
     "id": "SRC-e5a6ee3c30ff",
     "title": "Epoch AI 方法说明",
-    "publisher": "",
+    "publisher": "Epoch AI",
     "url": "https://epoch.ai/data/ai-chip-users-documentation/methodology",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "读取 2026-12-07"
+    ],
+    "locations": [
+      "Anthropic 模型参数 Trainium2 specs；注释的 Frontier AI Data Centers 功耗估算"
+    ],
     "uses": [
       "GitHub Pages 展示页",
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 EPOCH2 · 主页面「芯片与集群功耗参数」· Trainium2、Trainium3"
     ],
-    "data": [],
+    "data": [
+      "Trainium2 估约 871 W IT/颗。AWS 未披露官方系统功耗。"
+    ],
     "states": [
       "已引用"
     ],
-    "aliases": [],
-    "urls": [
-      "https://epoch.ai/data/ai-chip-users-documentation/methodology"
+    "aliases": [
+      "PWR-EPOCH2"
     ],
-    "quotes": [],
+    "urls": [
+      "https://epoch.ai/data/ai-chip-users-documentation/methodology",
+      "https://epoch.ai/data/ai-chip-users-documentation/methodology#:~:text=871%20IT%20Watts"
+    ],
+    "quotes": [
+      "871 IT Watts per chip estimated from Frontier AI Data Centers"
+    ],
     "archive": {},
     "support": [],
-    "gaps": [],
+    "gaps": [
+      "集群 IT 功耗、园区功率和芯片颗数 · Trainium2／3 的中档分摊仍含跨架网络、存储和管理功耗假设。900 MW 的 IT 边界、实际交付量和基础百万颗的重叠待核。Trainium4 系统功耗待核。"
+    ],
     "registered": "2026-12-06"
   },
   "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/05_%E5%B1%95%E7%A4%BA%E5%8E%9F%E5%9E%8B/dist/claims.csv": {
@@ -3049,19 +3228,28 @@
   },
   "https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle": {
     "id": "SRC-bf15b9391ecc",
-    "title": "原标题待核 · anthropic-amazon-new-carlisle",
-    "publisher": "",
+    "title": "Anthropic-Amazon New Carlisle",
+    "publisher": "Epoch AI",
     "url": "https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "读取 2026-12-07"
+    ],
+    "locations": [
+      "Buildout 时间轴 2025-12-23，IT Power"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 RAINIER · 主页面「芯片与集群功耗参数」· Trainium2"
     ],
-    "data": [],
+    "data": [
+      "New Carlisle 2025 年 12 月站点估约 626 MW。用作量级校验。"
+    ],
     "states": [
-      "历史引用待核"
+      "已引用"
     ],
-    "aliases": [],
+    "aliases": [
+      "PWR-RAINIER"
+    ],
     "urls": [
       "https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle"
     ],
@@ -3193,19 +3381,28 @@
   },
   "https://www.nvidia.com/en-us/data-center/h200": {
     "id": "SRC-166291207adf",
-    "title": "原标题待核 · h200",
-    "publisher": "",
+    "title": "NVIDIA H200 GPU",
+    "publisher": "NVIDIA",
     "url": "https://www.nvidia.com/en-us/data-center/h200/",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "产品发布 2023-11；规格页读取 2026-12-07"
+    ],
+    "locations": [
+      "Specifications，H200 SXM 列和最大可配置 TDP"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 H200 · 主页面「芯片与集群功耗参数」· H200 SXM"
     ],
-    "data": [],
+    "data": [
+      "H200 SXM 最大 TDP 700 W。"
+    ],
     "states": [
-      "历史引用待核"
+      "已引用"
     ],
-    "aliases": [],
+    "aliases": [
+      "PWR-H200"
+    ],
     "urls": [
       "https://www.nvidia.com/en-us/data-center/h200/"
     ],
@@ -3217,19 +3414,28 @@
   },
   "https://www.nvidia.com/en-us/data-center/h100": {
     "id": "SRC-cd2d9aaccd4c",
-    "title": "原标题待核 · h100",
-    "publisher": "",
+    "title": "NVIDIA H100 Tensor Core GPU",
+    "publisher": "NVIDIA",
     "url": "https://www.nvidia.com/en-us/data-center/h100/",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "产品发布 2022-03；规格页读取 2026-12-07"
+    ],
+    "locations": [
+      "Specifications，H100 SXM 列和最大可配置 TDP"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 H100 · 主页面「芯片与集群功耗参数」· H100 SXM"
     ],
-    "data": [],
+    "data": [
+      "H100 SXM 最大 TDP 700 W。数据表稀疏峰值须与稠密值区分。"
+    ],
     "states": [
-      "历史引用待核"
+      "已引用"
     ],
-    "aliases": [],
+    "aliases": [
+      "PWR-H100"
+    ],
     "urls": [
       "https://www.nvidia.com/en-us/data-center/h100/"
     ],
@@ -3326,23 +3532,29 @@
     "publisher": "AMD",
     "url": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html",
     "dates": [
-      "2026.07（产品发布）"
+      "2026.07（产品发布）",
+      "产品发布 2026-07-23"
     ],
     "locations": [
-      "GPU Specifications，Peak Matrix FP16 Performance"
+      "GPU Specifications，Peak Matrix FP16 Performance",
+      "规格页 Product Specifications、Launch Date"
     ],
     "uses": [
       "历史测算引用",
-      "H200 折算规格交叉核对"
+      "H200 折算规格交叉核对",
+      "芯片与集群功耗折算.xlsx · 信源表 AMDMI · 主页面「芯片与集群功耗参数」· Instinct MI455X / Helios"
     ],
     "data": [
-      "AMD 产品页以 5 PFLOPS 概述稠密矩阵 FP16，详细技术规格表给出 5,033 TFLOPS。"
+      "AMD 产品页以 5 PFLOPS 概述稠密矩阵 FP16，详细技术规格表给出 5,033 TFLOPS。",
+      "MI455X 与 Helios。AMD 2026 Q3 材料称该季开始批量出货。"
     ],
     "states": [
-      "交叉参考"
+      "交叉参考",
+      "已引用"
     ],
     "aliases": [
-      "MIPRODUCT"
+      "MIPRODUCT",
+      "PWR-AMDMI"
     ],
     "urls": [
       "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html"
@@ -4174,19 +4386,28 @@
   },
   "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html": {
     "id": "SRC-512cd5ef5461",
-    "title": "原标题待核 · introduction-to-dgxh100.html",
-    "publisher": "",
+    "title": "Introduction to NVIDIA DGX H100/H200 Systems",
+    "publisher": "NVIDIA",
     "url": "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "读取 2026-12-07"
+    ],
+    "locations": [
+      "Specifications，GPU、System Power、Networking 与 Storage"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 DGXH · 主页面「芯片与集群功耗参数」· H100 SXM、H200 SXM"
     ],
-    "data": [],
+    "data": [
+      "同系列 H100/H200 DGX，8 GPU，最大系统 10.2 kW，含机内存储和网卡。"
+    ],
     "states": [
-      "历史引用待核"
+      "已引用"
     ],
-    "aliases": [],
+    "aliases": [
+      "PWR-DGXH"
+    ],
     "urls": [
       "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html"
     ],
@@ -5429,19 +5650,28 @@
   },
   "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers": {
     "id": "SRC-f5bf524f00e2",
-    "title": "原标题待核 · amazon-ec2-trn3-ultraservers",
-    "publisher": "",
+    "title": "Announcing Amazon EC2 Trn3 UltraServers for faster, lower-cost generative AI training",
+    "publisher": "AWS",
     "url": "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "服务一般可用公告 2025-12"
+    ],
+    "locations": [
+      "发布日期与正文首段"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "芯片与集群功耗折算.xlsx · 信源表 AWS3GA · 主页面「芯片与集群功耗参数」· Trainium3"
     ],
-    "data": [],
+    "data": [
+      "Trn3 UltraServer 一般可用。项目另查 Neuron 的 64 和 144 芯片配置。"
+    ],
     "states": [
-      "历史引用待核"
+      "已引用"
     ],
-    "aliases": [],
+    "aliases": [
+      "PWR-AWS3GA"
+    ],
     "urls": [
       "https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/"
     ],
@@ -6588,5 +6818,617 @@
     "support": [],
     "gaps": [],
     "registered": "2026-12-06"
+  },
+  "https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-ec2-trn2-instances-available": {
+    "id": "PWR-AWS2GA",
+    "title": "Amazon EC2 Trn2 instances are generally available",
+    "publisher": "AWS",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-ec2-trn2-instances-available/",
+    "dates": [
+      "服务一般可用公告 2024-12-03"
+    ],
+    "locations": [
+      "发布日期与正文首段"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 AWS2GA · 主页面「芯片与集群功耗参数」· Trainium2"
+    ],
+    "data": [
+      "Trn2 实例一般可用。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-AWS2GA"
+    ],
+    "urls": [
+      "https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-ec2-trn2-instances-available/"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://newsletter.semianalysis.com/p/amazons-ai-self-sufficiency-trainium2-architecture-networking": {
+    "id": "PWR-SEMI2",
+    "title": "Amazon’s AI Self Sufficiency | Trainium2 Architecture & Networking",
+    "publisher": "SemiAnalysis",
+    "url": "https://newsletter.semianalysis.com/p/amazons-ai-self-sufficiency-trainium2-architecture-networking",
+    "dates": [
+      "研究发布 2024-12-03"
+    ],
+    "locations": [
+      "正文 Trainium2 芯片规格、Trainium2 与 Trn2-Ultra 系统的网络及机架功耗"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 SEMI2 · 主页面「芯片与集群功耗参数」· Trainium2"
+    ],
+    "data": [
+      "Trainium2 约 500 W/颗，分析了不同组网配置的功耗差异。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-SEMI2"
+    ],
+    "urls": [
+      "https://newsletter.semianalysis.com/p/amazons-ai-self-sufficiency-trainium2-architecture-networking"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential?open=false": {
+    "id": "PWR-SEMI3",
+    "title": "AWS Trainium3 Deep Dive | A Potential Challenger Approaching",
+    "publisher": "SemiAnalysis",
+    "url": "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential?open=false",
+    "dates": [
+      "研究发布 2025-12"
+    ],
+    "locations": [
+      "Trainium3 Rack Power Budget and Bill of Materials 小节"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 SEMI3 · 主页面「芯片与集群功耗参数」· Trainium3"
+    ],
+    "data": [
+      "Trn3 两种机架设计的单颗分摊系统功耗相近。公开正文未给出完整预算。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-SEMI3"
+    ],
+    "urls": [
+      "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential?open=false"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [
+      "集群 IT 功耗、园区功率和芯片颗数 · Trainium2／3 的中档分摊仍含跨架网络、存储和管理功耗假设。900 MW 的 IT 边界、实际交付量和基础百万颗的重叠待核。Trainium4 系统功耗待核。"
+    ],
+    "registered": "2026-12-07"
+  },
+  "https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf": {
+    "id": "PWR-T3W",
+    "title": "AIDC 行业中期策略：算力重塑电力边界，电源、液冷与现场能源共振升级",
+    "publisher": "国金证券 / SemiAnalysis",
+    "url": "https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf#page=43",
+    "dates": [
+      "报告日期 2026-06-11"
+    ],
+    "locations": [
+      "PDF 第 43 页，AI 芯片功耗对比图，二手引述 SemiAnalysis"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 T3W · 主页面「芯片与集群功耗参数」· Trainium3"
+    ],
+    "data": [
+      "二手资料中的 Trainium3 单颗约 700 W，保留估计标识。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-T3W"
+    ],
+    "urls": [
+      "https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf#page=43"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference": {
+    "id": "PWR-IRONPOD",
+    "title": "Ironwood: The first Google TPU for the age of inference",
+    "publisher": "Google",
+    "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/",
+    "dates": [
+      "产品发布 2025-04"
+    ],
+    "locations": [
+      "开头 9,216 颗液冷芯片与 ICI 功耗描述，后文 Scaling up"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 IRONPOD · 主页面「芯片与集群功耗参数」· TPU7x / Ironwood"
+    ],
+    "data": [
+      "Ironwood 9,216 颗液冷芯片、ICI 互联，规模接近 10 MW。边界未逐项拆分。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-IRONPOD"
+    ],
+    "urls": [
+      "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/"
+    ],
+    "quotes": [
+      "9,216 liquid cooled chips linked with breakthrough Inter-Chip Interconnect (ICI) networking spanning nearly 10 MW."
+    ],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://docs.cloud.google.com/tpu/docs/release-notes": {
+    "id": "PWR-GREL",
+    "title": "Cloud TPU release notes",
+    "publisher": "Google Cloud",
+    "url": "https://docs.cloud.google.com/tpu/docs/release-notes",
+    "dates": [
+      "读取 2026-12-07"
+    ],
+    "locations": [
+      "v5p 与 Trillium v6e 的 Generally available 条目"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 GREL · 主页面「芯片与集群功耗参数」· TPU7x / Ironwood、TPU v5p、TPU v6e / Trillium"
+    ],
+    "data": [
+      "TPU 发布记录。v5p 一般可用、Trillium 一般可用及 Ironwood 公告。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-GREL"
+    ],
+    "urls": [
+      "https://docs.cloud.google.com/tpu/docs/release-notes"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://docs.cloud.google.com/docs/compute-area/tpus": {
+    "id": "PWR-TPUSPEC",
+    "title": "Understand TPUs",
+    "publisher": "Google Cloud",
+    "url": "https://docs.cloud.google.com/docs/compute-area/tpus",
+    "dates": [
+      "读取 2026-12-07"
+    ],
+    "locations": [
+      "TPU versions 与 per-chip specs 表的 v5p、v6e、TPU7x 行"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 TPUSPEC · 主页面「芯片与集群功耗参数」· TPU7x / Ironwood、TPU v5p、TPU v6e / Trillium"
+    ],
+    "data": [
+      "TPU7x、v6e、v5p 的 BF16 峰值。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-TPUSPEC"
+    ],
+    "urls": [
+      "https://docs.cloud.google.com/docs/compute-area/tpus"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://gfxcourses.stanford.edu/cs149/fall25content/media/proghardware/11_SpecializedHardwareProgramming.pdf": {
+    "id": "PWR-TPUW",
+    "title": "Specialized Hardware Programming",
+    "publisher": "Stanford CS149 课程材料",
+    "url": "https://gfxcourses.stanford.edu/cs149/fall25content/media/proghardware/11_SpecializedHardwareProgramming.pdf#page=24",
+    "dates": [
+      "课程材料 2025"
+    ],
+    "locations": [
+      "PDF 第 24 页，Google TPU Compute Engines 表的 Chip TDP Watts 行"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 TPUW · 主页面「芯片与集群功耗参数」· TPU7x / Ironwood、TPU v5p、TPU v6e / Trillium"
+    ],
+    "data": [
+      "TPU v5p / v6e / v7p 的单芯片功耗参考估值 537 / 383 / 959 W。厂商未公布 TDP。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-TPUW"
+    ],
+    "urls": [
+      "https://gfxcourses.stanford.edu/cs149/fall25content/media/proghardware/11_SpecializedHardwareProgramming.pdf#page=24"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform": {
+    "id": "PWR-H200AV",
+    "title": "NVIDIA Supercharges Hopper, the World’s Leading AI Computing Platform",
+    "publisher": "NVIDIA",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform",
+    "dates": [
+      "产品发布 2023-11"
+    ],
+    "locations": [
+      "Availability，H200 系统预计 2024 年第二季度供货"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 H200AV · 主页面「芯片与集群功耗参数」· H200 SXM"
+    ],
+    "data": [
+      "发布 H200，计划 2024 年第二季度供货。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-H200AV"
+    ],
+    "urls": [
+      "https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://www.gigabyte.com/topics/nvidia-ai-factory": {
+    "id": "PWR-GB200R",
+    "title": "GIGABYTE AI Factory Solutions",
+    "publisher": "GIGABYTE",
+    "url": "https://www.gigabyte.com/topics/nvidia-ai-factory",
+    "dates": [
+      "读取 2026-12-07"
+    ],
+    "locations": [
+      "参考设计表，GB200 NVL72 与 PAC1 Series 行"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 GB200R · 主页面「芯片与集群功耗参数」· GB200 NVL72 单 GPU"
+    ],
+    "data": [
+      "GB200 NVL72 参考机架 130 kW，72 颗 GPU。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-GB200R"
+    ],
+    "urls": [
+      "https://www.gigabyte.com/topics/nvidia-ai-factory"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://download.se.com/files?p_Doc_Ref=RD111DSR0&p_File_Name=RD111DSR3-GB300.pdf&p_enDocType=Application+Notes": {
+    "id": "PWR-GB300D",
+    "title": "EcoStruxure Reference Design 111 — 7,536 kW Liquid-Cooled AI Clusters (NVIDIA GB300)",
+    "publisher": "Schneider Electric",
+    "url": "https://download.se.com/files?p_Doc_Ref=RD111DSR0&p_File_Name=RD111DSR3-GB300.pdf&p_enDocType=Application+Notes#page=4",
+    "dates": [
+      "读取 2026-12-07"
+    ],
+    "locations": [
+      "PDF 第 4 页，IT Space Attributes，48 个计算架、48 个网络架"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 GB300D · 主页面「芯片与集群功耗参数」· GB300 NVL72 单 GPU、Instinct MI355X"
+    ],
+    "data": [
+      "p4：7,536 kW IT、48 × 142 kW AI 架、48 × 15 kW 网络架。共享存储功率未单列。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-GB300D"
+    ],
+    "urls": [
+      "https://download.se.com/files?p_Doc_Ref=RD111DSR0&p_File_Name=RD111DSR3-GB300.pdf&p_enDocType=Application+Notes#page=4"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://www.coreweave.com/news/coreweave-completes-industry-first-bring-up-of-nvidia-vera-rubin-nvl72": {
+    "id": "PWR-RGA",
+    "title": "CoreWeave Completes Industry-First Bring-Up and Validation of NVIDIA Vera Rubin NVL72",
+    "publisher": "CoreWeave / AWS",
+    "url": "https://www.coreweave.com/news/coreweave-completes-industry-first-bring-up-of-nvidia-vera-rubin-nvl72",
+    "dates": [
+      "首架验证公告 2026-06-01"
+    ],
+    "locations": [
+      "日期与正文首段"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 RGA · 主页面「芯片与集群功耗参数」· Vera Rubin NVL72 单 GPU"
+    ],
+    "data": [
+      "CoreWeave 6 月披露首架验证，AWS 12 月宣布 P7-VeraRubin 一般可用。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-RGA"
+    ],
+    "urls": [
+      "https://www.coreweave.com/news/coreweave-completes-industry-first-bring-up-of-nvidia-vera-rubin-nvl72"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available": {
+    "id": "PWR-RAWS",
+    "title": "Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances are now generally available",
+    "publisher": "AWS",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/",
+    "dates": [
+      "服务一般可用公告 2026-12-01"
+    ],
+    "locations": [
+      "日期与正文首段"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 RAWS · 主页面「芯片与集群功耗参数」· Vera Rubin NVL72 单 GPU"
+    ],
+    "data": [
+      "P7-VeraRubin UltraServers 一般可用。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-RAWS"
+    ],
+    "urls": [
+      "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://www.supermicro.com/manuals/brochure/Brochure_NVIDIA-Vera-Rubin-Architecture-Solutions.pdf": {
+    "id": "PWR-RSTACK",
+    "title": "Supermicro NVIDIA Vera Rubin Architecture Solutions Brochure",
+    "publisher": "Supermicro",
+    "url": "https://www.supermicro.com/manuals/brochure/Brochure_NVIDIA-Vera-Rubin-Architecture-Solutions.pdf#page=4",
+    "dates": [
+      "资料读取 2026-12-07"
+    ],
+    "locations": [
+      "PDF 第 4 页，Vera Rubin NVL72 rack 表的 Operating Power"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 RSTACK · 主页面「芯片与集群功耗参数」· Vera Rubin NVL72 单 GPU"
+    ],
+    "data": [
+      "Vera Rubin NVL72 运行功率 220 kW／72 GPU。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-RSTACK"
+    ],
+    "urls": [
+      "https://www.supermicro.com/manuals/brochure/Brochure_NVIDIA-Vera-Rubin-Architecture-Solutions.pdf#page=4"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://download.se.com/files?p_Doc_Ref=RD112DS": {
+    "id": "PWR-RD112",
+    "title": "EcoStruxure Reference Design 112 — 14.4–17.2 MW Liquid-Cooled AI Clusters (NVIDIA Vera Rubin)",
+    "publisher": "Schneider Electric",
+    "url": "https://download.se.com/files?p_Doc_Ref=RD112DS#page=6",
+    "dates": [
+      "读取 2026-12-07"
+    ],
+    "locations": [
+      "PDF 第 1、6 页，Design Overview 与 IT Space Attributes。总负荷表按运行配置列区间。"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 RD112 · 主页面「芯片与集群功耗参数」· Vera Rubin NVL72 单 GPU"
+    ],
+    "data": [
+      "84 AI 架、14.424–17.210 MW IT。所列网络/共享机柜分摊可校验其量级。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-RD112"
+    ],
+    "urls": [
+      "https://download.se.com/files?p_Doc_Ref=RD112DS#page=6"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://newsroom.amd.com/documents/2026/11/84f4476b-f064-4f0f-957c-fe484853e178.pdf": {
+    "id": "PWR-AMDQ3",
+    "title": "AMD Third Quarter 2026 Financial Results — Prepared Remarks",
+    "publisher": "AMD",
+    "url": "https://newsroom.amd.com/documents/2026/11/84f4476b-f064-4f0f-957c-fe484853e178.pdf#page=3",
+    "dates": [
+      "会议资料 2026-11-03"
+    ],
+    "locations": [
+      "PDF 第 3 页，MI455X 批量供应与 Helios 首批上线段落"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 AMDQ3 · 主页面「芯片与集群功耗参数」· Instinct MI455X / Helios"
+    ],
+    "data": [
+      "Q3 2026 准备发言提及 MI455X 出货与首批 Helios 机架。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-AMDQ3"
+    ],
+    "urls": [
+      "https://newsroom.amd.com/documents/2026/11/84f4476b-f064-4f0f-957c-fe484853e178.pdf#page=3"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://download.se.com/files?p_Doc_Ref=RD120DSR0": {
+    "id": "PWR-HELIOS",
+    "title": "EcoStruxure Reference Design 120 — 10.4 and 6.2 MW Liquid-Cooled AI Clusters (AMD Instinct MI455X GPUs)",
+    "publisher": "Schneider Electric",
+    "url": "https://download.se.com/files?p_Doc_Ref=RD120DSR0#page=10",
+    "dates": [
+      "读取 2026-12-07"
+    ],
+    "locations": [
+      "RD120 绿地配置，IT Space Attributes。40 个 AI 架及 22 个支持机架的数量、功率及分类。"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 HELIOS · 主页面「芯片与集群功耗参数」· Instinct MI455X / Helios"
+    ],
+    "data": [
+      "绿地设计 10,440 kW，40 AI 架，每架 72 卡。含 360 kW scale-out、160 kW 存储、60 kW前端网络、20 kW管理。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-HELIOS"
+    ],
+    "urls": [
+      "https://download.se.com/files?p_Doc_Ref=RD120DSR0#page=10"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-miI355x-platform-brochure.pdf": {
+    "id": "PWR-MI355",
+    "title": "AMD Instinct MI355X Platform",
+    "publisher": "AMD",
+    "url": "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-miI355x-platform-brochure.pdf#page=1",
+    "dates": [
+      "产品发布 2025-06；资料读取 2026-12-07"
+    ],
+    "locations": [
+      "PDF 第 1 页，8 GPU 峰值表与 1,400 W 液冷功耗说明"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 MI355 · 主页面「芯片与集群功耗参数」· Instinct MI355X"
+    ],
+    "data": [
+      "MI355X 每 GPU 1.4 kW 液冷上限，8 GPU FP16 稠密 20.1328 PFLOPS。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-MI355"
+    ],
+    "urls": [
+      "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-miI355x-platform-brochure.pdf#page=1"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
+  },
+  "https://sustainability.aboutamazon.com/products-services/aws-cloud": {
+    "id": "PWR-PUE",
+    "title": "AWS Cloud — Amazon Sustainability",
+    "publisher": "Amazon Sustainability",
+    "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
+    "dates": [
+      "2025 报告值；读取 2026-12-07"
+    ],
+    "locations": [
+      "Power usage effectiveness，2025 年 AWS 全球平均 PUE"
+    ],
+    "uses": [
+      "芯片与集群功耗折算.xlsx · 信源表 PUE"
+    ],
+    "data": [
+      "AWS 全球平均 PUE 1.14，仅用于整站功率的敏感性试算。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PWR-PUE"
+    ],
+    "urls": [
+      "https://sustainability.aboutamazon.com/products-services/aws-cloud"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
   }
 }

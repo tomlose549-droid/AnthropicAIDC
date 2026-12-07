@@ -1,8 +1,8 @@
 # Broadcom · 2027 年 8i 与 2028 年新增路线图（管理层发言实录）
 
-- 信源 ID AVGO8I、AVGOQ3
+- 信源 ID AVGO8I、AVGOQ3、PWR-IRONDEP
 - 发布方 Broadcom
-- 日期 2026.09
+- 日期 2026.09 · 会议文字稿 2026-09
 - 原文 <https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-06
@@ -13,6 +13,10 @@
 - 支持部署功率
 - 支持型号与部署计划
 
+## 关键数据与口径
+
+- 2026 年部署约 1 GW Ironwood 的厂商口径，客户可用量待核。
+
 ## 待补证据
 
 - Google Ironwood 百万颗框架 · 缺 Anthropic 年末验收颗数、客户 IT MW 和园区分配。季度供应链出货估算仍需与可用日期核对。
@@ -22,6 +26,7 @@
 
 - Broadcom · 2027 年 8i 与 2028 年新增路线图（管理层发言实录）
 - Broadcom · Q3 FY2026 Earnings Call（管理层发言实录）
+- 管理层 AWS 之外的 Anthropic TPU 路线说明，Ironwood 部署与后续 TPU 8i
 
 ## 引用位置
 
@@ -42,6 +47,7 @@
 - 2030 年 · TPU 容量扣除具名园区后的余额 · 中档采用 3878.2 IT MW。中档既有 Ironwood 约 1,000 IT MW + 新框架 5,000 IT MW − 具名园区 2121.8 IT MW。按最大重叠假设扣减，场地与设备的实际对应关系待核。
 - GitHub Pages 展示页
 - 历史测算引用
+- 芯片与集群功耗折算.xlsx · 信源表 IRONDEP
 
 ## 其他入口
 
