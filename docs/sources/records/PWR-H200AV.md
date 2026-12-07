@@ -2,7 +2,7 @@
 
 - 信源 ID PWR-H200AV
 - 发布方 NVIDIA
-- 日期 产品发布 2023-11
+- 日期 2023-11 · 产品发布 2023-11
 - 原文 <https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-07
@@ -18,4 +18,5 @@
 
 ## 引用位置
 
+- 芯片与集群功耗折算
 - 芯片与集群功耗折算.xlsx · 信源表 H200AV · 主页面「芯片与集群功耗参数」· H200 SXM

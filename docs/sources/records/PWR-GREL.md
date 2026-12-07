@@ -2,7 +2,7 @@
 
 - 信源 ID PWR-GREL
 - 发布方 Google Cloud
-- 日期 读取 2026-12-07
+- 日期 访问于 2026-12-07 · 读取 2026-12-07
 - 原文 <https://docs.cloud.google.com/tpu/docs/release-notes>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-07
@@ -18,4 +18,5 @@
 
 ## 引用位置
 
+- 芯片与集群功耗折算
 - 芯片与集群功耗折算.xlsx · 信源表 GREL · 主页面「芯片与集群功耗参数」· TPU7x / Ironwood、TPU v5p、TPU v6e / Trillium

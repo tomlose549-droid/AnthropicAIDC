@@ -3,7 +3,8 @@ import json
 from decimal import Decimal
 from html import escape
 
-from h200_report import TPU_POWER, weights
+from cluster_parameters import POWER_COLUMNS, it_kw
+from h200_report import weights
 
 
 def upside_section(h200, section, link, image_dir, source_url, popup):
@@ -25,20 +26,21 @@ def upside_section(h200, section, link, image_dir, source_url, popup):
             "spaceEarly": batches.get("Colossus 1+2 早期合约", 0),
             "included": included,
         }
-    peak = {key: spec["tflops"] for key, spec in h200.specs.items()}
+    peak = {key: Decimal(str(spec["tflops"])) for key, spec in h200.specs.items()}
+    tpu_power = {mode: it_kw(h200.power_parameters, "8I", mode) for mode in POWER_COLUMNS}
     mix = h200.rules["Colossus 1+2 早期合约"]["low"]
     settings = {
         "years": years,
-        "t4Net": peak["T4"] / h200.base,
-        "t4Replace": (peak["T4"] - peak["T3"]) / h200.base,
+        "t4Net": float(peak["T4"] / h200.base),
+        "t4Replace": float((peak["T4"] - peak["T3"]) / h200.base),
         "spaceRates": {
-            "hopper": peak["H200"] / h200.base,
+            "hopper": float(peak["H200"] / h200.base),
             "mix": float(sum(peak[key] * weight for key, weight in weights(mix).items()) / h200.base),
-            "blackwell": peak["GB300"] / h200.base,
+            "blackwell": float(peak["GB300"] / h200.base),
         },
         "googleRates": {
             mode: float(Decimal(100) / power * peak["8I"] / h200.base)
-            for mode, power in TPU_POWER.items()
+            for mode, power in tpu_power.items()
         },
     }
     data = json.dumps(settings).replace("<", "\\u003c")
@@ -48,7 +50,7 @@ def upside_section(h200, section, link, image_dir, source_url, popup):
                 [h200.refs["TR4"], h200.refs["T4DATE"], h200.specs["T3"], h200.specs["T4"]]),
         "space": ("SPEXT", "填入超过当年中档早期合同的扩约量。2029 年起中档未预设续期，可填该年获证仍可用的客户净增量。",
                   [h200.refs["SPEXT"], h200.refs["JPM"], h200.specs["H200"], h200.specs["GB300"]]),
-        "google": ("AVGO8I", "填写首个 5 GW 框架之外、年末可用的客户 IT GW。博通将后续增量指向 2028 年。试算假设后续仍采用 TPU 8i，系统功率按 1.885–2.340 kW/颗，等效系数采用 FP8÷2 估算。",
+        "google": ("AVGO8I", f'填写首个 5 GW 框架之外、年末可用的客户 IT GW。博通将后续增量指向 2028 年。按 TPU 8i 集群功率 {tpu_power["high"]:.3f} 至 {tpu_power["low"]:.3f} kW/颗折算，等效系数采用 FP8÷2 估算。',
                    [h200.refs["AVGO8I"], h200.refs["TPU8IPOWER"], h200.specs["8I"]]),
     }
     templates = "".join(
@@ -105,7 +107,7 @@ def upside_section(h200, section, link, image_dir, source_url, popup):
       <legend>Google 后续 TPU</legend>
       <label for="upside-google-mode">暂按 TPU 8i 的折算效率</label>
       <select id="upside-google-mode" name="googleMode">
-        <option value="mid">中档机架功率</option><option value="low">低档效率</option>
+        <option value="mid">中档集群 IT 功率</option><option value="low">低档效率</option>
         <option value="high">高档效率</option>
       </select>
       <label for="upside-google">额外可用容量（IT GW）</label>

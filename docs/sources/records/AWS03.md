@@ -23,8 +23,8 @@
 
 ## 引用位置
 
-- 2025 年 · Trainium2 基础批次 · 中档采用 500000 颗。Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-- 2025 年 · Trainium2 基础批次 · 中档采用 600.0 IT MW。Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
+- 2025 年 · Trainium2 基础批次 · 中档采用 500000 颗。Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+- 2025 年 · Trainium2 基础批次 · 中档采用 500.000 IT MW。Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
 - EV-A1 · Project Rainier
 - GitHub Pages 展示页
 - 05_展示原型/第五步校核记录.md

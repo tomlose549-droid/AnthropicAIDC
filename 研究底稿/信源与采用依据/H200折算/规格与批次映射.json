@@ -226,7 +226,7 @@
       "strict": null,
       "low": "T2",
       "high": "T3",
-      "note": "远期沿用二、三代情景，中档按两代各占一半颗数估算。长期协议还覆盖 Trainium4。",
+      "note": "两代按等份集群 IT 功率分配，再分别按各档系统功耗推颗数与配比。2026 年中档暂按 900 IT MW。整站功率口径另列敏感性试算。客户份额与设备批次待核。",
       "refs": [
         "TR4"
       ],
@@ -241,7 +241,7 @@
       "strict": null,
       "low": "I7",
       "high": "I7",
-      "note": "低档 34 万颗参考 Epoch 按芯片价格推算的单季出货，假设年底可用。中档按博通约 1 GW ÷ 约 1.7 kW/颗，取整至 60 万颗。高档取百万颗框架上限。各档假设之后年度留用。按 Ironwood BF16 代理 FP16。",
+      "note": "低档参考 Epoch 的 34 万颗单季出货估计，中档按博通约 1 GW 与 Ironwood 集群 IT 功耗估算，高档取百万颗框架上限。各档假设之后年度留用。按 BF16 代理 FP16。",
       "refs": [
         "AVGOQ3",
         "EPOCHGW",
@@ -255,7 +255,7 @@
       "strict": null,
       "low": "8I",
       "high": "8I",
-      "note": "博通管理层点名 2027 年目标为 5 GW TPU 8i。低、中档 2027 年按底稿先投 2.5 IT GW，高档取目标 5 IT GW。2028 年起三档均假设首个 5 GW 足额可用。按机架功率折实物颗数，等效算力按 8i 的 FP8÷2 情景系数估算。",
+      "note": "博通管理层点名 2027 年目标为 5 GW TPU 8i。低、中档 2027 年按底稿先投 2.5 IT GW，高档取目标 5 IT GW。2028 年起三档均假设首个 5 GW 足额可用。按分档集群 IT 功率折实物颗数，等效算力按 8i 的 FP8÷2 情景系数估算。",
       "refs": [
         "AVGO8I",
         "TPU8IPOWER"
@@ -266,7 +266,7 @@
       "strict": null,
       "low": "GB300",
       "high": "R",
-      "note": "合同覆盖 Grace Blackwell 和 Vera Rubin。低、中档取已知已运行的 GB300，按原底稿 2 kW/颗。高档假设在相同 IT MW 下全换 Rubin，按 3 kW/颗重算。",
+      "note": "合同覆盖 Grace Blackwell 和 Vera Rubin。低、中档为 GB300，高档从 2027 年起在同一年度 IT MW 下试算 Rubin。两款均采用各自的集群 IT 参数。",
       "refs": [
         "AZGB300",
         "FOUNDRY"
@@ -275,7 +275,7 @@
         "2026": {
           "low": "GB300",
           "high": "GB300",
-          "note": "2026 年 6 月，NVIDIA 与 Anthropic 确认 Azure 上的 Claude 已使用 GB300。情景将底稿估计的 10 万颗全部映射为 GB300；公告未披露数量。200 IT MW 和 2 kW/颗为模型参数。",
+          "note": "NVIDIA 与 Anthropic 确认 Azure 上的 Claude 已使用 GB300。中档以研究底稿 200 IT MW 和 GB300 集群 IT 参数估算年末实物规模，各档采用同一型号。",
           "refs": [
             "AZGB300",
             "FOUNDRY"
@@ -318,7 +318,7 @@
       "strict": "R",
       "low": "R",
       "high": "R",
-      "note": "租约披露部署 Vera Rubin NVL72，单颗按 Rubin GPU；交付和数量依底稿估算。",
+      "note": "Monarch 保留原分期 IT MW，按 Rubin NVL72 集群 IT 功率分摊重算。分期与 Azure 的独立性仍为项目假设。",
       "refs": []
     }
   ]

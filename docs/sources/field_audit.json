@@ -26,7 +26,7 @@
     },
     {
       "name": "Google Ironwood 百万颗框架",
-      "finding": "博通点名 2026 年约 1 GW Ironwood 部署。Anthropic 招股书确认其 TPU 租赁容量部分自 2026 年上线。60 万颗为项目按约 1.7 kW/颗取整。",
+      "finding": "博通点名 2026 年约 1 GW Ironwood 部署。Anthropic 招股书确认其 TPU 租赁容量部分自 2026 年上线。按集群 IT 功率重算中档，并区分设备框架和具名园区。",
       "gap": "缺 Anthropic 年末验收颗数、客户 IT MW 和园区分配。季度供应链出货估算仍需与可用日期核对。",
       "trigger": "博通美国时间 2026-12-09 财报及客户后续披露，核对部署、发货、上线、验收的实际口径。",
       "sources": [
@@ -53,7 +53,7 @@
     {
       "name": "Azure GB300 与未来 Rubin",
       "finding": "NVIDIA 确认 Microsoft Foundry 上的 Claude 已在 Azure 使用 GB300 NVL72；合作公告包含 Grace Blackwell 和 Vera Rubin。",
-      "gap": "缺客户具体园区、各年客户专属或可调用的颗数和未来换型比例。2026 年 10 万颗仍来自 200 IT MW 分期假设。",
+      "gap": "缺客户具体园区、各年客户专属或可调用的颗数和未来换型比例。2026 年颗数按 200 IT MW 分期与 GB300 集群设计重算。",
       "trigger": "寻找明确点名 Anthropic 的上线或验收记录及 GPU 数量，区分 Azure 平台其他客户的部署。",
       "sources": [
         "AZGB300",
@@ -157,26 +157,27 @@
       ]
     },
     {
-      "name": "集群 IT 功耗、园区功率和芯片颗数",
-      "finding": "参数表收录单芯片 TDP 或估计值，以及每颗分摊的集群 IT 功耗。GB300 和 MI455X 分别有施耐德参考设计，Colossus 首批有招股书项目校验。",
-      "gap": "Trainium2／3 的中档分摊仍含跨架网络、存储和管理功耗假设。900 MW 的 IT 边界、实际交付量和基础百万颗的重叠待核。Trainium4 系统功耗待核。",
-      "trigger": "取得同部署的供应商整机与网络存储功率清单，或客户明确披露可归属的年末 IT MW、验收颗数和批次覆盖。",
+      "name": "集群 IT 功率与芯片数量换算",
+      "finding": "复用 10 万及 30 万颗功耗工作簿的集群 IT 参数，重算 AWS、Google、Azure、Helios、Monarch 及远期 TPU 试算。既披露的实物数量和同口径容量分别沿用。Helios 按 72 GPU 整架向下取整。",
+      "gap": "参考设计与客户实际部署仍有差异。900 MW 的 AWS 第三方估计缺客户功率边界、去重与交付证据。Trainium4 缺同口径集群功耗，MW 换算待核。Colossus 早期案例与客户专属容量的覆盖范围不同。",
+      "trigger": "取得客户设备配置、验收容量及实际系统功率后更新对应分期。仅当来源明确系整站功率时应用合适的 PUE。",
       "sources": [
-        "PWR-CTSC",
-        "PWR-AWS01",
         "PWR-EPOCH2",
-        "PWR-SEMI3",
-        "PWR-AWSDEC",
+        "PWR-CTSC",
+        "PWR-PUE",
+        "PWR-IRONPOD",
+        "PWR-TOALPHA",
         "PWR-GB300D",
+        "PWR-RSTACK",
+        "PWR-RD112",
         "PWR-HELIOS",
-        "PWR-COL"
+        "PWR-COL",
+        "PWR-AWSDEC"
       ],
       "gap_sources": [
         "PWR-CTSC",
-        "PWR-AWS01",
-        "PWR-EPOCH2",
-        "PWR-SEMI3",
-        "PWR-AWSDEC"
+        "PWR-AWSDEC",
+        "PWR-COL"
       ]
     }
   ]

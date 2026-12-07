@@ -1,93 +1,93 @@
 ﻿年末,指标,单位,路线,批次,采用值,等级,信源ID,采用与去重理由
-2025,芯片,颗,AWS,Trainium2 基础批次,500000,C,AWS03 AWS05,Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2025,容量,IT MW,AWS,Trainium2 基础批次,600.0,D,AWS03 AWS05,Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2026,芯片,颗,AWS,Trainium2 基础批次,1000000,B,AWS01 AWSDEC,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2026,容量,IT MW,AWS,Trainium2 基础批次,1200.0,D,AWS01 AWSDEC,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2026,芯片,颗,AWS,新增 Trainium 混合批次,825000,D,AWS01 PWR-CTSC TR4,"Center for Technology & Statecraft（2026 年 12 月）中档估计 900 MW。暂按集群 IT 功率折算。Trainium2 按 450 MW ÷ 1.00 kW/颗折合 450,000 颗。Trainium3 按 450 MW ÷ 1.20 kW/颗折合 375,000 颗。两代合计约 82.5 万颗。中档汇总假设新增批次可单列。实际交付、功率口径及与基础百万颗的重叠待核。"
-2026,容量,IT MW,AWS,新增 Trainium 混合批次,900.000,D,AWS01 PWR-CTSC,"Center for Technology & Statecraft（2026 年 12 月）中档估计 900 MW。暂按集群 IT 功率折算。Trainium2 按 450 MW ÷ 1.00 kW/颗折合 450,000 颗。Trainium3 按 450 MW ÷ 1.20 kW/颗折合 375,000 颗。两代合计约 82.5 万颗。中档汇总假设新增批次可单列。实际交付、功率口径及与基础百万颗的重叠待核。"
-2026,芯片,颗,Google,2026 TPU 扩容批次,600000,D,G01 H02 SEMI AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY,"中档按约 1,000 IT MW ÷ 约 1.7 kW/颗取整，后续年度假定留用。百万颗为协议上限。托管园区和早期未分配 TPU 均不另加。"
+2025,芯片,颗,AWS,Trainium2 基础批次,500000,C,AWS03 AWS05 PWR-EPOCH2 PWR-SEMI2,Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2025,容量,IT MW,AWS,Trainium2 基础批次,500.000,D,AWS03 AWS05 PWR-EPOCH2 PWR-SEMI2,Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2026,芯片,颗,AWS,Trainium2 基础批次,1000000,B,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2026,容量,IT MW,AWS,Trainium2 基础批次,1000.000,D,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2026,芯片,颗,AWS,新增 Trainium 混合批次,825000,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W TR4,"按 900 IT MW 折算。Trainium2 按 450 MW ÷ 1.000 kW/颗，约 450,000 颗。Trainium3 按 450 MW ÷ 1.200 kW/颗，约 375,000 颗。CTSC 第三方功率估计暂视为集群 IT 功率。实际交付、客户归属和与基础百万颗的重叠待核。"
+2026,容量,IT MW,AWS,新增 Trainium 混合批次,900.000,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W,"按 900 IT MW 折算。Trainium2 按 450 MW ÷ 1.000 kW/颗，约 450,000 颗。Trainium3 按 450 MW ÷ 1.200 kW/颗，约 375,000 颗。CTSC 第三方功率估计暂视为集群 IT 功率。实际交付、客户归属和与基础百万颗的重叠待核。"
+2026,芯片,颗,Google,2026 TPU 扩容批次,816280,D,G01 H02 SEMI PWR-IRONPOD AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY,"中档按约 1,000 IT MW ÷ 1.225 kW/颗估算，后续年度假定留用。百万颗为框架上限。具名托管园区与框架去重。"
 2026,容量,IT MW,具名园区,Barber Lake,51,D,CIPHER G19 G24 SR2_05 SR2_06,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。客户登记支持场址关系；全额客户份额为假设。采用首批 51 MW 排期，客户验收容量待披露。
 2026,容量,IT MW,具名园区,Abernathy,168,D,G19 G20,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。客户登记支持场址关系；全额客户份额为假设。
 2026,容量,IT MW,未映射框架,TPU 容量扣除具名园区后的余额,781,D,CIPHER G01 G03 G19 G20 G24 SEMI SR2_05 SR2_06 AVGOQ3 EPOCHGW,"中档既有 Ironwood 约 1,000 IT MW + 新框架 0 IT MW − 具名园区 219 IT MW。按最大重叠假设扣减，场地与设备的实际对应关系待核。"
 2026,容量,IT MW,Azure,NVIDIA 云合同,200,D,H05 H02,"沿用分期 200／600／1,000 MW 及留用假设，按关键 IT 容量计一次。"
-2026,芯片,颗,NVIDIA,Azure GPU 批次,100000,D,H05 H02 AZGB300 FOUNDRY,中档按 200 IT MW 和 2 kW/颗折算为 GB300 中的单颗 GPU。
+2026,芯片,颗,NVIDIA,Azure GPU 批次,89664,D,H05 H02 PWR-GB300D AZGB300 FOUNDRY,中档按 200 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。
 2026,芯片,颗,NVIDIA,Colossus 1+2 早期合约,325000,C,H03 H02 JPM,早期两园区约 32.5 万颗，假设 2026 年爬坡完成，2027–2028 年继续使用。
 2026,容量,IT MW,SpaceX,Colossus 1 客户份额,340,C,H04 H02 H28,按一号园区 340 IT MW 估计。官方披露超过 300 MW，功率边界和二号园区客户份额待核。
-2027,芯片,颗,AWS,Trainium2 基础批次,1000000,D,AWS01 AWSDEC,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2027,容量,IT MW,AWS,Trainium2 基础批次,1200.0,D,AWS01 AWSDEC,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2027,芯片,颗,AWS,新增 Trainium 混合批次,1280000,D,AWS01 TR4,"新增代际批次与基础百万颗分别计入。年末分期按 1,600 IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。"
-2027,容量,IT MW,AWS,新增 Trainium 混合批次,1600.0,D,AWS01,"新增代际批次与基础百万颗分别计入。年末分期按 1,600 IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。"
-2027,芯片,颗,Google,2026 TPU 扩容批次,600000,D,G01 H02 SEMI AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY,"中档按约 1,000 IT MW ÷ 约 1.7 kW/颗取整，后续年度假定留用。百万颗为协议上限。托管园区和早期未分配 TPU 均不另加。"
+2027,芯片,颗,AWS,Trainium2 基础批次,1000000,D,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2027,容量,IT MW,AWS,Trainium2 基础批次,1000.000,D,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2027,芯片,颗,AWS,新增 Trainium 混合批次,1466667,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W TR4,"按 1,600 IT MW 折算。Trainium2 按 800 MW ÷ 1.000 kW/颗，约 800,000 颗。Trainium3 按 800 MW ÷ 1.200 kW/颗，约 666,667 颗。沿用该年研究分期容量。实际交付、客户归属和与基础百万颗的重叠待核。"
+2027,容量,IT MW,AWS,新增 Trainium 混合批次,1600,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W,"按 1,600 IT MW 折算。Trainium2 按 800 MW ÷ 1.000 kW/颗，约 800,000 颗。Trainium3 按 800 MW ÷ 1.200 kW/颗，约 666,667 颗。沿用该年研究分期容量。实际交付、客户归属和与基础百万颗的重叠待核。"
+2027,芯片,颗,Google,2026 TPU 扩容批次,816280,D,G01 H02 SEMI PWR-IRONPOD AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY,"中档按约 1,000 IT MW ÷ 1.225 kW/颗估算，后续年度假定留用。百万颗为框架上限。具名托管园区与框架去重。"
 2027,容量,IT MW,具名园区,Corsicana,400,C,G08,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2027,容量,IT MW,具名园区,Rockdale,96,C,G08,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2027,容量,IT MW,具名园区,Justified Data Campus,137.6,C,G12 G13,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2027,容量,IT MW,具名园区,River Bend 首批,245,C,G15,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2027,容量,IT MW,具名园区,Barber Lake,207,D,CIPHER G19 G24 SR2_05,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。客户登记支持场址关系；全额客户份额为假设。
 2027,容量,IT MW,具名园区,Abernathy,168,D,G19 G20,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。客户登记支持场址关系；全额客户份额为假设。
-2027,芯片,颗,Google,新一代 TPU 框架,1183432,D,G02 G03 G04 AVGO8I TPU8IPOWER,"中档按 2,500 IT MW ÷ 2.1125 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。"
+2027,芯片,颗,Google,新一代 TPU 框架,1119821,D,G02 G03 G04 PWR-TOALPHA AVGO8I TPU8IPOWER,"中档按 2,500 IT MW ÷ 2.2325 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。"
 2027,容量,IT MW,未映射框架,TPU 容量扣除具名园区后的余额,2246.4,D,CIPHER G01 G03 G08 G12 G13 G15 G19 G20 G24 SEMI SR2_05 AVGOQ3 EPOCHGW AVGO8I,"中档既有 Ironwood 约 1,000 IT MW + 新框架 2,500 IT MW − 具名园区 1253.6 IT MW。按最大重叠假设扣减，场地与设备的实际对应关系待核。"
 2027,容量,IT MW,Azure,NVIDIA 云合同,600,D,H05 H02,"沿用分期 200／600／1,000 MW 及留用假设，按关键 IT 容量计一次。"
-2027,芯片,颗,NVIDIA,Azure GPU 批次,300000,D,H05 H02 AZGB300 FOUNDRY,中档按 600 IT MW 和 2 kW/颗折算为 GB300 中的单颗 GPU。
+2027,芯片,颗,NVIDIA,Azure GPU 批次,268991,D,H05 H02 PWR-GB300D AZGB300 FOUNDRY,中档按 600 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。
 2027,芯片,颗,NVIDIA,Colossus 1+2 早期合约,325000,D,H03 H02 JPM,早期两园区约 32.5 万颗，假设 2026 年爬坡完成，2027–2028 年继续使用。
 2027,容量,IT MW,SpaceX,Colossus 1 客户份额,340,D,H04 H02 H28,按一号园区 340 IT MW 估计。官方披露超过 300 MW，功率边界和二号园区客户份额待核。
 2027,容量,IT MW,AMD,Helios 首批,500,D,H01 H02,"首批按 2027 年 500 MW、2028 年起 1,000 MW 估计，假设独立于 TPU 和 Azure NVIDIA 负载。"
-2027,芯片,颗,AMD,Helios MI455X 首批,137880,D,H01 H02 H38 AMD,"按每 10,440 kW 支持 40 架、每架 72 颗测算，先取整架数。"
-2028,芯片,颗,AWS,Trainium2 基础批次,1000000,D,AWS01 AWSDEC,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2028,容量,IT MW,AWS,Trainium2 基础批次,1200.0,D,AWS01 AWSDEC,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2028,芯片,颗,AWS,新增 Trainium 混合批次,2080000,D,AWS01 TR4,"新增代际批次与基础百万颗分别计入。年末分期按 2,600 IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。"
-2028,容量,IT MW,AWS,新增 Trainium 混合批次,2600.0,D,AWS01,"新增代际批次与基础百万颗分别计入。年末分期按 2,600 IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。"
-2028,芯片,颗,Google,2026 TPU 扩容批次,600000,D,G01 H02 SEMI AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY,"中档按约 1,000 IT MW ÷ 约 1.7 kW/颗取整，后续年度假定留用。百万颗为协议上限。托管园区和早期未分配 TPU 均不另加。"
+2027,芯片,颗,AMD,Helios MI455X 首批,137880,D,H01 H02 H38 PWR-HELIOS AMD,每架 72 颗，按集群 IT 功率分摊 261.0 kW/架，向下取整架数。
+2028,芯片,颗,AWS,Trainium2 基础批次,1000000,D,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2028,容量,IT MW,AWS,Trainium2 基础批次,1000.000,D,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2028,芯片,颗,AWS,新增 Trainium 混合批次,2383333,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W TR4,"按 2,600 IT MW 折算。Trainium2 按 1,300 MW ÷ 1.000 kW/颗，约 1,300,000 颗。Trainium3 按 1,300 MW ÷ 1.200 kW/颗，约 1,083,333 颗。沿用该年研究分期容量。实际交付、客户归属和与基础百万颗的重叠待核。"
+2028,容量,IT MW,AWS,新增 Trainium 混合批次,2600,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W,"按 2,600 IT MW 折算。Trainium2 按 1,300 MW ÷ 1.000 kW/颗，约 1,300,000 颗。Trainium3 按 1,300 MW ÷ 1.200 kW/颗，约 1,083,333 颗。沿用该年研究分期容量。实际交付、客户归属和与基础百万颗的重叠待核。"
+2028,芯片,颗,Google,2026 TPU 扩容批次,816280,D,G01 H02 SEMI PWR-IRONPOD AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY,"中档按约 1,000 IT MW ÷ 1.225 kW/颗估算，后续年度假定留用。百万颗为框架上限。具名托管园区与框架去重。"
 2028,容量,IT MW,具名园区,Corsicana,910,C,G08,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2028,容量,IT MW,具名园区,Rockdale,191,C,G08,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2028,容量,IT MW,具名园区,Justified Data Campus,400.8,C,G12 G13,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2028,容量,IT MW,具名园区,River Bend 首批,245,C,G15,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2028,容量,IT MW,具名园区,Barber Lake,207,D,CIPHER G19 G24 SR2_05,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。客户登记支持场址关系；全额客户份额为假设。
 2028,容量,IT MW,具名园区,Abernathy,168,D,G19 G20,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。客户登记支持场址关系；全额客户份额为假设。
-2028,芯片,颗,Google,新一代 TPU 框架,2366864,D,G02 G03 G04 AVGO8I TPU8IPOWER,"中档按 5,000 IT MW ÷ 2.1125 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。"
+2028,芯片,颗,Google,新一代 TPU 框架,2239642,D,G02 G03 G04 PWR-TOALPHA AVGO8I TPU8IPOWER,"中档按 5,000 IT MW ÷ 2.2325 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。"
 2028,容量,IT MW,未映射框架,TPU 容量扣除具名园区后的余额,3878.2,D,CIPHER G01 G03 G08 G12 G13 G15 G19 G20 G24 SEMI SR2_05 AVGOQ3 EPOCHGW AVGO8I,"中档既有 Ironwood 约 1,000 IT MW + 新框架 5,000 IT MW − 具名园区 2121.8 IT MW。按最大重叠假设扣减，场地与设备的实际对应关系待核。"
 2028,容量,IT MW,Azure,NVIDIA 云合同,1000,D,H05 H02,"沿用分期 200／600／1,000 MW 及留用假设，按关键 IT 容量计一次。"
-2028,芯片,颗,NVIDIA,Azure GPU 批次,500000,D,H05 H02 AZGB300 FOUNDRY,"中档按 1,000 IT MW 和 2 kW/颗折算为 GB300 中的单颗 GPU。"
+2028,芯片,颗,NVIDIA,Azure GPU 批次,448319,D,H05 H02 PWR-GB300D AZGB300 FOUNDRY,"中档按 1,000 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。"
 2028,芯片,颗,NVIDIA,Colossus 1+2 早期合约,325000,D,H03 H02 JPM,早期两园区约 32.5 万颗，假设 2026 年爬坡完成，2027–2028 年继续使用。
 2028,容量,IT MW,SpaceX,Colossus 1 客户份额,340,D,H04 H02 H28,按一号园区 340 IT MW 估计。官方披露超过 300 MW，功率边界和二号园区客户份额待核。
 2028,容量,IT MW,AMD,Helios 首批,1000,D,H01 H02,"首批按 2027 年 500 MW、2028 年起 1,000 MW 估计，假设独立于 TPU 和 Azure NVIDIA 负载。"
-2028,芯片,颗,AMD,Helios MI455X 首批,275832,D,H01 H02 H38 AMD,"按每 10,440 kW 支持 40 架、每架 72 颗测算，先取整架数。"
-2028,芯片,颗,NVIDIA,Monarch 专属 Rubin 批次,76667,D,H06 H07,专属批次按 230／460 MW 分期和 3 kW/颗估算，假设独立于 Azure 合约。
-2028,容量,IT MW,NVIDIA,Monarch 专属 Rubin 批次,230,D,H06 H07,专属批次按 230／460 MW 分期和 3 kW/颗估算，假设独立于 Azure 合约。
-2029,芯片,颗,AWS,Trainium2 基础批次,1000000,D,AWS01 AWSDEC,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2029,容量,IT MW,AWS,Trainium2 基础批次,1200.0,D,AWS01 AWSDEC,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2029,芯片,颗,AWS,新增 Trainium 混合批次,2880000,D,AWS01 TR4,"新增代际批次与基础百万颗分别计入。年末分期按 3,600 IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。"
-2029,容量,IT MW,AWS,新增 Trainium 混合批次,3600.0,D,AWS01,"新增代际批次与基础百万颗分别计入。年末分期按 3,600 IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。"
-2029,芯片,颗,Google,2026 TPU 扩容批次,600000,D,G01 H02 SEMI AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY,"中档按约 1,000 IT MW ÷ 约 1.7 kW/颗取整，后续年度假定留用。百万颗为协议上限。托管园区和早期未分配 TPU 均不另加。"
+2028,芯片,颗,AMD,Helios MI455X 首批,275832,D,H01 H02 H38 PWR-HELIOS AMD,每架 72 颗，按集群 IT 功率分摊 261.0 kW/架，向下取整架数。
+2028,芯片,颗,NVIDIA,Monarch 专属 Rubin 批次,69407,D,H06 H07 PWR-RSTACK PWR-RD112,按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。
+2028,容量,IT MW,NVIDIA,Monarch 专属 Rubin 批次,230,D,H06 H07 PWR-RSTACK PWR-RD112,按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。
+2029,芯片,颗,AWS,Trainium2 基础批次,1000000,D,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2029,容量,IT MW,AWS,Trainium2 基础批次,1000.000,D,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2029,芯片,颗,AWS,新增 Trainium 混合批次,3300000,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W TR4,"按 3,600 IT MW 折算。Trainium2 按 1,800 MW ÷ 1.000 kW/颗，约 1,800,000 颗。Trainium3 按 1,800 MW ÷ 1.200 kW/颗，约 1,500,000 颗。沿用该年研究分期容量。实际交付、客户归属和与基础百万颗的重叠待核。"
+2029,容量,IT MW,AWS,新增 Trainium 混合批次,3600,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W,"按 3,600 IT MW 折算。Trainium2 按 1,800 MW ÷ 1.000 kW/颗，约 1,800,000 颗。Trainium3 按 1,800 MW ÷ 1.200 kW/颗，约 1,500,000 颗。沿用该年研究分期容量。实际交付、客户归属和与基础百万颗的重叠待核。"
+2029,芯片,颗,Google,2026 TPU 扩容批次,816280,D,G01 H02 SEMI PWR-IRONPOD AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY,"中档按约 1,000 IT MW ÷ 1.225 kW/颗估算，后续年度假定留用。百万颗为框架上限。具名托管园区与框架去重。"
 2029,容量,IT MW,具名园区,Corsicana,910,C,G08,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2029,容量,IT MW,具名园区,Rockdale,191,C,G08,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2029,容量,IT MW,具名园区,Justified Data Campus,400.8,C,G12 G13,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2029,容量,IT MW,具名园区,River Bend 首批,245,C,G15,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2029,容量,IT MW,具名园区,Barber Lake,207,D,CIPHER G19 G24 SR2_05,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。客户登记支持场址关系；全额客户份额为假设。
 2029,容量,IT MW,具名园区,Abernathy,168,D,G19 G20,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。客户登记支持场址关系；全额客户份额为假设。
-2029,芯片,颗,Google,新一代 TPU 框架,2366864,D,G02 G03 G04 AVGO8I TPU8IPOWER,"中档按 5,000 IT MW ÷ 2.1125 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。"
+2029,芯片,颗,Google,新一代 TPU 框架,2239642,D,G02 G03 G04 PWR-TOALPHA AVGO8I TPU8IPOWER,"中档按 5,000 IT MW ÷ 2.2325 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。"
 2029,容量,IT MW,未映射框架,TPU 容量扣除具名园区后的余额,3878.2,D,CIPHER G01 G03 G08 G12 G13 G15 G19 G20 G24 SEMI SR2_05 AVGOQ3 EPOCHGW AVGO8I,"中档既有 Ironwood 约 1,000 IT MW + 新框架 5,000 IT MW − 具名园区 2121.8 IT MW。按最大重叠假设扣减，场地与设备的实际对应关系待核。"
 2029,容量,IT MW,Azure,NVIDIA 云合同,1000,D,H05 H02,"沿用分期 200／600／1,000 MW 及留用假设，按关键 IT 容量计一次。"
-2029,芯片,颗,NVIDIA,Azure GPU 批次,500000,D,H05 H02 AZGB300 FOUNDRY,"中档按 1,000 IT MW 和 2 kW/颗折算为 GB300 中的单颗 GPU。"
+2029,芯片,颗,NVIDIA,Azure GPU 批次,448319,D,H05 H02 PWR-GB300D AZGB300 FOUNDRY,"中档按 1,000 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。"
 2029,容量,IT MW,AMD,Helios 首批,1000,D,H01 H02,"首批按 2027 年 500 MW、2028 年起 1,000 MW 估计，假设独立于 TPU 和 Azure NVIDIA 负载。"
-2029,芯片,颗,AMD,Helios MI455X 首批,275832,D,H01 H02 H38 AMD,"按每 10,440 kW 支持 40 架、每架 72 颗测算，先取整架数。"
-2029,芯片,颗,NVIDIA,Monarch 专属 Rubin 批次,153333,D,H06 H07,专属批次按 230／460 MW 分期和 3 kW/颗估算，假设独立于 Azure 合约。
-2029,容量,IT MW,NVIDIA,Monarch 专属 Rubin 批次,460,D,H06 H07,专属批次按 230／460 MW 分期和 3 kW/颗估算，假设独立于 Azure 合约。
-2030,芯片,颗,AWS,Trainium2 基础批次,1000000,D,AWS01 AWSDEC,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2030,容量,IT MW,AWS,Trainium2 基础批次,1200.0,D,AWS01 AWSDEC,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。系统IT按每颗1.2 kW估算。覆盖Rainier，不再叠加站点。
-2030,芯片,颗,AWS,新增 Trainium 混合批次,3680000,D,AWS01 TR4,"新增代际批次与基础百万颗分别计入。年末分期按 4,600 IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。"
-2030,容量,IT MW,AWS,新增 Trainium 混合批次,4600.0,D,AWS01,"新增代际批次与基础百万颗分别计入。年末分期按 4,600 IT MW、1.25 kW/颗测算。站点、云池及新协议上限不再叠加。"
-2030,芯片,颗,Google,2026 TPU 扩容批次,600000,D,G01 H02 SEMI AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY,"中档按约 1,000 IT MW ÷ 约 1.7 kW/颗取整，后续年度假定留用。百万颗为协议上限。托管园区和早期未分配 TPU 均不另加。"
+2029,芯片,颗,AMD,Helios MI455X 首批,275832,D,H01 H02 H38 PWR-HELIOS AMD,每架 72 颗，按集群 IT 功率分摊 261.0 kW/架，向下取整架数。
+2029,芯片,颗,NVIDIA,Monarch 专属 Rubin 批次,138813,D,H06 H07 PWR-RSTACK PWR-RD112,按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。
+2029,容量,IT MW,NVIDIA,Monarch 专属 Rubin 批次,460,D,H06 H07 PWR-RSTACK PWR-RD112,按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。
+2030,芯片,颗,AWS,Trainium2 基础批次,1000000,D,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2030,容量,IT MW,AWS,Trainium2 基础批次,1000.000,D,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
+2030,芯片,颗,AWS,新增 Trainium 混合批次,4216667,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W TR4,"按 4,600 IT MW 折算。Trainium2 按 2,300 MW ÷ 1.000 kW/颗，约 2,300,000 颗。Trainium3 按 2,300 MW ÷ 1.200 kW/颗，约 1,916,667 颗。沿用该年研究分期容量。实际交付、客户归属和与基础百万颗的重叠待核。"
+2030,容量,IT MW,AWS,新增 Trainium 混合批次,4600,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W,"按 4,600 IT MW 折算。Trainium2 按 2,300 MW ÷ 1.000 kW/颗，约 2,300,000 颗。Trainium3 按 2,300 MW ÷ 1.200 kW/颗，约 1,916,667 颗。沿用该年研究分期容量。实际交付、客户归属和与基础百万颗的重叠待核。"
+2030,芯片,颗,Google,2026 TPU 扩容批次,816280,D,G01 H02 SEMI PWR-IRONPOD AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY,"中档按约 1,000 IT MW ÷ 1.225 kW/颗估算，后续年度假定留用。百万颗为框架上限。具名托管园区与框架去重。"
 2030,容量,IT MW,具名园区,Corsicana,910,C,G08,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2030,容量,IT MW,具名园区,Rockdale,191,C,G08,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2030,容量,IT MW,具名园区,Justified Data Campus,400.8,C,G12 G13,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2030,容量,IT MW,具名园区,River Bend 首批,245,C,G15,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2030,容量,IT MW,具名园区,Barber Lake,207,D,CIPHER G19 G24 SR2_05,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。客户登记支持场址关系；全额客户份额为假设。
 2030,容量,IT MW,具名园区,Abernathy,168,D,G19 G20,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。客户登记支持场址关系；全额客户份额为假设。
-2030,芯片,颗,Google,新一代 TPU 框架,2366864,D,G02 G03 G04 AVGO8I TPU8IPOWER,"中档按 5,000 IT MW ÷ 2.1125 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。"
+2030,芯片,颗,Google,新一代 TPU 框架,2239642,D,G02 G03 G04 PWR-TOALPHA AVGO8I TPU8IPOWER,"中档按 5,000 IT MW ÷ 2.2325 kW/颗估算。2027 年假定先投 2.5 GW，2028 年起假定首个 5 GW 可用。"
 2030,容量,IT MW,未映射框架,TPU 容量扣除具名园区后的余额,3878.2,D,CIPHER G01 G03 G08 G12 G13 G15 G19 G20 G24 SEMI SR2_05 AVGOQ3 EPOCHGW AVGO8I,"中档既有 Ironwood 约 1,000 IT MW + 新框架 5,000 IT MW − 具名园区 2121.8 IT MW。按最大重叠假设扣减，场地与设备的实际对应关系待核。"
 2030,容量,IT MW,Azure,NVIDIA 云合同,1000,D,H05 H02,"沿用分期 200／600／1,000 MW 及留用假设，按关键 IT 容量计一次。"
-2030,芯片,颗,NVIDIA,Azure GPU 批次,500000,D,H05 H02 AZGB300 FOUNDRY,"中档按 1,000 IT MW 和 2 kW/颗折算为 GB300 中的单颗 GPU。"
+2030,芯片,颗,NVIDIA,Azure GPU 批次,448319,D,H05 H02 PWR-GB300D AZGB300 FOUNDRY,"中档按 1,000 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。"
 2030,容量,IT MW,AMD,Helios 首批,1000,D,H01 H02,"首批按 2027 年 500 MW、2028 年起 1,000 MW 估计，假设独立于 TPU 和 Azure NVIDIA 负载。"
-2030,芯片,颗,AMD,Helios MI455X 首批,275832,D,H01 H02 H38 AMD,"按每 10,440 kW 支持 40 架、每架 72 颗测算，先取整架数。"
-2030,芯片,颗,NVIDIA,Monarch 专属 Rubin 批次,153333,D,H06 H07,专属批次按 230／460 MW 分期和 3 kW/颗估算，假设独立于 Azure 合约。
-2030,容量,IT MW,NVIDIA,Monarch 专属 Rubin 批次,460,D,H06 H07,专属批次按 230／460 MW 分期和 3 kW/颗估算，假设独立于 Azure 合约。
+2030,芯片,颗,AMD,Helios MI455X 首批,275832,D,H01 H02 H38 PWR-HELIOS AMD,每架 72 颗，按集群 IT 功率分摊 261.0 kW/架，向下取整架数。
+2030,芯片,颗,NVIDIA,Monarch 专属 Rubin 批次,138813,D,H06 H07 PWR-RSTACK PWR-RD112,按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。
+2030,容量,IT MW,NVIDIA,Monarch 专属 Rubin 批次,460,D,H06 H07 PWR-RSTACK PWR-RD112,按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。

@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
+from cluster_parameters import WORKBOOK_NAME, load_parameters, source_id
 
 URLS = re.compile(r"https?://[^\s<>\"'\u3000-\u9fff（）【】、，；。]+")
 PUBLIC_REPO = "https://github.com/tomlose549-droid/AnthropicAIDC"
@@ -133,10 +134,12 @@ class Library:
         return row
 
     def evidence_sources(self):
+        excerpts = json_file(self.evidence / "原文摘录/采用批次引文.json")
         for r in read_rows(self.evidence / "信源索引.csv"):
+            if r["信源ID"].startswith("PWR-") and r["信源ID"] not in excerpts:
+                continue
             self.add(r["URL"], id_=r["信源ID"], title=r["标题"], publisher=r["发布方"],
                      dates=r["日期"], location=r["原文定位"])
-        excerpts = json_file(self.evidence / "原文摘录/采用批次引文.json")
         for key, source in excerpts.items():
             row = self.aliases[key]
             if source["url"] not in row["urls"]:
@@ -163,6 +166,14 @@ class Library:
                 self.add(alternate, title=metadata["label"], publisher=metadata["publisher"],
                          dates=metadata.get("month", ""), use=f'浮框主来源，关联 {row["id"]}',
                          datum="原始会议或公告入口。数字与摘录参见关联信源条目。", state="已引用")
+        _, power_sources = load_parameters(self.evidence / WORKBOOK_NAME)
+        archive_metadata = {extra.get("id_"): extra for extra in self.manifest["additional"]}
+        for code, source in power_sources.items():
+            key = source_id(code)
+            name = archive_metadata.get(key, {}).get("title", f'{source["发布方"]} · {code}')
+            self.add(source["原文 URL"], id_=key, title=name,
+                     publisher=source["发布方"], dates=source["发布时间"], datum=source["可复核内容"],
+                     use="芯片与集群功耗折算", state="已引用")
         for filename, state in (("逐年采用明细.csv", "已进入年度模型"), ("待核与排除.csv", "待核或排除")):
             for row in read_rows(self.evidence / filename):
                 for key in row["信源ID"].split():

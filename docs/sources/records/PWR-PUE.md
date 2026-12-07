@@ -2,7 +2,7 @@
 
 - 信源 ID PWR-PUE
 - 发布方 Amazon Sustainability
-- 日期 2025 报告值；读取 2026-12-07
+- 日期 2025 报告值 · 2025 报告值；读取 2026-12-07
 - 原文 <https://sustainability.aboutamazon.com/products-services/aws-cloud>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-07
@@ -18,4 +18,6 @@
 
 ## 引用位置
 
+- 芯片与集群功耗折算
+- GitHub Pages 展示页
 - 芯片与集群功耗折算.xlsx · 信源表 PUE

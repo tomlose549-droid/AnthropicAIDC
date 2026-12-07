@@ -38,7 +38,54 @@ H38,Schneider Electric,Revision 0；PDF未明确发布日期；读取截至2026-
 IRON,Anthropic,,Anthropic · Expanding our use of Google Cloud TPUs and Services,Anthropic · Expanding our use of Google Cloud TPUs and Services,https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services
 IRONDEPLOY,Google Cloud,,Google Cloud · Ironwood TPUs and new Axion-based VMs for your AI workloads,Google Cloud · Ironwood TPUs and new Axion-based VMs for your AI workloads,https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads
 JPM,J.P. Morgan Asset Management,,J.P. Morgan Asset Management · Eye on the Market,J.P. Morgan Asset Management · Eye on the Market,https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=59
+PWR-AMDMI,AMD,2026-07-23 发布,AMDMI,MI455X 与 Helios。AMD 2026 Q3 材料称该季开始批量出货。,https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html
+PWR-AMDQ3,AMD,2026-11,AMDQ3,Q3 2026 准备发言提及 MI455X 出货与首批 Helios 机架。,https://newsroom.amd.com/documents/2026/11/84f4476b-f064-4f0f-957c-fe484853e178.pdf#page=3
+PWR-AWS01,Anthropic,2026-04-20,AWS01,新协议的两代 Trainium 年末上线计划接近 1 GW，功率边界未披露。,https://www.anthropic.com/news/anthropic-amazon-compute
+PWR-AWS2GA,AWS,2024-12-03,AWS2GA,Trn2 实例一般可用。,https://aws.amazon.com/about-aws/whats-new/2024/12/amazon-ec2-trn2-instances-available/
+PWR-AWS3GA,AWS,2025-12,AWS3GA,Trn3 UltraServer 一般可用。项目另查 Neuron 的 64 和 144 芯片配置。,https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/
+PWR-AWSDEC,Amazon,2026-12-01,AWSDEC,Claude 用逾 100 万颗 Trainium2。Trainium4 预计 2027 年下半年可用。,https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip
+PWR-B200SPEC,NVIDIA,2024-03 发布,B200SPEC,"GB200 NVL72 版每颗 GPU 的可配置 TDP 上限为 1,200 W。",https://dam-cdn.nvd.orangelogic.com/AssetLink/y441155802qub41q118b2852i557jem5.pdf#page=8
+PWR-B300SPEC,NVIDIA,2025-03 发布,B300SPEC,"GB300 NVL72 版每颗 GPU 的可配置 TDP 上限为 1,400 W。",https://dam-cdn.nvd.orangelogic.com/AssetLink/1k0p832eq8r5ca0u5383ie5o4tp3bst1.pdf#page=5
+PWR-COL,SpaceX / SEC,2026,COL,Colossus 约 10 万 H100 / 130 MW。Colossus II 首批约 11 万 GB200 / 210 MW。,https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm#:~:text=130%20megawatts%20of%20compute%20power
 PWR-CTSC,Center for Technology & Statecraft,2026-12,A US-China Net Assessment in AI Compute,Anthropic 小节的 Amazon Trainium 条目,https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total
+PWR-DGXH,NVIDIA,访问于 2026-12-07,DGXH,同系列 H100/H200 DGX，8 GPU，最大系统 10.2 kW，含机内存储和网卡。,https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html
+PWR-EPOCH2,Epoch AI,访问于 2026-12-07,EPOCH2,Trainium2 估约 871 W IT/颗。AWS 未披露官方系统功耗。,https://epoch.ai/data/ai-chip-users-documentation/methodology#:~:text=871%20IT%20Watts
+PWR-G8,Google,2026-04-22,G8,发布 8t 和 8i，分别面向训练和推理。可用与交付日期独立。,https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/
+PWR-GB200R,GIGABYTE,访问于 2026-12-07,GB200R,GB200 NVL72 参考机架 130 kW，72 颗 GPU。,https://www.gigabyte.com/topics/nvidia-ai-factory
+PWR-GB300D,Schneider Electric,RD111 / 访问于 2026-12-07,GB300D,"p4：7,536 kW IT、48 × 142 kW AI 架、48 × 15 kW 网络架。共享存储功率未单列。",https://download.se.com/files?p_Doc_Ref=RD111DSR0&p_File_Name=RD111DSR3-GB300.pdf&p_enDocType=Application+Notes#page=4
+PWR-GREL,Google Cloud,访问于 2026-12-07,GREL,TPU 发布记录。v5p 一般可用、Trillium 一般可用及 Ironwood 公告。,https://docs.cloud.google.com/tpu/docs/release-notes
+PWR-H100,NVIDIA,2022-03 发布,H100,H100 SXM 最大 TDP 700 W。数据表稀疏峰值须与稠密值区分。,https://www.nvidia.com/en-us/data-center/h100/
+PWR-H200,NVIDIA,2023-11 发布,H200,H200 SXM 最大 TDP 700 W。,https://www.nvidia.com/en-us/data-center/h200/
+PWR-H200AV,NVIDIA,2023-11,H200AV,发布 H200，计划 2024 年第二季度供货。,https://nvidianews.nvidia.com/news/nvidia-supercharges-hopper-the-worlds-leading-ai-computing-platform
+PWR-HELIOS,Schneider Electric,RD120 / 访问于 2026-12-07,HELIOS,"绿地设计 10,440 kW，40 AI 架，每架 72 卡。含 360 kW scale-out、160 kW 存储、60 kW前端网络、20 kW管理。",https://download.se.com/files?p_Doc_Ref=RD120DSR0#page=10
+PWR-IRONDEP,Broadcom 业绩会文字稿,2026-09,IRONDEP,2026 年部署约 1 GW Ironwood 的厂商口径，客户可用量待核。,https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/
+PWR-IRONPOD,Google,2025-04,IRONPOD,"Ironwood 9,216 颗液冷芯片、ICI 互联，规模接近 10 MW。边界未逐项拆分。",https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/
+PWR-MI355,AMD,2025-06 发布,MI355,MI355X 每 GPU 1.4 kW 液冷上限，8 GPU FP16 稠密 20.1328 PFLOPS。,https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-miI355x-platform-brochure.pdf#page=1
+PWR-PUE,Amazon Sustainability,2025 报告值,PUE,AWS 全球平均 PUE 1.14，仅用于整站功率的敏感性试算。,https://sustainability.aboutamazon.com/products-services/aws-cloud
+PWR-RAINIER,Epoch AI,访问于 2026-12-07,RAINIER,New Carlisle 2025 年 12 月站点估约 626 MW。用作量级校验。,https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle
+PWR-RAWS,AWS,2026-12-01,RAWS,P7-VeraRubin UltraServers 一般可用。,https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/
+PWR-RD112,Schneider Electric,RD112 / 访问于 2026-12-07,RD112,84 AI 架、14.424–17.210 MW IT。所列网络/共享机柜分摊可校验其量级。,https://download.se.com/files?p_Doc_Ref=RD112DS#page=6
+PWR-RGA,CoreWeave / AWS,2026-06 / 2026-12,RGA,CoreWeave 6 月披露首架验证，AWS 12 月宣布 P7-VeraRubin 一般可用。,https://www.coreweave.com/news/coreweave-completes-industry-first-bring-up-of-nvidia-vera-rubin-nvl72
+PWR-RSTACK,Supermicro,2026-11,RSTACK,Vera Rubin NVL72 运行功率 220 kW／72 GPU。,https://www.supermicro.com/manuals/brochure/Brochure_NVIDIA-Vera-Rubin-Architecture-Solutions.pdf#page=4
+PWR-RUBIN,NVIDIA,2026,RUBIN,Rubin NVL72 的峰值和 72 GPU 机架。TDP 采购配置待核。,https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/
+PWR-SEMI2,SemiAnalysis,2024-12,SEMI2,Trainium2 约 500 W/颗，分析了不同组网配置的功耗差异。,https://newsletter.semianalysis.com/p/amazons-ai-self-sufficiency-trainium2-architecture-networking
+PWR-SEMI3,SemiAnalysis,2025-12,SEMI3,Trn3 两种机架设计的单颗分摊系统功耗相近。公开正文未给出完整预算。,https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential?open=false
+PWR-SPEC-8I,项目登记的厂商资料,项目口径,规格 8I,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://docs.jax.dev/en/latest/pallas/tpu/hardware.html
+PWR-SPEC-8T,项目登记的厂商资料,项目口径,规格 8T,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://docs.jax.dev/en/latest/pallas/tpu/hardware.html
+PWR-SPEC-GB200,项目登记的厂商资料,项目口径,规格 GB200,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://dam-cdn.nvd.orangelogic.com/AssetLink/y441155802qub41q118b2852i557jem5.pdf#page=8
+PWR-SPEC-GB300,项目登记的厂商资料,项目口径,规格 GB300,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://dam-cdn.nvd.orangelogic.com/AssetLink/1k0p832eq8r5ca0u5383ie5o4tp3bst1.pdf#page=5
+PWR-SPEC-H100,项目登记的厂商资料,项目口径,规格 H100,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://dam-cdn.nvd.orangelogic.com/AssetLink/705n6ur546g0uk43w0117r17n8042d73.pdf#page=20
+PWR-SPEC-H200,项目登记的厂商资料,项目口径,规格 H200,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf#page=4
+PWR-SPEC-I7,项目登记的厂商资料,项目口径,规格 I7,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://docs.cloud.google.com/tpu/docs/tpu7x
+PWR-SPEC-MI,项目登记的厂商资料,项目口径,规格 MI,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://www.amd.com/content/dam/amd/en/documents/products/accelerators/instinct/amd-instinct-mi455x_brochure.pdf#page=1
+PWR-SPEC-R,项目登记的厂商资料,项目口径,规格 R,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/
+PWR-SPEC-T2,项目登记的厂商资料,项目口径,规格 T2,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://awsdocs-neuron.readthedocs-hosted.com/en/v2.33.0/about-neuron/arch/neuron-hardware/trainium2.html
+PWR-SPEC-T3,项目登记的厂商资料,项目口径,规格 T3,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://awsdocs-neuron.readthedocs-hosted.com/en/v2.28.1/about-neuron/arch/neuron-hardware/trainium3.html
+PWR-SPEC-T4,项目登记的厂商资料,项目口径,规格 T4,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://aws.amazon.com/ai/machine-learning/trainium/
+PWR-T3W,国金证券 / SemiAnalysis,2026-06,T3W,二手资料中的 Trainium3 单颗约 700 W，保留估计标识。,https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf#page=43
+PWR-TOALPHA,ToAlpha,2026-10,TOALPHA,8i 估计 1.3 kW/颗，机架系数 1.45–1.8 倍。,https://toalpha.tw/reports/toalpha-ai-asic-unbundling-20261016-en.pdf#page=5
+PWR-TPUSPEC,Google Cloud,访问于 2026-12-07,TPUSPEC,TPU7x、v6e、v5p 的 BF16 峰值。,https://docs.cloud.google.com/docs/compute-area/tpus
+PWR-TPUW,Stanford CS149 课程材料,2025,TPUW,TPU v5p / v6e / v7p 的单芯片功耗参考估值 537 / 383 / 959 W。厂商未公布 TDP。,https://gfxcourses.stanford.edu/cs149/fall25content/media/proghardware/11_SpecializedHardwareProgramming.pdf#page=24
 R01,Anthropic,2025-11-12,Anthropic invests $50 billion in American AI infrastructure,HTML正文首段及第2段，无固定页码,https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure
 SEMI,SemiAnalysis,2025,Google TPUv7,600k rented / 400k upfront，研究者估计,https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the
 SPEXT,Anthropic 最终招股书,,Anthropic 最终招股书 · SpaceXAI Arrangements,Anthropic 最终招股书 · SpaceXAI Arrangements,https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm

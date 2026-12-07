@@ -2,7 +2,7 @@
 
 - 信源 ID SRC-f5bf524f00e2、PWR-AWS3GA
 - 发布方 AWS
-- 日期 服务一般可用公告 2025-12
+- 日期 2025-12 · 服务一般可用公告 2025-12
 - 原文 <https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-06
@@ -18,5 +18,6 @@
 
 ## 引用位置
 
+- 芯片与集群功耗折算
 - 历史测算引用
 - 芯片与集群功耗折算.xlsx · 信源表 AWS3GA · 主页面「芯片与集群功耗参数」· Trainium3

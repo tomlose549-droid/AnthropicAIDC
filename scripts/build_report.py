@@ -9,7 +9,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-from cluster_parameters import WORKBOOK_NAME, load_parameters, parameter_section
+from cluster_parameters import (WORKBOOK_NAME, chip_count, it_kw, load_aws_sensitivity, load_parameters,
+                                parameter_section, source_id, trainium_mix)
 from stock_report import DISPLAY_UNITS, YearEndStock, display_value, report_number, stock_number
 from h200_report import H200Report
 from popup_presentation import PopupPresentation
@@ -44,9 +45,17 @@ excerpt_path = EVIDENCE / "原文摘录" / "采用批次引文.json"
 excerpts = json.loads(excerpt_path.read_text(encoding="utf-8"))
 h200_path = EVIDENCE / "H200折算" / "规格与批次映射.json"
 power_workbook = EVIDENCE / WORKBOOK_NAME
-power_chips, _, aws_2026 = load_parameters(power_workbook)
-h200 = H200Report(h200_path, stock, excerpts, aws_2026)
+power_chips, power_sources = load_parameters(power_workbook)
+power_parameters = {chip["ID"]: chip for chip in power_chips}
+aws_sensitivity_mw, aws_t2_share, aws_sensitivity_pue = load_aws_sensitivity(power_workbook)
 extra_excerpts = {}
+for code, source in power_sources.items():
+    key = source_id(code)
+    if key in excerpts:
+        continue
+    extra_excerpts[key] = {"title": f'{source["发布方"]} · {code}', "url": source["原文 URL"],
+                                     "passages": [{"text": "信源定位摘要 · " + source["可复核内容"]}]}
+h200 = H200Report(h200_path, stock, {**excerpts, **extra_excerpts}, power_parameters, aws_t2_share)
 for key, ref in h200.refs.items():
     extra_excerpts[key] = {**ref, "passages":[{"text":ref["quote"]}]}
 excerpts = {**excerpts, **extra_excerpts}
@@ -173,10 +182,23 @@ def report(image_dir):
     local_workbook = "../" + quote(power_workbook.relative_to(ROOT).as_posix()) if image_dir == "figures" else ""
     section('cluster-parameters','芯片与集群功耗参数',
             *parameter_section(power_chips, h200.specs, table, link, url(power_workbook), power_index, local_workbook))
+    aws_it_count, _ = trainium_mix(power_parameters, aws_sensitivity_mw, t2_share=aws_t2_share)
+    aws_facility_count, _ = trainium_mix(power_parameters, aws_sensitivity_mw / aws_sensitivity_pue, t2_share=aws_t2_share)
+    section('aws-power-sensitivity','AWS 2026 年新增批次 · 功率边界试算',
+            '<p>年度中档采用 CTSC 的 900 MW 第三方估计，暂视为集群 IT 功率。若它属于整站功率，则按下表的 PUE 敏感性另算。客户可用份额及与基础批次的去重待核。</p>',
+            table(["输入", "用于折算的 IT MW", "估算芯片（万颗）"], [
+                [f"{report_number(aws_sensitivity_mw)} MW 视为 IT 功率", report_number(aws_sensitivity_mw),
+                 stock_number("芯片", aws_it_count, places=1)],
+                [f"{report_number(aws_sensitivity_mw)} MW 视为整站功率，PUE {aws_sensitivity_pue}",
+                 report_number(aws_sensitivity_mw / aws_sensitivity_pue),
+                 stock_number("芯片", aws_facility_count, places=1)],
+            ]),
+            '<p>'+link("第三方功率估计", power_sources["CTSC"]["原文 URL"])+' · '+
+            link("AWS PUE 参照", power_sources["PUE"]["原文 URL"])+'</p>')
     h200.render(section,table,link,IMG,image_dir,url(h200_path),popup)
     upside_section(h200,section,link,image_dir,url(h200_path),popup)
     section('capacity','年末园区与云端可用容量 · 中档（IT MW）',
-        '<p>Google 既有 Ironwood 框架按约 1,000 IT MW 计，与 60 万颗的取整估算对应。新增 8i 框架按 2027 年 2,500 IT MW、2028 年起 5,000 IT MW 计。</p>',
+        '<p>Google 既有 Ironwood 框架按约 1,000 IT MW 计。新增 8i 框架按 2027 年 2,500 IT MW、2028 年起 5,000 IT MW 计。相应的芯片估算采用分摊集群 IT 功率。</p>',
         '<p>具名场址优先列示。为防止场地与设备合同重叠，六个可能承载框架设备的园区全额冲减未映射 TPU 容量，再计余额。这是最大重叠假设，各站的实际芯片归属仍待核实。AWS、Azure NVIDIA、SpaceX、Nscale 及 AMD 首批分别按所列客户批次估计。功率边界或排期依赖假设的行已降级。</p>',
         *stock.section("容量",figure,table,link))
     section('allocation','Google TPU 与 SpaceX 的交付核查',
@@ -186,7 +208,7 @@ def report(image_dir):
             ["Barber Lake",report_number(168),link("得州登记",tx)+"列 Anthropic 为使用方，登记生效于 2025-11-07。"+link("Cipher 租约修订",sec+"1819989/000181998926000043/cifr-20260924.htm")+"显示逐厅交付预计跨 2026Q4 至 2027Q1。"],
             ["Lake Mariner",report_number(210),link("业主三季报材料",lake)+"列 Fluidstack 合同 378 MW，另有 Core42。"+link("Ars 的实地调查","https://arstechnica.com/ai/2026/09/the-ai-data-center-boom-is-causing-new-accountability-problems/")+"支持 Anthropic 与该址有关，逐厅份额与设备序列待证。"]]),
         '<p>'+link("Google Cloud 公告","https://www.googlecloudpresscorner.com/2025-10-23-Anthropic-to-Expand-Use-of-Google-Cloud-TPUs-and-Services")+'给出的上限为 100 万颗。'+link("SemiAnalysis 的原始研究","https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the")+'估计约 60 万颗走云租用、40 万颗走直接采购。'+link("Anthropic 招股书",filing)+'确认直接租赁的 TPU 部分已上线，未把批次对应到上述三个园区。研究判断为存在实质重叠风险，重叠颗数待证。</p>',
-        '<p>原底稿三园区合计 546 IT MW。若这些容量独立于已计框架、全数投产且装载 Ironwood，按中档采用的约 1.7 kW/颗，条件增量约为 32.12 万颗。由于客户份额和项目重叠待核，中档采用最大重叠假设。</p>',
+        f'<p>原底稿三园区合计 546 IT MW。若容量独立、全数投产且装载 Ironwood，条件增量约为 {stock_number("芯片", chip_count(546, it_kw(power_parameters, "I7")), places=1)} 万颗。由于客户份额和项目重叠待核，中档采用最大重叠假设。</p>',
         '<h3>SpaceX · 客户协议与交付时间</h3>',
         table(["披露","可核实的规模或日期","研究采用"],[
             [link("Anthropic · 5 月 6 日",c1),"Colossus 1 超过 22 万颗 NVIDIA GPU、超过 300 MW（公告未限定为关键 IT 负载），预计一个月内开放。","一号园区协议规模。"],

@@ -2,7 +2,7 @@
 
 - 信源 ID PWR-MI355
 - 发布方 AMD
-- 日期 产品发布 2025-06；资料读取 2026-12-07
+- 日期 2025-06 发布 · 产品发布 2025-06；资料读取 2026-12-07
 - 原文 <https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-miI355x-platform-brochure.pdf#page=1>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-07
@@ -18,4 +18,5 @@
 
 ## 引用位置
 
+- 芯片与集群功耗折算
 - 芯片与集群功耗折算.xlsx · 信源表 MI355 · 主页面「芯片与集群功耗参数」· Instinct MI355X

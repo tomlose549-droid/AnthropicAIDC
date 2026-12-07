@@ -2,7 +2,7 @@
 
 - 信源 ID PWR-TPUW
 - 发布方 Stanford CS149 课程材料
-- 日期 课程材料 2025
+- 日期 2025 · 课程材料 2025
 - 原文 <https://gfxcourses.stanford.edu/cs149/fall25content/media/proghardware/11_SpecializedHardwareProgramming.pdf#page=24>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-07
@@ -18,4 +18,5 @@
 
 ## 引用位置
 
+- 芯片与集群功耗折算
 - 芯片与集群功耗折算.xlsx · 信源表 TPUW · 主页面「芯片与集群功耗参数」· TPU7x / Ironwood、TPU v5p、TPU v6e / Trillium

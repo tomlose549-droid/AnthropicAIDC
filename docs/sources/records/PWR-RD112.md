@@ -2,11 +2,11 @@
 
 - 信源 ID PWR-RD112
 - 发布方 Schneider Electric
-- 日期 读取 2026-12-07
+- 日期 RD112 / 访问于 2026-12-07 · 读取 2026-12-07
 - 原文 <https://download.se.com/files?p_Doc_Ref=RD112DS#page=6>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-07
-- 项目使用 已引用
+- 项目使用 已引用、已进入年度模型
 
 ## 关键数据与口径
 
@@ -18,4 +18,12 @@
 
 ## 引用位置
 
+- 芯片与集群功耗折算
+- 2028 年 · Monarch 专属 Rubin 批次 · 中档采用 69407 颗。按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。
+- 2028 年 · Monarch 专属 Rubin 批次 · 中档采用 230 IT MW。按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。
+- 2029 年 · Monarch 专属 Rubin 批次 · 中档采用 138813 颗。按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。
+- 2029 年 · Monarch 专属 Rubin 批次 · 中档采用 460 IT MW。按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。
+- 2030 年 · Monarch 专属 Rubin 批次 · 中档采用 138813 颗。按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。
+- 2030 年 · Monarch 专属 Rubin 批次 · 中档采用 460 IT MW。按 230／460 IT MW 分期和 3.314 kW/颗规划参数估算，假设独立于 Azure 合约。
+- GitHub Pages 展示页
 - 芯片与集群功耗折算.xlsx · 信源表 RD112 · 主页面「芯片与集群功耗参数」· Vera Rubin NVL72 单 GPU

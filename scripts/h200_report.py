@@ -1,10 +1,11 @@
 """按逐年采用明细折算稠密矩阵峰值，保留型号与精度假设。"""
 from collections import defaultdict
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal
 from html import escape
 import json
 from math import ceil
 
+from cluster_parameters import chip_count, it_kw, trainium_mix
 from stock_report import GRADES, report_number as number, stock_number
 
 
@@ -17,13 +18,9 @@ def weights(choice):
 
 
 MID_IRONWOOD_MW = 1000
-IRONWOOD_COUNTS = {"low": 340_000, "mid": 600_000, "high": 1_000_000}
-TPU_POWER = {"low": Decimal("2.34"), "mid": Decimal("2.1125"), "high": Decimal("1.885")}
+IRONWOOD_COUNTS = {"low": 340_000, "high": 1_000_000}
+IRONWOOD_LIMIT = IRONWOOD_COUNTS["high"]
 MODES = {"strict": "严格", "low": "低档", "mid": "中档", "high": "高档"}
-
-
-def chips_from_mw(mw, kw):
-    return int((Decimal(mw) * 1000 / kw).to_integral_value(rounding=ROUND_HALF_UP))
 
 
 def tpu_framework_mw(year, mode="mid"):
@@ -33,7 +30,7 @@ def tpu_framework_mw(year, mode="mid"):
 
 
 class H200Report:
-    def __init__(self, path, stock, excerpts, aws_2026):
+    def __init__(self, path, stock, excerpts, power_parameters, aws_t2_share):
         data = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
         self.specs = {s["id"]: s for s in data["specs"]}
         self.base = self.specs["H200"]["tflops"]
@@ -43,8 +40,11 @@ class H200Report:
         self.upside_already_included = data["upside_already_included"]
         self.rules = {r["batch"]: r for r in data["rules"]}
         self.stock = stock
+        self.power_parameters = power_parameters
         self.excerpts = excerpts
         self.rows = defaultdict(list)
+        power_budgets = {(r["年末"], r["批次"]): Decimal(r["采用值"])
+                         for r in stock.rows if r["指标"] == "容量"}
         for r in stock.rows:
             if r["指标"] != "芯片":
                 continue
@@ -55,19 +55,18 @@ class H200Report:
             rule["mid"] = rule["low"]
             rule["counts"] = dict.fromkeys(MODES, physical)
             if r["批次"] == "2026 TPU 扩容批次":
-                rule["counts"].update(low=IRONWOOD_COUNTS["low"], high=IRONWOOD_COUNTS["high"])
+                rule["counts"].update(IRONWOOD_COUNTS)
             elif r["批次"] == "新一代 TPU 框架":
                 for mode in ("low", "high"):
-                    rule["counts"][mode] = chips_from_mw(tpu_framework_mw(year, mode), TPU_POWER[mode])
+                    rule["counts"][mode] = chip_count(tpu_framework_mw(year, mode), it_kw(power_parameters, "8I", mode))
             elif r["批次"] == "Azure GPU 批次" and year >= 2027:
-                rule["counts"]["high"] = chips_from_mw(Decimal(physical) * 2 / 1000, 3)
+                mw = power_budgets[r["年末"], "NVIDIA 云合同"]
+                rule["counts"]["high"] = chip_count(mw, it_kw(power_parameters, "R"))
             elif r["批次"] == "新增 Trainium 混合批次":
-                if year == 2026:
-                    assert physical == sum(part["count"] for part in aws_2026.values())
-                    rule["mid"] = {id_: Decimal(part["count"]) * 100 / physical
-                                   for id_, part in aws_2026.items()}
-                else:
-                    rule["mid"] = {"T2": 50, "T3": 50}
+                mw = power_budgets[r["年末"], r["批次"]]
+                for mode in ("low", "mid", "high"):
+                    rule["counts"][mode], rule[mode] = trainium_mix(power_parameters, mw, mode, aws_t2_share)
+                assert rule["counts"]["mid"] == physical
             values = {}
             for mode in MODES:
                 choice = rule[mode]
@@ -95,7 +94,7 @@ class H200Report:
         return vals, covered
 
     def mix_text(self, choice):
-        return " + ".join(self.specs[k]["name"] + (f' × {number(w * 100, 2).rstrip("0").rstrip(".")}%' if w != 1 else "")
+        return " + ".join(self.specs[k]["name"] + (f" × {number(w * 100)}%" if w != 1 else "")
                           for k, w in weights(choice).items())
 
     def article(self, s, link):
@@ -245,7 +244,7 @@ class H200Report:
                 '<p>采用型号配比或情景系数的折算归 D。悬停或点击色段可查各批次数量、型号和规格。</p>',
                 table(["年末","中档实物（万颗）","严格已覆盖（万颗）","严格待折算（万颗）","严格覆盖率",
                        "严格小计（万颗等效）","中档合计（万颗等效）"],totals),
-                '<h3>低、中、高对照</h3><p>旧 Ironwood 框架按 34／60／100 万颗并假设留用。首个新 TPU 8i 框架的 2027 年投产量和机架功率按档位变化。远期 Azure 高档按同等 IT MW 换装 Rubin。</p>',
+                '<h3>低、中、高对照</h3><p>Ironwood 低档参考供应链出货估算，中档按约 1 GW 集群 IT 功率重算，高档取 100 万颗框架上限。新 TPU 8i 框架的 2027 年投产量和集群功耗按档位变化。远期 Azure 高档按同等 IT MW 换装 Rubin。</p>',
                 table(["年末","低档等效","中档等效","高档等效","低档实物","中档实物","高档实物"],comparisons),
                 '<p>等效与实物单位均为万颗。另见 <a href="#h200-upside">远期增量情景图</a>。</p>',
                 '<details><summary>查看严格折算主图</summary>'+

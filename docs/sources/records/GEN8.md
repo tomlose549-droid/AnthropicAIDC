@@ -2,7 +2,7 @@
 
 - 信源 ID GEN8、PWR-G8
 - 发布方 Google
-- 日期 产品发布 2026-04-22
+- 日期 2026-04-22 · 产品发布 2026-04-22
 - 原文 <https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-06
@@ -20,6 +20,7 @@
 ## 引用位置
 
 - H200 折算与远期试算
+- 芯片与集群功耗折算
 - 芯片与集群功耗折算.xlsx · 信源表 G8 · 主页面「芯片与集群功耗参数」· TPU 8i、TPU 8t
 
 ## 引用短摘

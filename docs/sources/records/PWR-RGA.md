@@ -2,7 +2,7 @@
 
 - 信源 ID PWR-RGA
 - 发布方 CoreWeave / AWS
-- 日期 首架验证公告 2026-06-01
+- 日期 2026-06 / 2026-12 · 首架验证公告 2026-06-01
 - 原文 <https://www.coreweave.com/news/coreweave-completes-industry-first-bring-up-of-nvidia-vera-rubin-nvl72>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-07
@@ -18,4 +18,5 @@
 
 ## 引用位置
 
+- 芯片与集群功耗折算
 - 芯片与集群功耗折算.xlsx · 信源表 RGA · 主页面「芯片与集群功耗参数」· Vera Rubin NVL72 单 GPU

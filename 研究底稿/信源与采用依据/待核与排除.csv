@@ -3,7 +3,7 @@ SpaceX 扩约、2029–2030 年续用,芯片/容量,H02 H03 H04,待核终期客�
 AWS 2027 年站点分期与协议释放,芯片/容量,AWS01,两项历史排期各为 600 MW，项目对应及独立性待核。主表保留混合批次的合同兑现情景。
 AMD Helios 后续可选 1 GW,芯片/容量,H01 H02,协议上限与首批容量分别记录，待核后续批次的行权及交付。
 早期 TPU、早期多云 Hopper、MI355X,芯片/容量,G01 H02 H35,有使用关系，客户数量及与后续批次的重叠待核。
-Lake Mariner、Barber Lake、Abernathy TPU,芯片,G13 G19 SEMI G01,三个园区折算的 43.68 万颗可能已包含在 TPU 框架内，待核设备和合同映射。
+Lake Mariner、Barber Lake、Abernathy TPU,芯片,G13 G19 SEMI G01 PWR-IRONPOD,独立供给的条件试算见专项核查。具名园区与 TPU 框架的设备和合同映射待核。
 Lake Mariner 客户 MW,容量,G13 G30,租约含其他客户，Anthropic 份额待核，容量保留在未映射余额内。
 CoreWeave、Lambda、Beacon Point、Theseus、其他候选园区,芯片/容量,H02 H08 R01,服务关系、投资金额或园区建设不足以分配客户年度份额。
 "Bitdeer Tydal Campus (Trøndelag, Norway)",芯片/容量,园区25,保留候选。客户年末分期、关键 IT 边界或与设备池映射待核。
