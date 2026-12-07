@@ -72,7 +72,7 @@ class H200Report:
                 mix = weights(choice)
                 if mode == "strict":
                     assert isinstance(choice, str) and self.specs[choice]["precision"] == "FP16"
-                peak = sum(w * self.specs[k]["tflops"] for k, w in mix.items())
+                peak = sum(w * Decimal(str(self.specs[k]["tflops"])) for k, w in mix.items())
                 values[mode] = rule["counts"][mode] * peak / self.base / 10000
             assert values["low"] <= values["mid"] <= values["high"]
             if rule["strict"]:
@@ -145,17 +145,17 @@ class H200Report:
         def rect(x,y,w,h,color):
             return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{color}"/>'
 
-        def spec_chart(precision, name, title):
-            selected = [s for s in self.specs.values() if s["precision"] == precision]
+        def spec_chart(strict, name, title):
+            selected = [s for s in self.specs.values() if (s["precision"] == "FP16") == strict]
             shapes, targets = [], []
             height = 40 + len(selected)*38
             scale = 113
             x0 = 200
             for i,s in enumerate(selected):
                 y = 34 + i*38
-                rate = Decimal(s["tflops"]) / self.base
+                rate = Decimal(str(s["tflops"])) / self.base
                 width = float(rate)*scale
-                shapes += [label(8,y+14,s["name"]),rect(x0,y,width,19,"#167b70" if precision=="FP16" else "#8266a8"),
+                shapes += [label(8,y+14,s["name"]),rect(x0,y,width,19,"#167b70" if strict else "#8266a8"),
                            label(x0+width+9,y+15,number(rate,3))]
                 targets.append((x0,y,width,19,f'{s["name"]} · {number(rate,3)} 颗 H200 等效',
                                 popup.source_line(s["id"],link) +
@@ -166,14 +166,15 @@ class H200Report:
                        label(baseline+5,16,"H200 SXM = 1")]
             return chart(name,title,900,height,shapes,targets)
 
-        spec_table = [[s["name"],s["precision"],number(s["tflops"]),number(Decimal(s["tflops"])/self.base,3),
+        spec_table = [[s["name"],s["precision"],number(s["tflops"], 2 if s["precision"] == "FP8÷2 估算" else 1),
+                       number(Decimal(str(s["tflops"]))/self.base,3),
                        s["note"]+" "+link(s["title"],s["url"])] for s in self.specs.values()]
         section("h200-models","每颗芯片折合多少颗 H200 SXM",
                 '<p>单颗系数 = 每颗稠密矩阵峰值（TFLOPS）÷ 990。H200 SXM 取 1。优先采用厂商同型号、同精度的单颗技术规格。等效量比较理论算力，实际吞吐还取决于内存、互联、软件和负载。悬停或点击色条可查看规格原文。</p>',
-                '<h3>主图 · 有 FP16 规格的型号</h3>',spec_chart("FP16","h200-factors","单颗 FP16 稠密折算系数"),
-                '<h3>情景图 · BF16 代理和推导系数</h3><p>TPU7x 采用 Google Cloud 的 BF16 规格。TPU 8t、8i 暂用 JAX 硬件参考的 BF16 数值。Trainium4 使用 AWS 相对倍率推导。以下情景暂以 BF16 代理 FP16。</p>',
-                spec_chart("BF16","h200-proxy","单颗 BF16 代理折算系数"),
-                table(["型号","规格精度","TFLOPS/颗","H200 等效颗/颗","采用口径与规格出处"],spec_table),
+                '<h3>主图 · 有 FP16 规格的型号</h3>',spec_chart(True,"h200-factors","单颗 FP16 稠密折算系数"),
+                '<h3>情景图 · 代理和推导系数</h3><p>TPU7x 采用 Google Cloud 的 BF16 规格。TPU 8t、8i 按 JAX 单颗 FP8 峰值除以 2 作情景估算。Trainium4 使用 AWS 相对倍率推导。</p>',
+                spec_chart(False,"h200-proxy","单颗情景折算系数"),
+                table(["型号","精度或估算口径","TFLOPS/颗","H200 等效颗/颗","采用口径与规格出处"],spec_table),
                 f'<p>规格与批次映射复核于 {self.as_of}。'+link("查看研究底稿和原文摘录",source_url)+'</p>')
 
         years = self.stock.years
@@ -236,7 +237,7 @@ class H200Report:
                 '<p>每年独立计算 12 月 31 日存量。各批次实物万颗 × 单颗系数，先求和再四舍五入。覆盖率按实物颗数计算。严格折算要求型号和 FP16 系数可核实，实物颗数仍沿用原底稿的证据等级。</p>',
                 '<p>'+legend+'</p><h3>主图 · 年末中档，按证据等级</h3>',
                 annual_chart("mid","h200-scenario","年末中档 H200 等效量"),
-                '<p>采用型号配比或 BF16 代理的折算归 D。悬停或点击色段可查各批次数量、型号和规格。</p>',
+                '<p>采用型号配比或情景系数的折算归 D。悬停或点击色段可查各批次数量、型号和规格。</p>',
                 table(["年末","中档实物（万颗）","严格已覆盖（万颗）","严格待折算（万颗）","严格覆盖率",
                        "严格小计（万颗等效）","中档合计（万颗等效）"],totals),
                 '<h3>低、中、高对照</h3><p>旧 Ironwood 框架按 34／60／100 万颗并假设留用。首个新 TPU 8i 框架的 2027 年投产量和机架功率按档位变化。远期 Azure 高档按同等 IT MW 换装 Rubin。</p>',

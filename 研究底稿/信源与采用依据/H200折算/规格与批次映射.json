@@ -115,24 +115,24 @@
     {
       "id": "8T",
       "name": "TPU 8t",
-      "tflops": 996,
-      "precision": "BF16",
+      "tflops": 2988.45,
+      "precision": "FP8÷2 估算",
       "title": "JAX · TPU Hardware Reference",
       "url": "https://docs.jax.dev/en/latest/pallas/tpu/hardware.html",
-      "quote": "all specs listed in the table below are per TensorCore",
-      "note": "Google Cloud 官方文章给出 FP4 规格。JAX 参考表的 BF16 数值为 996 TFLOPS/核 × 1 核/颗，仅用于 BF16 代理情景。",
-      "location": "硬件规格表末尾 8T 行，列 BF16 Peak 和 TensorCores/Chip"
+      "quote": "5977 TFLOPs/s",
+      "note": "JAX 源码的单颗 FP8 峰值为 5,976.9 TFLOPS，情景按其一半取 2,988.45。JAX 同时列出单颗 BF16 参考值 996.1 TFLOPS。",
+      "location": "JAX 硬件规格表 8T 行的 FP8 Peak 列；精确值见 tpu_info.py 的 TPU_8T 分支"
     },
     {
       "id": "8I",
       "name": "TPU 8i",
-      "tflops": 1100,
-      "precision": "BF16",
+      "tflops": 4404,
+      "precision": "FP8÷2 估算",
       "title": "JAX · TPU Hardware Reference",
       "url": "https://docs.jax.dev/en/latest/pallas/tpu/hardware.html",
-      "quote": "all specs listed in the table below are per TensorCore",
-      "note": "Google Cloud 官方文章给出 FP4 规格。JAX 参考表的 BF16 数值为 550 TFLOPS/核 × 2 核/颗 = 1,100 TFLOPS/颗，仅用于 BF16 代理情景。",
-      "location": "硬件规格表末尾 8I 行，列 BF16 Peak 和 TensorCores/Chip"
+      "quote": "4404 TFLOPs/s",
+      "note": "JAX 单颗 FP8 峰值为 8,808 TFLOPS（每核 4,404 × 2 核），情景按其一半取 4,404。JAX 源码的单颗 BF16 参考值为 1,101 TFLOPS。",
+      "location": "JAX 硬件规格表 8I 行的 FP8 Peak 和 TensorCores/Chip 列；精确值见 tpu_info.py 的 TPU_8I 分支"
     }
   ],
   "refs": {
@@ -250,7 +250,7 @@
       "strict": null,
       "low": "8I",
       "high": "8I",
-      "note": "博通管理层点名 2027 年目标为 5 GW TPU 8i。低、中档 2027 年按底稿先投 2.5 IT GW，高档取目标 5 IT GW。2028 年起三档均假设首个 5 GW 足额可用。按机架功率折实物颗数，BF16 暂代 FP16。",
+      "note": "博通管理层点名 2027 年目标为 5 GW TPU 8i。低、中档 2027 年按底稿先投 2.5 IT GW，高档取目标 5 IT GW。2028 年起三档均假设首个 5 GW 足额可用。按机架功率折实物颗数，等效算力按 8i 的 FP8÷2 情景系数估算。",
       "refs": [
         "AVGO8I",
         "TPU8IPOWER"

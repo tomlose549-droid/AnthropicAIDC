@@ -200,12 +200,14 @@
   },
   "8T": {
     "publisher": "JAX",
-    "label": "TPU 硬件参考",
-    "support": "支持 BF16 代理值"
+    "label": "TPU 8t FP8 规格源码",
+    "url": "https://github.com/jax-ml/jax/blob/main/jax/_src/tpu_info.py#L530-L549",
+    "support": "支持 FP8 峰值；项目按 FP8÷2 估算"
   },
   "8I": {
     "publisher": "JAX",
-    "label": "TPU 硬件参考",
-    "support": "支持 BF16 代理值"
+    "label": "TPU 8i FP8 规格源码",
+    "url": "https://github.com/jax-ml/jax/blob/main/jax/_src/tpu_info.py#L507-L523",
+    "support": "支持 FP8 峰值；项目按 FP8÷2 估算"
   }
 }

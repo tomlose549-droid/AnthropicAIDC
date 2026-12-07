@@ -48,7 +48,7 @@ def upside_section(h200, section, link, image_dir, source_url, popup):
                 [h200.refs["TR4"], h200.refs["T4DATE"], h200.specs["T3"], h200.specs["T4"]]),
         "space": ("SPEXT", "填入超过当年中档早期合同的扩约量。2029 年起中档未预设续期，可填该年获证仍可用的客户净增量。",
                   [h200.refs["SPEXT"], h200.refs["JPM"], h200.specs["H200"], h200.specs["GB300"]]),
-        "google": ("AVGO8I", "填写首个 5 GW 框架之外、年末可用的客户 IT GW。博通将后续增量指向 2028 年。试算假设后续仍采用 TPU 8i，系统功率按 1.885–2.340 kW/颗。",
+        "google": ("AVGO8I", "填写首个 5 GW 框架之外、年末可用的客户 IT GW。博通将后续增量指向 2028 年。试算假设后续仍采用 TPU 8i，系统功率按 1.885–2.340 kW/颗，等效系数采用 FP8÷2 估算。",
                    [h200.refs["AVGO8I"], h200.refs["TPU8IPOWER"], h200.specs["8I"]]),
     }
     templates = "".join(

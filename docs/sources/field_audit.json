@@ -114,8 +114,8 @@
     },
     {
       "name": "Trainium4、TPU 与 H200 折算",
-      "finding": "AWS 官方对比明确列出 Trainium4 对比 Trainium3 的 BF16 相对倍数；Google 和 JAX 可核对 TPU 的 BF16 单颗或单核峰值。",
-      "gap": "仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU 的原生同口径稠密 FP16 未核实，因此沿用 BF16 代理。",
+      "finding": "AWS 官方列出 Trainium4 的相对 BF16 倍数；Google 公布 TPU7x 单颗 BF16 规格，JAX 提供 TPU 8t／8i 的 FP8 参考峰值。",
+      "gap": "仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU7x 以 BF16 代理，TPU 8t／8i 采用 FP8÷2 情景估算。",
       "trigger": "厂商发布同口径的每颗稠密 FP16 规格或明确换算口径，并披露独立可归属的交付量。",
       "sources": [
         "T4",
@@ -128,7 +128,7 @@
     {
       "name": "芯片算力规格与 H200 折算复核（2026-12-07）",
       "finding": "逐项复核 12 个规格条目。H100 SXM 按 NVIDIA 白皮书由 989 改为稠密 FP16 989.4，MI455X 按 AMD 规格表由 5,000 改为 5,033 TFLOPS/颗。GB200 和 GB300 均按各自 NVL72 单 GPU 规格表和稀疏脚注取 2,500。H200 SXM 继续取 990。AWS Neuron 确认 Trainium2／3 为 667／671，Rubin 稠密 FP16 为 4,000，Ironwood BF16 为 2,307 TFLOPS/颗。",
-      "gap": "Ironwood 的 BF16 仍作 FP16 代理。Google Cloud 已公布 TPU 8t／8i FP4 规格，同口径 BF16 或稠密 FP16 的产品规格仍待补。现按 JAX BF16 用于情景折算。Trainium4 的 6,039 是 AWS 9 倍与 Trainium3 规格相乘的情景推导。",
+      "gap": "Ironwood 的 BF16 仍作 FP16 代理。TPU 8t／8i 按 JAX FP8 峰值除以 2 作情景折算，厂商同口径稠密 FP16 规格待补。Trainium4 的 6,039 是 AWS 9 倍与 Trainium3 规格相乘的情景推导。",
       "trigger": "优先用同型号、同形态、同精度的厂商单颗技术规格。收到 TPU 或 Trainium4 厂商稠密 FP16 单颗规格时复核可否纳入严格折算，同时单独核对客户实际采用型号。",
       "sources": [
         "H200",
