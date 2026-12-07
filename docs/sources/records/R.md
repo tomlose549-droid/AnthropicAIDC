@@ -8,15 +8,23 @@
 - 盘点登记日期 2026-12-06
 - 项目使用 已进入模型或试算说明、已引用
 
+## 信源支持
+
+- 支持单 GPU 稠密规格
+
 ## 关键数据与口径
 
-- 单颗 Rubin 一列为 4 PFLOPS，脚注 3 指稠密。
+- NVIDIA 直接列出单 GPU 稠密 FP16/BF16 峰值 4 PFLOPS，即 4,000 TFLOPS。
 - Rubin（NVL72 单 GPU） · 项目采用 4,000 TFLOPS/颗 · FP16
 
 ## 待补证据
 
 - Azure GB300 与未来 Rubin · 缺客户具体园区、各年客户专属或可调用的颗数和未来换型比例。2026 年 10 万颗仍来自 200 IT MW 分期假设。
 - Nscale Monarch／Vera Rubin · 订单交付表对站点、系统数、GPU 总数、容量和预期交付日期作了遮盖。年度中档仍使用项目分期估计。
+
+## 原文与底稿定位
+
+- NVIDIA Vera Rubin NVL72 Specs，NVIDIA Rubin GPU 列，FP16/BF16 行和脚注 3
 
 ## 引用位置
 

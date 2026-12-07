@@ -1967,21 +1967,24 @@
     "gaps": [],
     "registered": "2026-12-06"
   },
-  "https://lenovopress.lenovo.com/lp1944-nvidia-h200-141gb-gpu": {
+  "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf": {
     "id": "H200",
-    "title": "Lenovo · ThinkSystem NVIDIA H200 141GB GPUs",
-    "publisher": "联想",
-    "url": "https://lenovopress.lenovo.com/lp1944-nvidia-h200-141gb-gpu",
+    "title": "NVIDIA · H200 Tensor Core GPU Datasheet",
+    "publisher": "NVIDIA",
+    "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf#page=4",
     "dates": [
-      "2025.11（更新）"
+      "2024-11 · 规格表页脚版本 3512650 Nov24"
     ],
-    "locations": [],
+    "locations": [
+      "第 4 页 Technical Specifications，H200 SXM 列，脚注 2"
+    ],
     "uses": [
       "H200 折算与远期试算",
-      "GitHub Pages 展示页"
+      "GitHub Pages 展示页",
+      "历史测算引用"
     ],
     "data": [
-      "表 2，SXM 列；前值为稠密，采用 990 作为分母。",
+      "NVIDIA 标明 1,979 TFLOPS 为稀疏峰值。按 Hopper 2:4 理论吞吐折半约 989.5，联想同款规格表列稠密 990。沿用项目分母 990 TFLOPS/颗。",
       "H200 SXM · 项目采用 990 TFLOPS/颗 · FP16"
     ],
     "states": [
@@ -1989,16 +1992,20 @@
       "已引用"
     ],
     "aliases": [
-      "H200"
+      "H200",
+      "SRC-da0d5dea6cb8"
     ],
     "urls": [
-      "https://lenovopress.lenovo.com/lp1944-nvidia-h200-141gb-gpu"
+      "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf#page=4",
+      "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf"
     ],
     "quotes": [
-      "FP16 Tensor Core | 990 / 1,979 teraFLOPS*"
+      "FP16 Tensor Core² | 1,979 TFLOPS"
     ],
     "archive": {},
-    "support": [],
+    "support": [
+      "支持单颗规格"
+    ],
     "gaps": [],
     "registered": "2026-12-06"
   },
@@ -2011,6 +2018,7 @@
       "2026-10-19 · SDK 2.33.0 版本发布"
     ],
     "locations": [
+      "Trainium2 chip components，Compute 行",
       "版本对应的架构页。版本发布日期另见索引 AWSNEURON233 / AWSNEURON228。"
     ],
     "uses": [
@@ -2019,7 +2027,7 @@
       "日期补证 · AWS 官方发行说明"
     ],
     "data": [
-      "单颗合计，另列 sparse 档。",
+      "AWS Neuron 直接列出芯片 8 核合计的稠密 FP16/BF16 峰值，稀疏峰值单列。",
       "Trainium2 · 项目采用 667 TFLOPS/颗 · FP16"
     ],
     "states": [
@@ -2053,6 +2061,7 @@
       "2026-03-13 · SDK 2.28.1 版本发布"
     ],
     "locations": [
+      "NeuronCore-v4，Compute 行",
       "版本对应的架构页。版本发布日期另见索引 AWSNEURON233 / AWSNEURON228。"
     ],
     "uses": [
@@ -2061,7 +2070,7 @@
       "日期补证 · AWS 官方发行说明"
     ],
     "data": [
-      "单颗合计，另列 sparse 档。",
+      "AWS Neuron 直接列出芯片 8 核合计的稠密 FP16/BF16 峰值，稀疏峰值单列。",
       "Trainium3 · 项目采用 671 TFLOPS/颗 · FP16"
     ],
     "states": [
@@ -2092,13 +2101,15 @@
     "publisher": "AWS",
     "url": "https://aws.amazon.com/ai/machine-learning/trainium/",
     "dates": [],
-    "locations": [],
+    "locations": [
+      "Training and Inference Chips → Trainium4"
+    ],
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页"
     ],
     "data": [
-      "按三代 671 TFLOPS × 9 推导，假定可比单颗稠密峰值。BF16 代理系数仅用于增量试算。",
+      "AWS 仅公布 BF16 算力相对 Trainium3 为 9 倍。项目按 671 × 9 = 6,039 TFLOPS/颗推导，假定比较基于可比单颗稠密吞吐，仅用于远期增量情景。",
       "Trainium4（推导） · 项目采用 6,039 TFLOPS/颗 · BF16"
     ],
     "states": [
@@ -2119,24 +2130,29 @@
       "支持 BF16 相对倍数"
     ],
     "gaps": [
-      "Trainium4、TPU 与 H200 折算 · 仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU 的原生同口径稠密 FP16 未核实，因此沿用 BF16 代理。"
+      "Trainium4、TPU 与 H200 折算 · 仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU 的原生同口径稠密 FP16 未核实，因此沿用 BF16 代理。",
+      "芯片算力规格与 H200 折算复核（2026-12-07） · Ironwood 的 BF16 仍作 FP16 代理。Google Cloud 已公布 TPU 8t／8i FP4 规格，同口径 BF16 或稠密 FP16 的产品规格仍待补。现按 JAX BF16 用于情景折算。Trainium4 的 6,039 是 AWS 9 倍与 Trainium3 规格相乘的情景推导。"
     ],
     "registered": "2026-12-06"
   },
-  "https://docs.nvidia.com/nemo/automodel/get-started/configuration": {
+  "https://dam-cdn.nvd.orangelogic.com/AssetLink/705n6ur546g0uk43w0117r17n8042d73.pdf": {
     "id": "H100",
-    "title": "NVIDIA NeMo AutoModel · YAML Configuration",
+    "title": "NVIDIA · H100 Tensor Core GPU Architecture",
     "publisher": "NVIDIA",
-    "url": "https://docs.nvidia.com/nemo/automodel/get-started/configuration",
-    "dates": [],
-    "locations": [],
+    "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/705n6ur546g0uk43w0117r17n8042d73.pdf#page=20",
+    "dates": [
+      "V1.04，版权页标 2023 年，发布月份待核"
+    ],
+    "locations": [
+      "第 20 页表 1，或第 26 页表 2，H100 SXM5 列"
+    ],
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页"
     ],
     "data": [
-      "采用 NeMo 的单颗稠密参考值。",
-      "H100 SXM · 项目采用 989 TFLOPS/颗 · FP16"
+      "NVIDIA 架构白皮书采用单颗稠密 989.4 TFLOPS，结构化稀疏为 1,978.9。旧版 NeMo 的 989 为整数参考。",
+      "H100 SXM · 项目采用 989.4 TFLOPS/颗 · FP16"
     ],
     "states": [
       "已进入模型或试算说明",
@@ -2146,30 +2162,35 @@
       "H100"
     ],
     "urls": [
-      "https://docs.nvidia.com/nemo/automodel/get-started/configuration"
+      "https://dam-cdn.nvd.orangelogic.com/AssetLink/705n6ur546g0uk43w0117r17n8042d73.pdf#page=20"
     ],
     "quotes": [
-      "an H100 SXM uses 989 TFLOPs/s for BF16 or FP16"
+      "Peak FP16 Tensor Core | 989.4 TFLOPS | 1978.9 TFLOPS"
     ],
     "archive": {},
-    "support": [],
+    "support": [
+      "支持单颗规格"
+    ],
     "gaps": [],
     "registered": "2026-12-06"
   },
-  "https://www.nvidia.com/en-us/data-center/gb200-nvl72": {
+  "https://dam-cdn.nvd.orangelogic.com/AssetLink/y441155802qub41q118b2852i557jem5.pdf": {
     "id": "GB200",
-    "title": "NVIDIA · GB200 NVL72",
+    "title": "NVIDIA · Blackwell Datasheet",
     "publisher": "NVIDIA",
-    "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
-    "dates": [],
-    "locations": [],
+    "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/y441155802qub41q118b2852i557jem5.pdf#page=8",
+    "dates": [
+      "2025-10 · 规格表页脚版本 4204213 Oct25"
+    ],
+    "locations": [
+      "第 8 页 Individual Blackwell GPU Specifications，GB200 NVL72 列，脚注 2"
+    ],
     "uses": [
       "H200 折算与远期试算",
-      "GitHub Pages 展示页",
-      "历史测算引用"
+      "GitHub Pages 展示页"
     ],
     "data": [
-      "整架 72 颗 GPU，FP16 稀疏值 360 PFLOPS，360 × 1,000 ÷ 2 ÷ 72。",
+      "单 GPU 稀疏 FP16/BF16 为 5 PFLOPS，按 NVIDIA 脚注除以 2，得稠密 2,500 TFLOPS。产品页整架 360 PFLOPS 稀疏值与 72 GPU 可交叉核对。",
       "GB200 中的单颗 GPU · 项目采用 2,500 TFLOPS/颗 · FP16"
     ],
     "states": [
@@ -2180,31 +2201,35 @@
       "GB200"
     ],
     "urls": [
-      "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+      "https://dam-cdn.nvd.orangelogic.com/AssetLink/y441155802qub41q118b2852i557jem5.pdf#page=8"
     ],
     "quotes": [
-      "Dense is one-half sparse spec shown."
+      "FP16/BF16 Tensor Core² | 5 PFLOPS"
     ],
     "archive": {},
-    "support": [],
+    "support": [
+      "支持单颗规格"
+    ],
     "gaps": [],
     "registered": "2026-12-06"
   },
-  "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf": {
+  "https://dam-cdn.nvd.orangelogic.com/AssetLink/1k0p832eq8r5ca0u5383ie5o4tp3bst1.pdf": {
     "id": "GB300",
-    "title": "NVIDIA · GR00T 2 Technical Report",
+    "title": "NVIDIA · Blackwell Ultra Datasheet",
     "publisher": "NVIDIA",
-    "url": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf#page=128",
+    "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/1k0p832eq8r5ca0u5383ie5o4tp3bst1.pdf#page=5",
     "dates": [
-      "2026.11"
+      "2025-10 · 规格表页脚版本 4169750 Oct25"
     ],
-    "locations": [],
+    "locations": [
+      "第 5 页 Individual Blackwell Ultra GPU Specifications，GB300 NVL72 列，脚注 2"
+    ],
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页"
     ],
     "data": [
-      "Blackwell Ultra 每颗约 2.5 PFLOPS，换算为 2,500 TFLOPS。",
+      "GB300 NVL72 单 GPU 稀疏 FP16/BF16 为 5 PFLOPS，按 NVIDIA 脚注除以 2，得稠密 2,500 TFLOPS。HGX B300 另有独立规格。",
       "GB300 中的单颗 GPU · 项目采用 2,500 TFLOPS/颗 · FP16"
     ],
     "states": [
@@ -2215,13 +2240,15 @@
       "GB300"
     ],
     "urls": [
-      "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf#page=128"
+      "https://dam-cdn.nvd.orangelogic.com/AssetLink/1k0p832eq8r5ca0u5383ie5o4tp3bst1.pdf#page=5"
     ],
     "quotes": [
-      "approximately 2.5 PFLOPS of dense BF16/FP16 Tensor Core compute"
+      "FP16/BF16 Tensor Core² | 5 PFLOPS"
     ],
     "archive": {},
-    "support": [],
+    "support": [
+      "支持单颗规格"
+    ],
     "gaps": [],
     "registered": "2026-12-06"
   },
@@ -2231,14 +2258,16 @@
     "publisher": "NVIDIA",
     "url": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/",
     "dates": [],
-    "locations": [],
+    "locations": [
+      "NVIDIA Vera Rubin NVL72 Specs，NVIDIA Rubin GPU 列，FP16/BF16 行和脚注 3"
+    ],
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页",
       "历史测算引用"
     ],
     "data": [
-      "单颗 Rubin 一列为 4 PFLOPS，脚注 3 指稠密。",
+      "NVIDIA 直接列出单 GPU 稠密 FP16/BF16 峰值 4 PFLOPS，即 4,000 TFLOPS。",
       "Rubin（NVL72 单 GPU） · 项目采用 4,000 TFLOPS/颗 · FP16"
     ],
     "states": [
@@ -2255,30 +2284,33 @@
       "FP16/BF16³ | 288 PFLOPS | 8 PFLOPS | 4 PFLOPS"
     ],
     "archive": {},
-    "support": [],
+    "support": [
+      "支持单 GPU 稠密规格"
+    ],
     "gaps": [
       "Azure GB300 与未来 Rubin · 缺客户具体园区、各年客户专属或可调用的颗数和未来换型比例。2026 年 10 万颗仍来自 200 IT MW 分期假设。",
       "Nscale Monarch／Vera Rubin · 订单交付表对站点、系统数、GPU 总数、容量和预期交付日期作了遮盖。年度中档仍使用项目分期估计。"
     ],
     "registered": "2026-12-06"
   },
-  "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html": {
+  "https://www.amd.com/content/dam/amd/en/documents/products/accelerators/instinct/amd-instinct-mi455x_brochure.pdf": {
     "id": "MI",
-    "title": "AMD · Instinct MI455X GPUs",
+    "title": "AMD · Instinct MI455X GPU Datasheet",
     "publisher": "AMD",
-    "url": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html",
+    "url": "https://www.amd.com/content/dam/amd/en/documents/products/accelerators/instinct/amd-instinct-mi455x_brochure.pdf#page=1",
     "dates": [
-      "2026.07（产品发布）"
+      "2026-07 · 规格表页脚版本 LE-93204-00 07/26"
     ],
-    "locations": [],
+    "locations": [
+      "第 1 页 AI Peak Theoretical Performance，MATRIX FP16 行"
+    ],
     "uses": [
       "H200 折算与远期试算",
-      "GitHub Pages 展示页",
-      "历史测算引用"
+      "GitHub Pages 展示页"
     ],
     "data": [
-      "单颗稠密矩阵峰值；同页另列向量 315 TFLOPS 和稀疏矩阵 10.1 PFLOPS。",
-      "Instinct MI455X · 项目采用 5,000 TFLOPS/颗 · FP16"
+      "官方技术规格表给出单颗稠密矩阵 FP16 5,033 TFLOPS，结构化稀疏 10,066。AMD 产品页简写为 5 PFLOPS，向量 FP16 另列 315 TFLOPS。",
+      "Instinct MI455X · 项目采用 5,033 TFLOPS/颗 · FP16"
     ],
     "states": [
       "已进入模型或试算说明",
@@ -2288,13 +2320,15 @@
       "MI"
     ],
     "urls": [
-      "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html"
+      "https://www.amd.com/content/dam/amd/en/documents/products/accelerators/instinct/amd-instinct-mi455x_brochure.pdf#page=1"
     ],
     "quotes": [
-      "Peak Matrix FP16 Performance: 5 PFLOPs"
+      "MATRIX FP16 | 5033 | 10066"
     ],
     "archive": {},
-    "support": [],
+    "support": [
+      "支持单颗规格"
+    ],
     "gaps": [
       "AMD Helios／MI455X · 缺 2026 年早期机架的园区、上线日、验收量和客户芯片数。后续 1 GW 也是分期计划。"
     ],
@@ -2308,14 +2342,16 @@
     "dates": [
       "2026.12（更新）"
     ],
-    "locations": [],
+    "locations": [
+      "System architecture，TPU7x 列，Peak compute per chip (BF16) 行"
+    ],
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页",
       "历史测算引用"
     ],
     "data": [
-      "TPU7x 列为每颗 2,307 TFLOPS；情景暂按 BF16＝FP16。",
+      "Google Cloud 的 TPU7x 单颗 BF16 峰值为 2,307 TFLOPS，情景按 BF16 代理 FP16。",
       "TPU7x（Ironwood） · 项目采用 2,307 TFLOPS/颗 · BF16"
     ],
     "states": [
@@ -2343,7 +2379,8 @@
       "支持 BF16 规格"
     ],
     "gaps": [
-      "Trainium4、TPU 与 H200 折算 · 仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU 的原生同口径稠密 FP16 未核实，因此沿用 BF16 代理。"
+      "Trainium4、TPU 与 H200 折算 · 仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU 的原生同口径稠密 FP16 未核实，因此沿用 BF16 代理。",
+      "芯片算力规格与 H200 折算复核（2026-12-07） · Ironwood 的 BF16 仍作 FP16 代理。Google Cloud 已公布 TPU 8t／8i FP4 规格，同口径 BF16 或稠密 FP16 的产品规格仍待补。现按 JAX BF16 用于情景折算。Trainium4 的 6,039 是 AWS 9 倍与 Trainium3 规格相乘的情景推导。"
     ],
     "registered": "2026-12-06"
   },
@@ -2353,16 +2390,19 @@
     "publisher": "JAX",
     "url": "https://docs.jax.dev/en/latest/pallas/tpu/hardware.html",
     "dates": [],
-    "locations": [],
+    "locations": [
+      "硬件规格表末尾 8T 行，列 BF16 Peak 和 TensorCores/Chip",
+      "硬件规格表末尾 8I 行，列 BF16 Peak 和 TensorCores/Chip"
+    ],
     "uses": [
       "H200 折算与远期试算",
       "GitHub Pages 展示页",
       "历史测算引用"
     ],
     "data": [
-      "8T 行，BF16 单核 996 TFLOPS × 每颗 1 核；情景暂按 BF16＝FP16。",
+      "Google Cloud 官方文章给出 FP4 规格。JAX 参考表的 BF16 数值为 996 TFLOPS/核 × 1 核/颗，仅用于 BF16 代理情景。",
       "TPU 8t · 项目采用 996 TFLOPS/颗 · BF16",
-      "8I 行，BF16 单核 550 TFLOPS × 每颗 2 核；情景暂按 BF16＝FP16。",
+      "Google Cloud 官方文章给出 FP4 规格。JAX 参考表的 BF16 数值为 550 TFLOPS/核 × 2 核/颗 = 1,100 TFLOPS/颗，仅用于 BF16 代理情景。",
       "TPU 8i · 项目采用 1,100 TFLOPS/颗 · BF16"
     ],
     "states": [
@@ -2382,11 +2422,12 @@
     ],
     "archive": {},
     "support": [
-      "支持 BF16 规格"
+      "支持 BF16 代理值"
     ],
     "gaps": [
       "Google TPU 8i 新框架 · 缺逐年客户验收 IT MW、场址和系统功率。首个 5 GW 之外的路线图也缺逐批确认。",
-      "Trainium4、TPU 与 H200 折算 · 仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU 的原生同口径稠密 FP16 未核实，因此沿用 BF16 代理。"
+      "Trainium4、TPU 与 H200 折算 · 仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU 的原生同口径稠密 FP16 未核实，因此沿用 BF16 代理。",
+      "芯片算力规格与 H200 折算复核（2026-12-07） · Ironwood 的 BF16 仍作 FP16 代理。Google Cloud 已公布 TPU 8t／8i FP4 规格，同口径 BF16 或稠密 FP16 的产品规格仍待补。现按 JAX BF16 用于情景折算。Trainium4 的 6,039 是 AWS 9 倍与 Trainium3 规格相乘的情景推导。"
     ],
     "registered": "2026-12-06"
   },
@@ -3192,6 +3233,39 @@
     "gaps": [],
     "registered": "2026-12-06"
   },
+  "https://www.nvidia.com/en-us/data-center/gb200-nvl72": {
+    "id": "GB200NVL72",
+    "title": "NVIDIA · GB200 NVL72",
+    "publisher": "NVIDIA",
+    "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+    "dates": [],
+    "locations": [
+      "GB200 NVL72 Specs 表，FP16/BF16 行和脚注 2"
+    ],
+    "uses": [
+      "历史测算引用",
+      "H200 折算规格交叉核对"
+    ],
+    "data": [
+      "整架含 72 GPU，360 PFLOPS 为稀疏值，折半并按 GPU 数平分得 2,500 TFLOPS/颗。"
+    ],
+    "states": [
+      "交叉参考"
+    ],
+    "aliases": [
+      "GB200NVL72"
+    ],
+    "urls": [
+      "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+    ],
+    "quotes": [
+      "Dense is one-half sparse spec shown."
+    ],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-06"
+  },
   "https://www.nvidia.com/en-us/data-center/gb300-nvl72": {
     "id": "SRC-85a8d31caac3",
     "title": "原标题待核 · gb300-nvl72",
@@ -3211,6 +3285,41 @@
       "https://www.nvidia.com/en-us/data-center/gb300-nvl72/"
     ],
     "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-06"
+  },
+  "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html": {
+    "id": "MIPRODUCT",
+    "title": "AMD · Instinct MI455X GPUs",
+    "publisher": "AMD",
+    "url": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html",
+    "dates": [
+      "2026.07（产品发布）"
+    ],
+    "locations": [
+      "GPU Specifications，Peak Matrix FP16 Performance"
+    ],
+    "uses": [
+      "历史测算引用",
+      "H200 折算规格交叉核对"
+    ],
+    "data": [
+      "AMD 产品页以 5 PFLOPS 概述稠密矩阵 FP16，详细技术规格表给出 5,033 TFLOPS。"
+    ],
+    "states": [
+      "交叉参考"
+    ],
+    "aliases": [
+      "MIPRODUCT"
+    ],
+    "urls": [
+      "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html"
+    ],
+    "quotes": [
+      "Peak Matrix FP16 Performance: 5 PFLOPs"
+    ],
     "archive": {},
     "support": [],
     "gaps": [],
@@ -3266,26 +3375,39 @@
   },
   "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive": {
     "id": "SRC-7fcb28f15481",
-    "title": "原标题待核 · tpu-8t-and-tpu-8i-technical-deep-dive",
-    "publisher": "",
+    "title": "Google Cloud · Inside the eighth-generation TPU: An architecture deep dive",
+    "publisher": "Google Cloud",
     "url": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "2026-04-22"
+    ],
+    "locations": [
+      "TPU 8t and TPU 8i at a glance，Peak FP4 PFLOPs 行"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "TPU 8t／8i 型号与 FP4 官方规格"
     ],
-    "data": [],
+    "data": [
+      "官方表格列 8t 为 12.6、8i 为 10.1 PFLOPS，精度为 FP4。该表也给出显存与 HBM 带宽。"
+    ],
     "states": [
-      "历史引用待核"
+      "交叉参考"
     ],
-    "aliases": [],
+    "aliases": [
+      "SRC-7fcb28f15481"
+    ],
     "urls": [
       "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive"
     ],
-    "quotes": [],
+    "quotes": [
+      "Peak FP4 PFLOPs | 12.6 | 10.1"
+    ],
     "archive": {},
     "support": [],
-    "gaps": [],
+    "gaps": [
+      "芯片算力规格与 H200 折算复核（2026-12-07） · Ironwood 的 BF16 仍作 FP16 代理。Google Cloud 已公布 TPU 8t／8i FP4 规格，同口径 BF16 或稠密 FP16 的产品规格仍待补。现按 JAX BF16 用于情景折算。Trainium4 的 6,039 是 AWS 9 倍与 Trainium3 规格相乘的情景推导。"
+    ],
     "registered": "2026-12-06"
   },
   "https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html": {
@@ -5054,45 +5176,28 @@
   },
   "https://developer.nvidia.com/blog/structured-sparsity-in-the-nvidia-ampere-architecture-and-applications-in-search-engines": {
     "id": "SRC-a95c932a4772",
-    "title": "原标题待核 · structured-sparsity-in-the-nvidia-ampere-architecture-and-applications-in-search-engines",
-    "publisher": "",
+    "title": "NVIDIA · Structured Sparsity in the NVIDIA Ampere Architecture and Applications in Search Engines",
+    "publisher": "NVIDIA",
     "url": "https://developer.nvidia.com/blog/structured-sparsity-in-the-nvidia-ampere-architecture-and-applications-in-search-engines/",
     "dates": [],
-    "locations": [],
+    "locations": [
+      "Structured sparsity in the NVIDIA Ampere architecture，2:4 段落"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "H200 稀疏到稠密口径校核"
     ],
-    "data": [],
+    "data": [
+      "NVIDIA 将 Ampere 和 Hopper 列为支持 2:4 结构化稀疏的架构，理论吞吐为对应稠密矩阵运算的两倍。"
+    ],
     "states": [
-      "历史引用待核"
+      "交叉参考"
     ],
-    "aliases": [],
+    "aliases": [
+      "SRC-a95c932a4772"
+    ],
     "urls": [
       "https://developer.nvidia.com/blog/structured-sparsity-in-the-nvidia-ampere-architecture-and-applications-in-search-engines/"
-    ],
-    "quotes": [],
-    "archive": {},
-    "support": [],
-    "gaps": [],
-    "registered": "2026-12-06"
-  },
-  "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf": {
-    "id": "SRC-da0d5dea6cb8",
-    "title": "原标题待核 · 5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf",
-    "publisher": "",
-    "url": "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf",
-    "dates": [],
-    "locations": [],
-    "uses": [
-      "历史测算引用"
-    ],
-    "data": [],
-    "states": [
-      "历史引用待核"
-    ],
-    "aliases": [],
-    "urls": [
-      "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf"
     ],
     "quotes": [],
     "archive": {},
@@ -6352,6 +6457,106 @@
     "gaps": [
       "Google TPU 8i 新框架 · 缺逐年客户验收 IT MW、场址和系统功率。首个 5 GW 之外的路线图也缺逐批确认。"
     ],
+    "registered": "2026-12-06"
+  },
+  "https://lenovopress.lenovo.com/lp1944-nvidia-h200-141gb-gpu": {
+    "id": "H200LENOVO",
+    "title": "Lenovo · ThinkSystem NVIDIA H200 141GB GPUs",
+    "publisher": "联想",
+    "url": "https://lenovopress.lenovo.com/lp1944-nvidia-h200-141gb-gpu",
+    "dates": [
+      "2025.11（更新）"
+    ],
+    "locations": [
+      "表 2，H200 SXM，FP16 Tensor Core"
+    ],
+    "uses": [
+      "H200 折算规格交叉核对"
+    ],
+    "data": [
+      "联想给出稠密 990 与结构化稀疏 1,979 TFLOPS/颗，交叉核对 NVIDIA 规格与项目分母。"
+    ],
+    "states": [
+      "交叉参考"
+    ],
+    "aliases": [
+      "H200LENOVO"
+    ],
+    "urls": [
+      "https://lenovopress.lenovo.com/lp1944-nvidia-h200-141gb-gpu"
+    ],
+    "quotes": [
+      "FP16 Tensor Core | 990 / 1,979 teraFLOPS*"
+    ],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-06"
+  },
+  "https://docs.nvidia.com/nemo/automodel/get-started/configuration": {
+    "id": "H100NEMO",
+    "title": "NVIDIA NeMo AutoModel · YAML Configuration",
+    "publisher": "NVIDIA",
+    "url": "https://docs.nvidia.com/nemo/automodel/get-started/configuration",
+    "dates": [],
+    "locations": [
+      "Configure the MFU Reference Peak"
+    ],
+    "uses": [
+      "H200 折算规格交叉核对"
+    ],
+    "data": [
+      "软件文档以 989 TFLOPS 作 H100 SXM 稠密参考峰值。项目采用架构白皮书的 989.4。"
+    ],
+    "states": [
+      "交叉参考"
+    ],
+    "aliases": [
+      "H100NEMO"
+    ],
+    "urls": [
+      "https://docs.nvidia.com/nemo/automodel/get-started/configuration"
+    ],
+    "quotes": [
+      "an H100 SXM uses 989 TFLOPs/s for BF16 or FP16"
+    ],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-06"
+  },
+  "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf": {
+    "id": "GB300GROOT",
+    "title": "NVIDIA · GR00T 2 Technical Report",
+    "publisher": "NVIDIA",
+    "url": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf#page=128",
+    "dates": [
+      "2026.11"
+    ],
+    "locations": [
+      "第 128 页 K.2.1 Pretraining"
+    ],
+    "uses": [
+      "H200 折算规格交叉核对"
+    ],
+    "data": [
+      "报告描述 GB300 NVL72 单 GPU 约 2.5 PFLOPS 稠密 BF16/FP16，与规格表换算相符。"
+    ],
+    "states": [
+      "交叉参考"
+    ],
+    "aliases": [
+      "GB300GROOT"
+    ],
+    "urls": [
+      "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf#page=128"
+    ],
+    "quotes": [
+      "approximately 2.5 PFLOPS of dense BF16/FP16 Tensor Core compute"
+    ],
+    "archive": {},
+    "support": [],
+    "gaps": [],
     "registered": "2026-12-06"
   }
 }

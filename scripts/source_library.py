@@ -152,6 +152,7 @@ class Library:
             row = self.add(source["url"], id_=key, title=source["title"],
                            publisher=metadata.get("publisher", source["title"].split(" · ")[0]),
                            dates=metadata.get("date_detail",metadata.get("month", "")), use="H200 折算与远期试算",
+                           location=source.get("location", ""),
                            datum=source.get("note", ""), state="已进入模型或试算说明")
             row["quotes"].append(source["quote"])
             if key in specs:
@@ -233,7 +234,7 @@ class Library:
                 if label["support"] not in row["support"]:
                     row["support"].append(label["support"])
         for topic in audit["topics"]:
-            for key in topic["sources"]:
+            for key in topic.get("gap_sources", topic["sources"]):
                 row = self.aliases[key]
                 note = f'{topic["name"]} · {topic["gap"]}'
                 if note not in row["gaps"]:

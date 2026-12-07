@@ -135,9 +135,11 @@
     "label": "最终招股书 · SpaceX 协议"
   },
   "H200": {
-    "month": "2025.11（更新）",
-    "publisher": "联想",
-    "label": "ThinkSystem H200 规格"
+    "publisher": "NVIDIA",
+    "label": "H200 规格表",
+    "support": "支持单颗规格",
+    "month": "2024.11（文档版本）",
+    "date_detail": "2024-11 · 规格表页脚版本 3512650 Nov24"
   },
   "T2": {
     "publisher": "AWS",
@@ -160,25 +162,35 @@
   },
   "H100": {
     "publisher": "NVIDIA",
-    "label": "NeMo H100 算力参考"
+    "label": "H100 架构白皮书",
+    "support": "支持单颗规格",
+    "date_detail": "V1.04，版权页标 2023 年，发布月份待核"
   },
   "GB200": {
     "publisher": "NVIDIA",
-    "label": "GB200 NVL72 规格"
+    "label": "Blackwell 单 GPU 规格表",
+    "support": "支持单颗规格",
+    "month": "2025.10（文档版本）",
+    "date_detail": "2025-10 · 规格表页脚版本 4204213 Oct25"
   },
   "GB300": {
-    "month": "2026.11",
     "publisher": "NVIDIA",
-    "label": "GR00T 2 技术报告"
+    "label": "Blackwell Ultra 单 GPU 规格表",
+    "support": "支持单颗规格",
+    "month": "2025.10（文档版本）",
+    "date_detail": "2025-10 · 规格表页脚版本 4169750 Oct25"
   },
   "R": {
     "publisher": "NVIDIA",
-    "label": "Vera Rubin NVL72 规格"
+    "label": "Vera Rubin NVL72 规格",
+    "support": "支持单 GPU 稠密规格"
   },
   "MI": {
-    "month": "2026.07（产品发布）",
     "publisher": "AMD",
-    "label": "MI455X 产品规格"
+    "label": "MI455X 技术规格表",
+    "support": "支持单颗规格",
+    "month": "2026.07（文档版本）",
+    "date_detail": "2026-07 · 规格表页脚版本 LE-93204-00 07/26"
   },
   "I7": {
     "month": "2026.12（更新）",
@@ -189,11 +201,11 @@
   "8T": {
     "publisher": "JAX",
     "label": "TPU 硬件参考",
-    "support": "支持 BF16 规格"
+    "support": "支持 BF16 代理值"
   },
   "8I": {
     "publisher": "JAX",
     "label": "TPU 硬件参考",
-    "support": "支持 BF16 规格"
+    "support": "支持 BF16 代理值"
   }
 }

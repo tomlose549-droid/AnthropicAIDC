@@ -34,7 +34,7 @@ def tpu_framework_mw(year, mode="mid"):
 
 class H200Report:
     def __init__(self, path, stock, excerpts):
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
         self.specs = {s["id"]: s for s in data["specs"]}
         self.base = self.specs["H200"]["tflops"]
         assert self.base == 990
@@ -169,9 +169,9 @@ class H200Report:
         spec_table = [[s["name"],s["precision"],number(s["tflops"]),number(Decimal(s["tflops"])/self.base,3),
                        s["note"]+" "+link(s["title"],s["url"])] for s in self.specs.values()]
         section("h200-models","每颗芯片折合多少颗 H200 SXM",
-                '<p>单颗系数 = 每颗稠密矩阵峰值（TFLOPS）÷ 990。H200 SXM 取 1。等效量比较理论算力，实际吞吐还取决于内存、互联、软件和负载。悬停或点击色条可查看规格原文。</p>',
+                '<p>单颗系数 = 每颗稠密矩阵峰值（TFLOPS）÷ 990。H200 SXM 取 1。优先采用厂商同型号、同精度的单颗技术规格。等效量比较理论算力，实际吞吐还取决于内存、互联、软件和负载。悬停或点击色条可查看规格原文。</p>',
                 '<h3>主图 · 有 FP16 规格的型号</h3>',spec_chart("FP16","h200-factors","单颗 FP16 稠密折算系数"),
-                '<h3>情景图 · BF16 代理和推导系数</h3><p>以下暂按 BF16 与 FP16 等同折算。Trainium4 为厂商相对性能推导值。</p>',
+                '<h3>情景图 · BF16 代理和推导系数</h3><p>TPU7x 采用 Google Cloud 的 BF16 规格。TPU 8t、8i 暂用 JAX 硬件参考的 BF16 数值。Trainium4 使用 AWS 相对倍率推导。以下情景暂以 BF16 代理 FP16。</p>',
                 spec_chart("BF16","h200-proxy","单颗 BF16 代理折算系数"),
                 table(["型号","规格精度","TFLOPS/颗","H200 等效颗/颗","采用口径与规格出处"],spec_table),
                 f'<p>规格与批次映射复核于 {self.as_of}。'+link("查看研究底稿和原文摘录",source_url)+'</p>')

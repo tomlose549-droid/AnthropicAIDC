@@ -1,13 +1,3 @@
-# 原标题待核 · 5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf
+# NVIDIA · H200 Tensor Core GPU Datasheet
 
-- 信源 ID SRC-da0d5dea6cb8
-- 发布方 发布方待核
-- 日期 发布时间待核
-- 原文 <https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf>
-- 归档状态 出处与短摘
-- 盘点登记日期 2026-12-06
-- 项目使用 历史引用待核
-
-## 引用位置
-
-- 历史测算引用
+原信源编号 `SRC-da0d5dea6cb8` 已并入 [H200 规格归档记录](H200.md)。
