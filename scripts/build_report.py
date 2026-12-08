@@ -9,7 +9,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-from cluster_parameters import (WORKBOOK_NAME, chip_count, it_kw, load_aws_sensitivity, load_parameters,
+from cluster_parameters import (WORKBOOK_NAME, PARAMETER_SOURCE_IDS, chip_count, it_kw, load_aws_sensitivity, load_parameters,
                                 parameter_section, source_id, trainium_mix)
 from stock_report import DISPLAY_UNITS, YearEndStock, display_value, report_number, stock_number
 from h200_report import H200Report
@@ -56,7 +56,7 @@ for code, source in power_sources.items():
         continue
     extra_excerpts[key] = {"title": f'{source["发布方"]} · {code}', "url": source["原文 URL"],
                                      "passages": [{"text": "信源定位摘要 · " + source["可复核内容"]}]}
-h200 = H200Report(h200_path, stock, {**excerpts, **extra_excerpts}, power_parameters, aws_t2_share, aws_2026_it_mw)
+h200 = H200Report(h200_path, stock, {**excerpts, **extra_excerpts}, power_parameters, aws_t2_share, power_sources, aws_2026_it_mw)
 for key, ref in h200.refs.items():
     extra_excerpts[key] = {**ref, "passages":[{"text":ref["quote"]}]}
 excerpts = {**excerpts, **extra_excerpts}
@@ -184,7 +184,7 @@ def report(image_dir):
                    "https://tomlose549-droid.github.io/AnthropicAIDC/sources/index.html")
     local_workbook = "../" + quote(power_workbook.relative_to(ROOT).as_posix()) if image_dir == "figures" else ""
     section('cluster-parameters','芯片与集群功耗参数',
-            *parameter_section(power_chips, h200.specs, table, link, url(power_workbook), power_index, local_workbook))
+            *parameter_section(power_chips, h200.specs, power_sources, excerpts, table, link, url(power_workbook), power_index, local_workbook))
     aws_count, _ = trainium_mix(power_parameters, aws_2026_it_mw, t2_share=aws_t2_share)
     aws_counterfactual, _ = trainium_mix(power_parameters, aws_facility_mw, t2_share=aws_t2_share)
     section('aws-power-sensitivity','AWS 2026 年新增批次 · 整站功率折算',
@@ -280,6 +280,8 @@ for row in stock.rows:
     key = "/".join(row[column] for column in ("指标", "年末", "等级"))
     caption, primary, site = popup.stock_item(row)
     refs = row["信源ID"].split()
+    if row["指标"] == "芯片":
+        refs = [ref for ref in refs if ref not in PARAMETER_SOURCE_IDS and ref not in h200.specs]
     assert primary in refs and primary in popup.sources, (row["批次"], primary)
     groups.setdefault(key, []).append({
         "name": row["批次"], "value": float(display_value(row["指标"], row["采用值"])), "unit": DISPLAY_UNITS[row["指标"]],

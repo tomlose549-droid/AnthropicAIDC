@@ -9,7 +9,7 @@
   const subheading = document.getElementById("source-subheading");
   const body = panel.querySelector(".panel-body");
   const close = panel.querySelector(".close-panel");
-  const format = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 4});
+  const format = new Intl.NumberFormat("zh-CN", {minimumFractionDigits: 1, maximumFractionDigits: 1});
   const grades = {A: "直接核实", B: "较强依据", C: "有据测算", D: "情景推测"};
   let active = null;
   let pinned = false;
@@ -30,19 +30,19 @@
   function sourceArticle(id, batch, presentation) {
     const s = sources[id];
     const article = node("article");
-    const location = presentation?.location ?? [s.publisher, s.date, s.location].join(" · ");
+    const location = presentation?.location ?? s.displayLocation ?? [s.publisher, s.date, s.location].join(" · ");
     article.append(externalLink(s.title, s.url), node("small", location));
     for (const p of presentation?.passages ?? s.passages) {
       if (!p.batches || p.batches.includes(batch)) {
-        if (p.paragraph) {
-          const paragraphUrl = new URL(s.url);
-          paragraphUrl.hash = ":~:text=" + encodeURIComponent(p.text).replace(/-/g, "%2D");
+        if (p.paragraph || p.label) {
+          const paragraphUrl = new URL(p.url ?? s.url);
+          if (!p.url) paragraphUrl.hash = ":~:text=" + encodeURIComponent(p.text).replace(/-/g, "%2D");
           const label = node("p");
-          label.append(externalLink("官方公告·" + p.paragraph, paragraphUrl.href));
+          label.append(externalLink(p.label ?? "官方公告·" + p.paragraph, paragraphUrl.href));
           article.append(label);
         }
         const excerpt = node("blockquote", p.text);
-        excerpt.lang = "en";
+        excerpt.lang = p.lang ?? "en";
         article.append(excerpt);
       }
     }
@@ -63,7 +63,6 @@
     line.className = "popup-source";
     if (!announcement) line.append(source.month + " · " + source.publisher + " · ");
     line.append(externalLink(announcement ?? source.label, source.url));
-    if (source.support) line.append(" · " + source.support);
     return line;
   }
   function render(key) {
@@ -91,13 +90,14 @@
       detail.append(summary);
       const site = presentation?.site ?? (row.site && "园区 · " + row.site);
       if (site) detail.append(node("p", site));
-      detail.append(sourceArticle(primary, row.name, presentation), node("p", "研究采用 · " + row.reason));
+      detail.append(sourceArticle(primary, row.name, presentation));
       if (others.length) {
         const more = node("details");
         more.append(node("summary", "其他依据（" + others.length + "）"));
         for (const id of others) more.append(sourceArticle(id, row.name));
         detail.append(more);
       }
+      detail.append(node("p", "研究采用 · " + row.reason));
       body.append(detail);
     }
     body.scrollTop = 0;

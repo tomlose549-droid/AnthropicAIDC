@@ -10,6 +10,13 @@ from stock_report import report_number
 
 WORKBOOK_NAME = "芯片与集群功耗折算.xlsx"
 POWER_COLUMNS = {"low": "高功耗边界", "mid": "中档 IT kW/颗", "high": "低功耗边界"}
+PARAMETER_SOURCE_IDS = {
+    "H38", "TPU8IPOWER",
+    "PWR-EPOCH2", "PWR-SEMI2", "PWR-SEMI3", "PWR-T3W", "PWR-IRONPOD",
+    "PWR-TOALPHA", "PWR-TPUSPEC", "PWR-TPUW", "PWR-DGXH", "PWR-B200SPEC",
+    "PWR-B300SPEC", "PWR-GB200R", "PWR-GB300D", "PWR-RSTACK", "PWR-RD112",
+    "PWR-HELIOS", "PWR-MI355", "PWR-PUE",
+}
 
 
 def source_id(code):
@@ -84,20 +91,43 @@ def load_aws_sensitivity(path):
     return mw, share, pue
 
 
-def parameter_section(chips, project_specs, table, link, download_url, index_url, local_url=""):
+def parameter_evidence(chip, power_sources, excerpts, link, index_url):
+    articles = []
+    for code in chip["codes"]:
+        if code.startswith("规格 "):
+            continue
+        source = power_sources[code]
+        citation = excerpts.get(source_id(code), {})
+        title = citation.get("title", source["发布方"] + " · " + code)
+        address = citation.get("url", source["原文 URL"])
+        location = citation.get("displayLocation") or (
+            source["发布方"] + "（" + source["发布时间"] + "）")
+        summary = source["可复核内容"]
+        if citation.get("passages"):
+            summary = citation["passages"][0]["text"].removeprefix("信源定位摘要 · ")
+        articles.append(
+            '<article>' + link(title, address) + f'<small>{escape(location)}</small>'
+            f'<p>{escape(summary)}</p>' + link("信源资料索引", index_url + "#" + quote(source_id(code)))
+            + '</article>')
+    return "".join(articles)
+
+
+def parameter_section(chips, project_specs, power_sources, excerpts, table, link, download_url, index_url, local_url=""):
     def number(value, places):
         return "待核" if value is None else report_number(value, places)
 
     def references(chip):
         links = " · ".join(link(code, index_url + "#" + quote(source_id(code))) for code in chip["codes"])
         note = escape(chip["采用与限制"])
-        return f"<details><summary>查看依据</summary><p>{links}</p><p>{note}</p></details>"
+        articles = parameter_evidence(chip, power_sources, excerpts, link, index_url)
+        return f"<details><summary>查看依据</summary><p>{links}</p>{articles}<p>{note}</p></details>"
 
     def peak(chip):
         spec = project_specs.get(chip["ID"])
         value, precision = chip["稠密 TFLOPS/颗"], chip["项目精度"]
-        if spec is None or spec["tflops"] == value:
-            return f"{escape(precision)} {number(value, 1)}"
+        if spec is None or Decimal(str(spec["tflops"])) == Decimal(str(value)):
+            places = 2 if precision == "FP8÷2 估算" else 1
+            return f"{escape(precision)} {number(value, places)}"
         project_value = number(spec["tflops"], 2).rstrip("0").rstrip(".")
         return (f'{escape(spec["precision"])} {project_value}<br>'
                 f'<small>工作簿参考 {escape(precision)} {number(value, 1)}</small>')

@@ -2,8 +2,10 @@
   "AWS01": {
     "title": "Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute",
     "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+    "displayLocation": "Anthropic官方公告（2026-04-20）·第2段",
     "passages": [
       {
+        "paragraph": "第2段",
         "text": "we currently use over one million Trainium2 chips",
         "batches": [
           "Trainium2 基础批次"
@@ -22,10 +24,29 @@
     "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95",
     "date": "2026-12-03",
     "location": "PDF 第 95 页底部，附录 D 的 Anthropic 小节，Amazon Trainium 条目",
+    "displayLocation": "Center for Technology & Statecraft 发布的研究报告（2026-12-03）·PDF第95页",
     "indexedLabel": "报告网页版",
     "passages": [
       {
+        "label": "研究报告·第95页",
+        "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95",
         "text": "We estimate 900 MW total, split equally between the two chips.",
+        "batches": [
+          "新增 Trainium 混合批次"
+        ]
+      }
+    ]
+  },
+  "PWR-T3W": {
+    "title": "国金证券研报·第43页",
+    "url": "https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf#page=43",
+    "date": "2026-06-11",
+    "location": "PDF 第 43 页，AI 芯片功耗对比图",
+    "displayLocation": "国金证券发布的研究报告（2026-06-11）·PDF第43页",
+    "passages": [
+      {
+        "text": "信源定位摘要 · 研报第43页图表列示 Trainium3 单颗功耗约 700 W，项目采用为估计值。",
+        "lang": "zh-CN",
         "batches": [
           "新增 Trainium 混合批次"
         ]

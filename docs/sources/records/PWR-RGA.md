@@ -19,4 +19,5 @@
 ## 引用位置
 
 - 芯片与集群功耗折算
+- GitHub Pages 展示页
 - 芯片与集群功耗折算.xlsx · 信源表 RGA · 主页面「芯片与集群功耗参数」· Vera Rubin NVL72 单 GPU

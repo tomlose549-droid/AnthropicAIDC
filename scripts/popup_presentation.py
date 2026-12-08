@@ -51,6 +51,8 @@ class PopupPresentation:
             primary = "AWS03"
             if site:
                 site = "该年采用 Rainier 项目规模。"
+        if batch == "Trainium2 基础批次" and year == "2026" and row["指标"] == "芯片":
+            primary = "AWS01"
         if batch == "Barber Lake" and year == "2026":
             primary = "SR2_06"
         if batch == "TPU 容量扣除具名园区后的余额" and year == "2026":
@@ -60,5 +62,4 @@ class PopupPresentation:
     def source_line(self, key, link):
         source = self.sources[key]
         text = f'{source["month"]} · {source["publisher"]} · '
-        support = f' · {escape(source["support"])}' if source.get("support") else ""
-        return f'<span class="popup-source">{escape(text)}{link(source["label"], source["url"])}{support}</span>'
+        return f'<span class="popup-source">{escape(text)}{link(source["label"], source["url"])}</span>'

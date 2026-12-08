@@ -1175,6 +1175,7 @@
     "uses": [
       "H200 折算与远期试算",
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "芯片与集群功耗折算.xlsx · 信源表 G8 · 主页面「芯片与集群功耗参数」· TPU 8i、TPU 8t"
     ],
     "data": [
@@ -1753,6 +1754,55 @@
       "AWS 已用 Trainium2 与新增 Trainium2／3 · 整站归类是项目采用口径。具体园区 PUE、实际交付、逐园区分配及与基础百万颗的重叠待核。",
       "集群 IT 功率与芯片数量换算 · 参考设计与客户实际部署仍有差异。AWS 900 MW 已按项目整站假设换算，具体园区 PUE、批次重叠及交付待核。Trainium4 缺同口径集群功耗，MW 换算待核。Colossus 早期案例与客户专属容量的覆盖范围不同。"
     ],
+    "registered": "2026-12-07"
+  },
+  "https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf": {
+    "id": "PWR-T3W",
+    "title": "AIDC 行业中期策略：算力重塑电力边界，电源、液冷与现场能源共振升级",
+    "publisher": "国金证券",
+    "url": "https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf#page=43",
+    "dates": [
+      "2026-06",
+      "报告日期 2026-06-11"
+    ],
+    "locations": [
+      "PDF 第 43 页，AI 芯片功耗对比图",
+      "PDF 第 43 页，AI 芯片功耗对比图，二手引述 SemiAnalysis"
+    ],
+    "uses": [
+      "芯片与集群功耗折算",
+      "2026 年 · 新增 Trainium 混合批次 · 中档采用 723684 颗。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
+      "2026 年 · 新增 Trainium 混合批次 · 中档采用 789.474 IT MW。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
+      "2027 年 · 新增 Trainium 混合批次 · 中档采用 1466667 颗。沿用该年研究分期的 1,600.0 IT MW。Trainium2 按 800.0 IT MW ÷ 1.000 kW/颗，约 800,000 颗。Trainium3 按 800.0 IT MW ÷ 1.200 kW/颗，约 666,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
+      "2027 年 · 新增 Trainium 混合批次 · 中档采用 1600 IT MW。沿用该年研究分期的 1,600.0 IT MW。Trainium2 按 800.0 IT MW ÷ 1.000 kW/颗，约 800,000 颗。Trainium3 按 800.0 IT MW ÷ 1.200 kW/颗，约 666,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
+      "2028 年 · 新增 Trainium 混合批次 · 中档采用 2383333 颗。沿用该年研究分期的 2,600.0 IT MW。Trainium2 按 1,300.0 IT MW ÷ 1.000 kW/颗，约 1,300,000 颗。Trainium3 按 1,300.0 IT MW ÷ 1.200 kW/颗，约 1,083,333 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
+      "2028 年 · 新增 Trainium 混合批次 · 中档采用 2600 IT MW。沿用该年研究分期的 2,600.0 IT MW。Trainium2 按 1,300.0 IT MW ÷ 1.000 kW/颗，约 1,300,000 颗。Trainium3 按 1,300.0 IT MW ÷ 1.200 kW/颗，约 1,083,333 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
+      "2029 年 · 新增 Trainium 混合批次 · 中档采用 3300000 颗。沿用该年研究分期的 3,600.0 IT MW。Trainium2 按 1,800.0 IT MW ÷ 1.000 kW/颗，约 1,800,000 颗。Trainium3 按 1,800.0 IT MW ÷ 1.200 kW/颗，约 1,500,000 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
+      "2029 年 · 新增 Trainium 混合批次 · 中档采用 3600 IT MW。沿用该年研究分期的 3,600.0 IT MW。Trainium2 按 1,800.0 IT MW ÷ 1.000 kW/颗，约 1,800,000 颗。Trainium3 按 1,800.0 IT MW ÷ 1.200 kW/颗，约 1,500,000 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
+      "2030 年 · 新增 Trainium 混合批次 · 中档采用 4216667 颗。沿用该年研究分期的 4,600.0 IT MW。Trainium2 按 2,300.0 IT MW ÷ 1.000 kW/颗，约 2,300,000 颗。Trainium3 按 2,300.0 IT MW ÷ 1.200 kW/颗，约 1,916,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
+      "2030 年 · 新增 Trainium 混合批次 · 中档采用 4600 IT MW。沿用该年研究分期的 4,600.0 IT MW。Trainium2 按 2,300.0 IT MW ÷ 1.000 kW/颗，约 2,300,000 颗。Trainium3 按 2,300.0 IT MW ÷ 1.200 kW/颗，约 1,916,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
+      "GitHub Pages 展示页",
+      "芯片与集群功耗折算.xlsx · 信源表 T3W · 主页面「芯片与集群功耗参数」· Trainium3"
+    ],
+    "data": [
+      "二手资料中的 Trainium3 单颗约 700 W，保留估计标识。"
+    ],
+    "states": [
+      "已引用",
+      "已进入年度模型"
+    ],
+    "aliases": [
+      "PWR-T3W"
+    ],
+    "urls": [
+      "https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf#page=43"
+    ],
+    "quotes": [
+      "信源定位摘要 · 研报第43页图表列示 Trainium3 单颗功耗约 700 W，项目采用为估计值。"
+    ],
+    "archive": {},
+    "support": [],
+    "gaps": [],
     "registered": "2026-12-07"
   },
   "https://www.anthropic.com/news/anthropic-invests-50-billion-in-american-ai-infrastructure": {
@@ -2705,6 +2755,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "芯片与集群功耗折算.xlsx · 信源表 AWS2GA · 主页面「芯片与集群功耗参数」· Trainium2"
     ],
     "data": [
@@ -2739,6 +2790,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "历史测算引用",
       "芯片与集群功耗折算.xlsx · 信源表 AWS3GA · 主页面「芯片与集群功耗参数」· Trainium3"
     ],
@@ -2836,6 +2888,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "历史测算引用",
       "芯片与集群功耗折算.xlsx · 信源表 RAINIER · 主页面「芯片与集群功耗参数」· Trainium2"
     ],
@@ -2951,52 +3004,6 @@
     "gaps": [],
     "registered": "2026-12-07"
   },
-  "https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf": {
-    "id": "PWR-T3W",
-    "title": "AIDC 行业中期策略：算力重塑电力边界，电源、液冷与现场能源共振升级",
-    "publisher": "国金证券 / SemiAnalysis",
-    "url": "https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf#page=43",
-    "dates": [
-      "2026-06",
-      "报告日期 2026-06-11"
-    ],
-    "locations": [
-      "PDF 第 43 页，AI 芯片功耗对比图，二手引述 SemiAnalysis"
-    ],
-    "uses": [
-      "芯片与集群功耗折算",
-      "2026 年 · 新增 Trainium 混合批次 · 中档采用 723684 颗。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
-      "2026 年 · 新增 Trainium 混合批次 · 中档采用 789.474 IT MW。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
-      "2027 年 · 新增 Trainium 混合批次 · 中档采用 1466667 颗。沿用该年研究分期的 1,600.0 IT MW。Trainium2 按 800.0 IT MW ÷ 1.000 kW/颗，约 800,000 颗。Trainium3 按 800.0 IT MW ÷ 1.200 kW/颗，约 666,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
-      "2027 年 · 新增 Trainium 混合批次 · 中档采用 1600 IT MW。沿用该年研究分期的 1,600.0 IT MW。Trainium2 按 800.0 IT MW ÷ 1.000 kW/颗，约 800,000 颗。Trainium3 按 800.0 IT MW ÷ 1.200 kW/颗，约 666,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
-      "2028 年 · 新增 Trainium 混合批次 · 中档采用 2383333 颗。沿用该年研究分期的 2,600.0 IT MW。Trainium2 按 1,300.0 IT MW ÷ 1.000 kW/颗，约 1,300,000 颗。Trainium3 按 1,300.0 IT MW ÷ 1.200 kW/颗，约 1,083,333 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
-      "2028 年 · 新增 Trainium 混合批次 · 中档采用 2600 IT MW。沿用该年研究分期的 2,600.0 IT MW。Trainium2 按 1,300.0 IT MW ÷ 1.000 kW/颗，约 1,300,000 颗。Trainium3 按 1,300.0 IT MW ÷ 1.200 kW/颗，约 1,083,333 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
-      "2029 年 · 新增 Trainium 混合批次 · 中档采用 3300000 颗。沿用该年研究分期的 3,600.0 IT MW。Trainium2 按 1,800.0 IT MW ÷ 1.000 kW/颗，约 1,800,000 颗。Trainium3 按 1,800.0 IT MW ÷ 1.200 kW/颗，约 1,500,000 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
-      "2029 年 · 新增 Trainium 混合批次 · 中档采用 3600 IT MW。沿用该年研究分期的 3,600.0 IT MW。Trainium2 按 1,800.0 IT MW ÷ 1.000 kW/颗，约 1,800,000 颗。Trainium3 按 1,800.0 IT MW ÷ 1.200 kW/颗，约 1,500,000 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
-      "2030 年 · 新增 Trainium 混合批次 · 中档采用 4216667 颗。沿用该年研究分期的 4,600.0 IT MW。Trainium2 按 2,300.0 IT MW ÷ 1.000 kW/颗，约 2,300,000 颗。Trainium3 按 2,300.0 IT MW ÷ 1.200 kW/颗，约 1,916,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
-      "2030 年 · 新增 Trainium 混合批次 · 中档采用 4600 IT MW。沿用该年研究分期的 4,600.0 IT MW。Trainium2 按 2,300.0 IT MW ÷ 1.000 kW/颗，约 2,300,000 颗。Trainium3 按 2,300.0 IT MW ÷ 1.200 kW/颗，约 1,916,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
-      "GitHub Pages 展示页",
-      "芯片与集群功耗折算.xlsx · 信源表 T3W · 主页面「芯片与集群功耗参数」· Trainium3"
-    ],
-    "data": [
-      "二手资料中的 Trainium3 单颗约 700 W，保留估计标识。"
-    ],
-    "states": [
-      "已引用",
-      "已进入年度模型"
-    ],
-    "aliases": [
-      "PWR-T3W"
-    ],
-    "urls": [
-      "https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf#page=43"
-    ],
-    "quotes": [],
-    "archive": {},
-    "support": [],
-    "gaps": [],
-    "registered": "2026-12-07"
-  },
   "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference": {
     "id": "PWR-IRONPOD",
     "title": "Ironwood: The first Google TPU for the age of inference",
@@ -3056,6 +3063,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "芯片与集群功耗折算.xlsx · 信源表 GREL · 主页面「芯片与集群功耗参数」· TPU7x / Ironwood、TPU v5p、TPU v6e / Trillium"
     ],
     "data": [
@@ -3090,6 +3098,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "芯片与集群功耗折算.xlsx · 信源表 TPUSPEC · 主页面「芯片与集群功耗参数」· TPU7x / Ironwood、TPU v5p、TPU v6e / Trillium"
     ],
     "data": [
@@ -3124,6 +3133,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "芯片与集群功耗折算.xlsx · 信源表 TPUW · 主页面「芯片与集群功耗参数」· TPU7x / Ironwood、TPU v5p、TPU v6e / Trillium"
     ],
     "data": [
@@ -3158,6 +3168,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "历史测算引用",
       "芯片与集群功耗折算.xlsx · 信源表 H100 · 主页面「芯片与集群功耗参数」· H100 SXM"
     ],
@@ -3193,6 +3204,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "历史测算引用",
       "芯片与集群功耗折算.xlsx · 信源表 H200 · 主页面「芯片与集群功耗参数」· H200 SXM"
     ],
@@ -3228,6 +3240,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "芯片与集群功耗折算.xlsx · 信源表 H200AV · 主页面「芯片与集群功耗参数」· H200 SXM"
     ],
     "data": [
@@ -3262,6 +3275,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "历史测算引用",
       "芯片与集群功耗折算.xlsx · 信源表 DGXH · 主页面「芯片与集群功耗参数」· H100 SXM、H200 SXM"
     ],
@@ -3297,6 +3311,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "芯片与集群功耗折算.xlsx · 信源表 GB200R · 主页面「芯片与集群功耗参数」· GB200 NVL72 单 GPU"
     ],
     "data": [
@@ -3372,6 +3387,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "芯片与集群功耗折算.xlsx · 信源表 RGA · 主页面「芯片与集群功耗参数」· Vera Rubin NVL72 单 GPU"
     ],
     "data": [
@@ -3406,6 +3422,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "芯片与集群功耗折算.xlsx · 信源表 RAWS · 主页面「芯片与集群功耗参数」· Vera Rubin NVL72 单 GPU"
     ],
     "data": [
@@ -3526,6 +3543,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "历史测算引用",
       "H200 折算规格交叉核对",
       "芯片与集群功耗折算.xlsx · 信源表 AMDMI · 主页面「芯片与集群功耗参数」· Instinct MI455X / Helios"
@@ -3567,6 +3585,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "芯片与集群功耗折算.xlsx · 信源表 AMDQ3 · 主页面「芯片与集群功耗参数」· Instinct MI455X / Helios"
     ],
     "data": [
@@ -3641,6 +3660,7 @@
     ],
     "uses": [
       "芯片与集群功耗折算",
+      "GitHub Pages 展示页",
       "芯片与集群功耗折算.xlsx · 信源表 MI355 · 主页面「芯片与集群功耗参数」· Instinct MI355X"
     ],
     "data": [
@@ -3924,33 +3944,6 @@
     "gaps": [],
     "registered": "2026-12-06"
   },
-  "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E5%8E%9F%E6%96%87%E6%91%98%E5%BD%95/%E9%87%87%E7%94%A8%E6%89%B9%E6%AC%A1%E5%BC%95%E6%96%87.json": {
-    "id": "SRC-21f0e624706a",
-    "title": "采用批次引文.json",
-    "publisher": "本项目",
-    "url": "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E5%8E%9F%E6%96%87%E6%91%98%E5%BD%95/%E9%87%87%E7%94%A8%E6%89%B9%E6%AC%A1%E5%BC%95%E6%96%87.json",
-    "dates": [],
-    "locations": [],
-    "uses": [
-      "GitHub Pages 展示页"
-    ],
-    "data": [],
-    "states": [
-      "已引用"
-    ],
-    "aliases": [],
-    "urls": [
-      "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E5%8E%9F%E6%96%87%E6%91%98%E5%BD%95/%E9%87%87%E7%94%A8%E6%89%B9%E6%AC%A1%E5%BC%95%E6%96%87.json"
-    ],
-    "quotes": [],
-    "archive": {
-      "kind": "项目原件",
-      "path": "研究底稿/信源与采用依据/原文摘录/采用批次引文.json"
-    },
-    "support": [],
-    "gaps": [],
-    "registered": "2026-12-06"
-  },
   "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E8%8A%AF%E7%89%87%E4%B8%8E%E9%9B%86%E7%BE%A4%E5%8A%9F%E8%80%97%E6%8A%98%E7%AE%97.xlsx": {
     "id": "SRC-0e68cb3c1796",
     "title": "芯片与集群功耗折算.xlsx",
@@ -4000,6 +3993,33 @@
     "archive": {
       "kind": "项目原件",
       "path": "研究底稿/信源与采用依据/H200折算/规格与批次映射.json"
+    },
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-06"
+  },
+  "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E5%8E%9F%E6%96%87%E6%91%98%E5%BD%95/%E9%87%87%E7%94%A8%E6%89%B9%E6%AC%A1%E5%BC%95%E6%96%87.json": {
+    "id": "SRC-21f0e624706a",
+    "title": "采用批次引文.json",
+    "publisher": "本项目",
+    "url": "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E5%8E%9F%E6%96%87%E6%91%98%E5%BD%95/%E9%87%87%E7%94%A8%E6%89%B9%E6%AC%A1%E5%BC%95%E6%96%87.json",
+    "dates": [],
+    "locations": [],
+    "uses": [
+      "GitHub Pages 展示页"
+    ],
+    "data": [],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [],
+    "urls": [
+      "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E5%8E%9F%E6%96%87%E6%91%98%E5%BD%95/%E9%87%87%E7%94%A8%E6%89%B9%E6%AC%A1%E5%BC%95%E6%96%87.json"
+    ],
+    "quotes": [],
+    "archive": {
+      "kind": "项目原件",
+      "path": "研究底稿/信源与采用依据/原文摘录/采用批次引文.json"
     },
     "support": [],
     "gaps": [],

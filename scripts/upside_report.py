@@ -54,8 +54,8 @@ def upside_section(h200, section, link, image_dir, source_url, popup):
                    [h200.refs["AVGO8I"], h200.refs["TPU8IPOWER"], h200.specs["8I"]]),
     }
     templates = "".join(
-        f'<template id="upside-proof-{key}">{popup.source_line(primary,link)}<p>{escape(note)}</p>' +
-        "".join(h200.article(source, link) for source in sources) + "</template>"
+        f'<template id="upside-proof-{key}">{popup.source_line(primary,link)}' +
+        "".join(h200.article(source, link) for source in sources) + f"<p>{escape(note)}</p></template>"
         for key, (primary, note, sources) in notes.items()
     )
     controls = f"""

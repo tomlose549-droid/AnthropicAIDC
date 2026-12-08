@@ -5,7 +5,7 @@ from html import escape
 import json
 from math import ceil
 
-from cluster_parameters import chip_count, it_kw, trainium_mix
+from cluster_parameters import chip_count, it_kw, parameter_evidence, trainium_mix
 from stock_report import GRADES, report_number as number, stock_number
 
 
@@ -30,7 +30,7 @@ def tpu_framework_mw(year, mode="mid"):
 
 
 class H200Report:
-    def __init__(self, path, stock, excerpts, power_parameters, aws_t2_share, aws_2026_it_mw):
+    def __init__(self, path, stock, excerpts, power_parameters, aws_t2_share, power_sources, aws_2026_it_mw):
         data = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
         self.specs = {s["id"]: s for s in data["specs"]}
         self.base = self.specs["H200"]["tflops"]
@@ -41,6 +41,7 @@ class H200Report:
         self.rules = {r["batch"]: r for r in data["rules"]}
         self.stock = stock
         self.power_parameters = power_parameters
+        self.power_sources = power_sources
         self.excerpts = excerpts
         self.rows = defaultdict(list)
         power_budgets = {(r["年末"], r["批次"]): Decimal(r["采用值"])
@@ -109,12 +110,12 @@ class H200Report:
         parts = []
         if include_heading:
             parts.append(f'<h4>{escape(row["批次"])} · 中档实物 {stock_number("芯片",rule["counts"]["mid"])} 万颗 · {row["等级"]} 级</h4>')
-        parts.append(f'<p>{escape(rule["note"])}</p>')
+        analysis = [f'<p>{escape(rule["note"])}</p>']
         for mode in ("low", "mid", "high"):
             count = stock_number("芯片",rule["counts"][mode])
             model = self.mix_text(rule[mode])
-            parts.append(f'<p>{MODES[mode]} · {model} · {count} 万颗 → {number(values[mode],2)} 万颗 H200 等效</p>')
-        parts.append(f'<p>年末数量依据 · {escape(row["采用与去重理由"])}</p>')
+            analysis.append(f'<p>{MODES[mode]} · {model} · {count} 万颗 → {number(values[mode])} 万颗 H200 等效</p>')
+        analysis.append(f'<p>年末数量依据 · {escape(row["采用与去重理由"])}</p>')
         for id_ in dict.fromkeys([*row["信源ID"].split(), *rule["refs"]]):
             if id_ in self.refs:
                 parts.append(self.article(self.refs[id_], link))
@@ -124,9 +125,9 @@ class H200Report:
                 parts.append(self.article({**source, "quote": passage["text"]}, link))
         for id_ in dict.fromkeys([*weights(rule["low"]), *weights(rule["mid"]), *weights(rule["high"]), "H200"]):
             s = self.specs[id_]
-            parts.append(f'<p>{s["name"]} · {s["precision"]} {s["tflops"]:,} TFLOPS/颗。{s["note"]}</p>')
+            analysis.append(f'<p>{s["name"]} · {s["precision"]} {s["tflops"]:,} TFLOPS/颗。{s["note"]}</p>')
             parts.append(self.article(s, link))
-        return ''.join(parts)
+        return ''.join(parts + analysis)
 
     def render(self, section, table, link, img, image_dir, source_url, popup):
         live = image_dir == "figures"
@@ -166,8 +167,12 @@ class H200Report:
                            label(x0+width+9,y+15,number(rate,3))]
                 targets.append((x0,y,width,19,f'{s["name"]} · {number(rate,3)} 颗 H200 等效',
                                 popup.source_line(s["id"],link) +
-                                f'<p>{s["precision"]} · {s["tflops"]:,} ÷ 990。{s["note"]}</p>'+self.article(s,link)
-                                + (self.article(self.specs["H200"],link) if s["id"]!="H200" else "")))
+                                self.article(s,link)
+                                + (self.article(self.specs["H200"],link) if s["id"]!="H200" else "")
+                                + '<h4>功耗与工程折算依据</h4>'
+                                + parameter_evidence(self.power_parameters[s["id"]], self.power_sources,
+                                                     self.excerpts, link, "sources/index.html")
+                                + f'<p>{s["precision"]} · {s["tflops"]:,} ÷ 990。{s["note"]}</p>'))
             baseline = x0+scale
             shapes += [f'<path d="M{baseline},24 V{height-9}" stroke="#465b67" stroke-dasharray="3 4"/>',
                        label(baseline+5,16,"H200 SXM = 1")]
@@ -189,7 +194,7 @@ class H200Report:
             row, _, values = record
             name, primary, site = popup.stock_item(row)
             return (f'<details class="popup-entry"><summary><span class="popup-lines">'
-                    f'<span class="popup-name">{escape(name)} · {number(values[mode],2)} 万颗 H200 等效</span>'
+                    f'<span class="popup-name">{escape(name)} · {number(values[mode])} 万颗 H200 等效</span>'
                     + popup.source_line(primary,link) + f'</span></summary><p>园区 · {escape(site)}</p>'
                     + self.batch_evidence(record,link,include_heading=False) + '</details>')
 
@@ -215,7 +220,7 @@ class H200Report:
                     shapes.append(rect(x-24,y,48,h,GRADES[g][1]))
                     selected = [entry for entry in self.rows[year] if entry[2][mode] is not None and
                                 (entry[0]["等级"] if entry[1]["strict"] else "D")==g]
-                    targets.append((x-24,y,48,h,f"{year} 年 · {title} · {g} · {number(val,2)} 万颗 H200 等效",
+                    targets.append((x-24,y,48,h,f"{year} 年 · {title} · {g} · {number(val)} 万颗 H200 等效",
                                     ''.join(popup_batch(entry,mode) for entry in selected)))
                 shapes += [label(x,y-7,number(sum(vals.values())),"middle"),label(x,bottom+25,year,"middle")]
             return chart(filename,title,900,326,shapes,targets)

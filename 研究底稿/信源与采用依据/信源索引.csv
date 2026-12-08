@@ -82,7 +82,7 @@ PWR-SPEC-R,项目登记的厂商资料,项目口径,规格 R,峰值类型与精�
 PWR-SPEC-T2,项目登记的厂商资料,项目口径,规格 T2,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://awsdocs-neuron.readthedocs-hosted.com/en/v2.33.0/about-neuron/arch/neuron-hardware/trainium2.html
 PWR-SPEC-T3,项目登记的厂商资料,项目口径,规格 T3,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://awsdocs-neuron.readthedocs-hosted.com/en/v2.28.1/about-neuron/arch/neuron-hardware/trainium3.html
 PWR-SPEC-T4,项目登记的厂商资料,项目口径,规格 T4,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://aws.amazon.com/ai/machine-learning/trainium/
-PWR-T3W,国金证券 / SemiAnalysis,2026-06,T3W,二手资料中的 Trainium3 单颗约 700 W，保留估计标识。,https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf#page=43
+PWR-T3W,国金证券,2026-06,AIDC 行业中期策略：算力重塑电力边界，电源、液冷与现场能源共振升级,PDF 第 43 页，AI 芯片功耗对比图,https://pdf.dfcfw.com/pdf/H3_AP202606141823549279_1.pdf#page=43
 PWR-TOALPHA,ToAlpha,2026-10,TOALPHA,8i 估计 1.3 kW/颗，机架系数 1.45–1.8 倍。,https://toalpha.tw/reports/toalpha-ai-asic-unbundling-20261016-en.pdf#page=5
 PWR-TPUSPEC,Google Cloud,访问于 2026-12-07,TPUSPEC,TPU7x、v6e、v5p 的 BF16 峰值。,https://docs.cloud.google.com/docs/compute-area/tpus
 PWR-TPUW,Stanford CS149 课程材料,2025,TPUW,TPU v5p / v6e / v7p 的单芯片功耗参考估值 537 / 383 / 959 W。厂商未公布 TDP。,https://gfxcourses.stanford.edu/cs149/fall25content/media/proghardware/11_SpecializedHardwareProgramming.pdf#page=24

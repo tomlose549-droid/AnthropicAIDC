@@ -8,15 +8,11 @@
       "caption": "AWS 新增{quantity} · Trainium2／3",
       "announcement": "Anthropic（2026.04）发布的官方公告",
       "site": "具体AIDC园区未披露",
-      "location": "Anthropic官方公告（2026-04-20）·首段·第2段·末段",
+      "location": "Anthropic官方公告（2026-04-20）·首段·末段",
       "passages": [
         {
           "paragraph": "首段",
           "text": "nearly 1GW total of Trainium2 and Trainium3"
-        },
-        {
-          "paragraph": "第2段",
-          "text": "we currently use over one million Trainium2 chips"
         },
         {
           "paragraph": "末段",

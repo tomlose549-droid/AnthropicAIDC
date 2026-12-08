@@ -18,11 +18,8 @@ def report_number(value, places=1):
     return f"{rounded:,.{places}f}"
 
 
-def stock_number(metric, raw, places=None):
-    if places is not None:
-        return report_number(display_value(metric, raw), places)
-    value = format(display_value(metric, raw), ",f")
-    return value.rstrip("0").rstrip(".") if "." in value else value
+def stock_number(metric, raw, places=1):
+    return report_number(display_value(metric, raw), places)
 
 class YearEndStock:
     def __init__(self, rows, sources):
