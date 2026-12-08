@@ -47,7 +47,7 @@ PWR-AWSDEC,Amazon,2026-12-01,AWSDEC,Claude 用逾 100 万颗 Trainium2。Trainiu
 PWR-B200SPEC,NVIDIA,2024-03 发布,B200SPEC,"GB200 NVL72 版每颗 GPU 的可配置 TDP 上限为 1,200 W。",https://dam-cdn.nvd.orangelogic.com/AssetLink/y441155802qub41q118b2852i557jem5.pdf#page=8
 PWR-B300SPEC,NVIDIA,2025-03 发布,B300SPEC,"GB300 NVL72 版每颗 GPU 的可配置 TDP 上限为 1,400 W。",https://dam-cdn.nvd.orangelogic.com/AssetLink/1k0p832eq8r5ca0u5383ie5o4tp3bst1.pdf#page=5
 PWR-COL,SpaceX / SEC,2026,COL,Colossus 约 10 万 H100 / 130 MW。Colossus II 首批约 11 万 GB200 / 210 MW。,https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm#:~:text=130%20megawatts%20of%20compute%20power
-PWR-CTSC,Center for Technology & Statecraft,2026-12,A US-China Net Assessment in AI Compute,Anthropic 小节的 Amazon Trainium 条目,https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total
+PWR-CTSC,Center for Technology & Statecraft,2026-12-03,A US-China Net Assessment in AI Compute,PDF 第 95 页底部，附录 D 的 Anthropic 小节，Amazon Trainium 条目,https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total
 PWR-DGXH,NVIDIA,访问于 2026-12-07,DGXH,同系列 H100/H200 DGX，8 GPU，最大系统 10.2 kW，含机内存储和网卡。,https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html
 PWR-EPOCH2,Epoch AI,访问于 2026-12-07,EPOCH2,Trainium2 估约 871 W IT/颗。AWS 未披露官方系统功耗。,https://epoch.ai/data/ai-chip-users-documentation/methodology#:~:text=871%20IT%20Watts
 PWR-G8,Google,2026-04-22,G8,发布 8t 和 8i，分别面向训练和推理。可用与交付日期独立。,https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/

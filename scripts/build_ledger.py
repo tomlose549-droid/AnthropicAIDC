@@ -38,8 +38,10 @@ for key, ref in mapping["refs"].items():
 for code, ref in power_sources.items():
     sources[source_id(code)] = (ref["发布方"], ref["发布时间"], code, ref["可复核内容"], ref["原文 URL"])
 ctsc = power_sources["CTSC"]
-sources[source_id("CTSC")] = (ctsc["发布方"], "2026-12", "A US-China Net Assessment in AI Compute",
-                              "Anthropic 小节的 Amazon Trainium 条目", ctsc["原文 URL"])
+ctsc_id = source_id("CTSC")
+ctsc_citation = json.loads((OUT / "原文摘录/采用批次引文.json").read_text(encoding="utf-8"))[ctsc_id]
+sources[ctsc_id] = (ctsc["发布方"], ctsc_citation["date"], ctsc_citation["title"],
+                    ctsc_citation["location"], ctsc["原文 URL"])
 
 def add(y, metric, route, batch, value, grade, refs, decision):
     if metric == "芯片":

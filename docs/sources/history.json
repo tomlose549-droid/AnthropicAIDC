@@ -1703,12 +1703,11 @@
     "publisher": "Center for Technology & Statecraft",
     "url": "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total",
     "dates": [
-      "2026-12",
-      "报告发布 2026-12"
+      "2026-12-03",
+      "2026-12"
     ],
     "locations": [
-      "Anthropic 小节的 Amazon Trainium 条目",
-      "客户算力估算的 Anthropic 小节，Amazon Trainium 条目"
+      "PDF 第 95 页底部，附录 D 的 Anthropic 小节，Amazon Trainium 条目"
     ],
     "uses": [
       "芯片与集群功耗折算",
@@ -1736,7 +1735,8 @@
       "PWR-CTSC"
     ],
     "urls": [
-      "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total"
+      "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total",
+      "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95"
     ],
     "quotes": [
       "We estimate 900 MW total, split equally between the two chips.",
@@ -3991,30 +3991,6 @@
       "kind": "项目原件",
       "path": "研究底稿/信源与采用依据/H200折算/规格与批次映射.json"
     },
-    "support": [],
-    "gaps": [],
-    "registered": "2026-12-06"
-  },
-  "https://www.se.com/us/en/work/solutions/ai-factory/reference-designs": {
-    "id": "SRC-32702c40a578",
-    "title": "AI Factory Reference Designs · Reference Design 121",
-    "publisher": "",
-    "url": "https://www.se.com/us/en/work/solutions/ai-factory/reference-designs/",
-    "dates": [],
-    "locations": [],
-    "uses": [
-      "GitHub Pages 展示页"
-    ],
-    "data": [],
-    "states": [
-      "已引用"
-    ],
-    "aliases": [],
-    "urls": [
-      "https://www.se.com/us/en/work/solutions/ai-factory/reference-designs/"
-    ],
-    "quotes": [],
-    "archive": {},
     "support": [],
     "gaps": [],
     "registered": "2026-12-06"
@@ -7631,6 +7607,30 @@
     "quotes": [
       "approximately 2.5 PFLOPS of dense BF16/FP16 Tensor Core compute"
     ],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-06"
+  },
+  "https://www.se.com/us/en/work/solutions/ai-factory/reference-designs": {
+    "id": "SRC-32702c40a578",
+    "title": "AI Factory Reference Designs · Reference Design 121",
+    "publisher": "",
+    "url": "https://www.se.com/us/en/work/solutions/ai-factory/reference-designs/",
+    "dates": [],
+    "locations": [],
+    "uses": [
+      "GitHub Pages 展示页"
+    ],
+    "data": [],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [],
+    "urls": [
+      "https://www.se.com/us/en/work/solutions/ai-factory/reference-designs/"
+    ],
+    "quotes": [],
     "archive": {},
     "support": [],
     "gaps": [],
