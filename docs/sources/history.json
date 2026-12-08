@@ -2629,16 +2629,13 @@
     "title": "JAX · TPU Hardware Reference",
     "publisher": "JAX",
     "url": "https://docs.jax.dev/en/latest/pallas/tpu/hardware.html",
-    "dates": [
-      "项目口径"
-    ],
+    "dates": [],
     "locations": [
       "JAX 硬件规格表 8T 行的 FP8 Peak 列；精确值见 tpu_info.py 的 TPU_8T 分支",
       "JAX 硬件规格表 8I 行的 FP8 Peak 和 TensorCores/Chip 列；精确值见 tpu_info.py 的 TPU_8I 分支"
     ],
     "uses": [
       "H200 折算与远期试算",
-      "芯片与集群功耗折算",
       "GitHub Pages 展示页",
       "历史测算引用",
       "芯片与集群功耗折算.xlsx · 信源表 规格 8I · 主页面「芯片与集群功耗参数」· TPU 8i",
@@ -2649,7 +2646,6 @@
       "TPU 8t · 项目采用 2,988.45 TFLOPS/颗 · FP8÷2 估算",
       "JAX 单颗 FP8 峰值为 8,808 TFLOPS（每核 4,404 × 2 核），情景按其一半取 4,404。JAX 源码的单颗 BF16 参考值为 1,101 TFLOPS。",
       "TPU 8i · 项目采用 4,404 TFLOPS/颗 · FP8÷2 估算",
-      "峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。",
       "TPU 8i，项目采用 4,404 TFLOPS/颗（FP8÷2 估算）。",
       "TPU 8t，项目采用 2,988.45 TFLOPS/颗（FP8÷2 估算）。"
     ],
@@ -2688,19 +2684,27 @@
     "title": "TPU 8t FP8 规格源码",
     "publisher": "JAX",
     "url": "https://github.com/jax-ml/jax/blob/main/jax/_src/tpu_info.py#L530-L549",
-    "dates": [],
+    "dates": [
+      "项目口径"
+    ],
     "locations": [],
     "uses": [
       "浮框主来源，关联 8T",
+      "芯片与集群功耗折算",
       "GitHub Pages 展示页"
     ],
     "data": [
-      "原始会议或公告入口。数字与摘录参见关联信源条目。"
+      "原始会议或公告入口。数字与摘录参见关联信源条目。",
+      "单颗 FP8 8,808 TFLOPS，项目取一半作情景折算。单颗 BF16 参考值 1,101 TFLOPS。",
+      "单颗 FP8 5,976.9 TFLOPS，项目取一半作情景折算。单颗 BF16 参考值 996.1 TFLOPS。"
     ],
     "states": [
       "已引用"
     ],
-    "aliases": [],
+    "aliases": [
+      "PWR-SPEC-8I",
+      "PWR-SPEC-8T"
+    ],
     "urls": [
       "https://github.com/jax-ml/jax/blob/main/jax/_src/tpu_info.py#L530-L549",
       "https://github.com/jax-ml/jax/blob/main/jax/_src/tpu_info.py#L507-L523"

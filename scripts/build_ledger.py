@@ -44,6 +44,10 @@ ctsc_citation = json.loads((OUT / "原文摘录/采用批次引文.json").read_t
 sources[ctsc_id] = (ctsc["发布方"], ctsc_citation["date"], ctsc_citation["title"],
                     ctsc_citation["location"], ctsc["原文 URL"])
 
+# 保留已核定的报告发布方、完整标题和页码，避免重建时退回工作簿简称。
+sources["PWR-T3W"] = ("国金证券", "2026-06", "AIDC 行业中期策略：算力重塑电力边界，电源、液冷与现场能源共振升级",
+                       "PDF 第 43 页，AI 芯片功耗对比图", power_sources["T3W"]["原文 URL"])
+
 def add(y, metric, route, batch, value, grade, refs, decision):
     if metric == "芯片":
         rule = rules[batch]

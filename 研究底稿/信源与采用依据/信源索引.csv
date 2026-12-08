@@ -70,8 +70,8 @@ PWR-RSTACK,Supermicro,2026-11,RSTACK,Vera Rubin NVL72 运行功率 220 kW／72 G
 PWR-RUBIN,NVIDIA,2026,RUBIN,Rubin NVL72 的峰值和 72 GPU 机架。TDP 采购配置待核。,https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/
 PWR-SEMI2,SemiAnalysis,2024-12,SEMI2,Trainium2 约 500 W/颗，分析了不同组网配置的功耗差异。,https://newsletter.semianalysis.com/p/amazons-ai-self-sufficiency-trainium2-architecture-networking
 PWR-SEMI3,SemiAnalysis,2025-12,SEMI3,Trn3 两种机架设计的单颗分摊系统功耗相近。公开正文未给出完整预算。,https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential?open=false
-PWR-SPEC-8I,项目登记的厂商资料,项目口径,规格 8I,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://docs.jax.dev/en/latest/pallas/tpu/hardware.html
-PWR-SPEC-8T,项目登记的厂商资料,项目口径,规格 8T,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://docs.jax.dev/en/latest/pallas/tpu/hardware.html
+PWR-SPEC-8I,JAX,项目口径,规格 8I,"单颗 FP8 8,808 TFLOPS，项目取一半作情景折算。单颗 BF16 参考值 1,101 TFLOPS。",https://github.com/jax-ml/jax/blob/main/jax/_src/tpu_info.py#L507-L523
+PWR-SPEC-8T,JAX,项目口径,规格 8T,"单颗 FP8 5,976.9 TFLOPS，项目取一半作情景折算。单颗 BF16 参考值 996.1 TFLOPS。",https://github.com/jax-ml/jax/blob/main/jax/_src/tpu_info.py#L530-L549
 PWR-SPEC-GB200,项目登记的厂商资料,项目口径,规格 GB200,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://dam-cdn.nvd.orangelogic.com/AssetLink/y441155802qub41q118b2852i557jem5.pdf#page=8
 PWR-SPEC-GB300,项目登记的厂商资料,项目口径,规格 GB300,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://dam-cdn.nvd.orangelogic.com/AssetLink/1k0p832eq8r5ca0u5383ie5o4tp3bst1.pdf#page=5
 PWR-SPEC-H100,项目登记的厂商资料,项目口径,规格 H100,峰值类型与精度见芯片功耗参数页。Trainium4 的数值是底稿代理。,https://dam-cdn.nvd.orangelogic.com/AssetLink/705n6ur546g0uk43w0117r17n8042d73.pdf#page=20

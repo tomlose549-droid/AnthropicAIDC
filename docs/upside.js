@@ -34,11 +34,11 @@
       data.googleRates[controls.namedItem("googleMode").value],
     ];
     const included = [annual.included[replacing ? "replace" : "aws"], annual.included.space, annual.included.google];
-    if (replacing) inputs[0].max = annual.awsPool + included[0];
+    if (replacing) inputs[0].max = annual.awsT3Pool + included[0];
     else inputs[0].removeAttribute("max");
     const units = ["万颗", "万颗", "IT GW"];
     const bounds = [
-      replacing ? "混合批次中档共 " + format.format(annual.awsPool) + " 万颗，替换量须与三代实际分配相符。" : "填入中档以外独立获得的四代数量。",
+      replacing ? "中档估计的 Trainium3 共 " + format.format(annual.awsT3Pool) + " 万颗，为本年替换上限。" : "填入中档以外独立获得的四代数量。",
       annual.spaceEarly ? "中档已包含早期合同 " + format.format(annual.spaceEarly) + " 万颗，填写其外的扩约量。" : "本年中档未预设早期合同续用。",
       "按首个 5 GW 之外的项目计算。每 IT GW 的效率范围为 " + rateFormat.format(data.googleRates.low) + "–" + rateFormat.format(data.googleRates.high) + " 万颗等效。",
     ];

@@ -18,11 +18,13 @@ def upside_section(h200, section, link, image_dir, source_url, popup):
         if year < 2027:
             continue
         batches = {r["批次"]: rule["counts"]["mid"] / 10000 for r, rule, _ in h200.rows[year]}
+        aws_rule = next(rule for row, rule, _ in h200.rows[year] if row["批次"] == "新增 Trainium 混合批次")
+        t3_count = Decimal(aws_rule["counts"]["mid"]) * weights(aws_rule["mid"]).get("T3", Decimal(0))
         included = {"replace": 0, "aws": 0, "space": 0, "google": 0}
         included.update(h200.upside_already_included.get(str(year), {}))
         years[year] = {
             "base": float(sum(h200.summary(year, "mid")[0].values())),
-            "awsPool": batches["新增 Trainium 混合批次"],
+            "awsT3Pool": float(t3_count / 10000),
             "spaceEarly": batches.get("Colossus 1+2 早期合约", 0),
             "included": included,
         }
