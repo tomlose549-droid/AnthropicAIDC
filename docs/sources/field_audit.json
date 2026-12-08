@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-08",
   "topics": [
     {
       "name": "AWS 架构文档日期",
@@ -15,13 +15,14 @@
     },
     {
       "name": "AWS 已用 Trainium2 与新增 Trainium2／3",
-      "finding": "Amazon 12 月更新指出 Claude 在超过 100 万颗 Trainium2 上运行。4 月客户公告把接近 1 GW 描述为两代混合扩容计划。",
-      "gap": "项目以第三方估计的 900 MW 暂按集群 IT 功率折算，中档约 82.5 万颗。实际交付、逐园区分配及与基础百万颗的重叠待核。",
+      "finding": "Amazon 12 月更新指出 Claude 在超过 100 万颗 Trainium2 上运行。4 月客户公告把接近 1 GW 描述为两代混合扩容计划。 项目将 CTSC 估计的 900 MW 按整站功率处理，以 AWS 2025 年平均 PUE 1.14 折为约 789.5 IT MW 和 72.4 万颗。",
+      "gap": "整站归类是项目采用口径。具体园区 PUE、实际交付、逐园区分配及与基础百万颗的重叠待核。",
       "trigger": "客户或 AWS 按期披露两代分别可用的颗数或 IT MW，并明确与基础百万颗是否重叠。",
       "sources": [
         "AWS01",
         "AWSDEC",
-        "PWR-CTSC"
+        "PWR-CTSC",
+        "PWR-PUE"
       ]
     },
     {
@@ -88,8 +89,8 @@
     },
     {
       "name": "Nscale Monarch／Vera Rubin",
-      "finding": "Nscale 合同附件明确列出 Vera Rubin NVL72，每套 72 GPU。招股书确认 Monarch 四个客户批次按验收开始提供服务。",
-      "gap": "订单交付表对站点、系统数、GPU 总数、容量和预期交付日期作了遮盖。年度中档仍使用项目分期估计。",
+      "finding": "Nscale 合同附件明确列出 Vera Rubin NVL72，每套 72 GPU。招股书确认 Monarch 四个客户批次按验收开始提供服务。 Aker 财报演示第 7 页将 Anthropic 合同约 460 MW 明列为 IT load。",
+      "gap": "订单交付表遮盖了系统数、GPU 总数和交付时间。2028 年 230 IT MW 为项目分期假设，未见逐批验收披露。",
       "trigger": "等待可公开引用的逐批验收记录或客户分项公告。",
       "sources": [
         "NSCALEORDER",
@@ -159,8 +160,8 @@
     {
       "name": "集群 IT 功率与芯片数量换算",
       "finding": "复用 10 万及 30 万颗功耗工作簿的集群 IT 参数，重算 AWS、Google、Azure、Helios、Monarch 及远期 TPU 试算。既披露的实物数量和同口径容量分别沿用。Helios 按 72 GPU 整架向下取整。",
-      "gap": "参考设计与客户实际部署仍有差异。900 MW 的 AWS 第三方估计缺客户功率边界、去重与交付证据。Trainium4 缺同口径集群功耗，MW 换算待核。Colossus 早期案例与客户专属容量的覆盖范围不同。",
-      "trigger": "取得客户设备配置、验收容量及实际系统功率后更新对应分期。仅当来源明确系整站功率时应用合适的 PUE。",
+      "gap": "参考设计与客户实际部署仍有差异。AWS 900 MW 已按项目整站假设换算，具体园区 PUE、批次重叠及交付待核。Trainium4 缺同口径集群功耗，MW 换算待核。Colossus 早期案例与客户专属容量的覆盖范围不同。",
+      "trigger": "核对客户设备配置、验收容量及实际系统功率。证据未区分 IT 与整站时，先记录项目采用的功率边界，待确认后再应用对应 PUE。",
       "sources": [
         "PWR-EPOCH2",
         "PWR-CTSC",
@@ -178,6 +179,32 @@
         "PWR-CTSC",
         "PWR-AWSDEC",
         "PWR-COL"
+      ]
+    },
+    {
+      "name": "其他项目的 IT 与整站功率边界",
+      "finding": "Monarch 的 460 MW 明列 IT load。Google Ironwood 与 TPU 8i、Azure 云合同、AMD Helios 首批及 Colossus 1 的 MW 继续按现有模型假设列示。",
+      "gap": "博通只给 Ironwood 约 1 GW 和 TPU 8i 目标 5 GW 的部署规模，未拆设施损耗及各园区边界。Azure 公告给最高 1 GW 计算容量，200／600／1,000 MW 及 IT 口径为项目假设。AMD 公告给首个 1 GW 的部署启动计划，500／1,000 MW 分期为项目假设。Colossus 1 公告给超过 300 MW，现行 340 IT MW 的具体边界待核。",
+      "trigger": "优先确认 Google 1 GW 与 5 GW 各自视为 IT 或整站功率，再确认 Azure、Helios 是否按同一类项目情景处理。Colossus 1 容量单独确认，保持早期两园区披露颗数的独立口径。已披露 IT 负载的场地直接使用 IT 边界。",
+      "sources": [
+        "AVGOQ3",
+        "AVGO8I",
+        "PWR-IRONPOD",
+        "H05",
+        "PWR-GB300D",
+        "H01",
+        "PWR-HELIOS",
+        "H04",
+        "PWR-COL",
+        "H07",
+        "NSCALEORDER"
+      ],
+      "gap_sources": [
+        "AVGOQ3",
+        "AVGO8I",
+        "H05",
+        "H01",
+        "H04"
       ]
     }
   ]

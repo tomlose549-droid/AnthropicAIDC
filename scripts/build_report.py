@@ -47,7 +47,8 @@ h200_path = EVIDENCE / "H200折算" / "规格与批次映射.json"
 power_workbook = EVIDENCE / WORKBOOK_NAME
 power_chips, power_sources = load_parameters(power_workbook)
 power_parameters = {chip["ID"]: chip for chip in power_chips}
-aws_sensitivity_mw, aws_t2_share, aws_sensitivity_pue = load_aws_sensitivity(power_workbook)
+aws_facility_mw, aws_t2_share, aws_pue = load_aws_sensitivity(power_workbook)
+aws_2026_it_mw = aws_facility_mw / aws_pue
 extra_excerpts = {}
 for code, source in power_sources.items():
     key = source_id(code)
@@ -55,7 +56,7 @@ for code, source in power_sources.items():
         continue
     extra_excerpts[key] = {"title": f'{source["发布方"]} · {code}', "url": source["原文 URL"],
                                      "passages": [{"text": "信源定位摘要 · " + source["可复核内容"]}]}
-h200 = H200Report(h200_path, stock, {**excerpts, **extra_excerpts}, power_parameters, aws_t2_share)
+h200 = H200Report(h200_path, stock, {**excerpts, **extra_excerpts}, power_parameters, aws_t2_share, aws_2026_it_mw)
 for key, ref in h200.refs.items():
     extra_excerpts[key] = {**ref, "passages":[{"text":ref["quote"]}]}
 excerpts = {**excerpts, **extra_excerpts}
@@ -182,16 +183,15 @@ def report(image_dir):
     local_workbook = "../" + quote(power_workbook.relative_to(ROOT).as_posix()) if image_dir == "figures" else ""
     section('cluster-parameters','芯片与集群功耗参数',
             *parameter_section(power_chips, h200.specs, table, link, url(power_workbook), power_index, local_workbook))
-    aws_it_count, _ = trainium_mix(power_parameters, aws_sensitivity_mw, t2_share=aws_t2_share)
-    aws_facility_count, _ = trainium_mix(power_parameters, aws_sensitivity_mw / aws_sensitivity_pue, t2_share=aws_t2_share)
-    section('aws-power-sensitivity','AWS 2026 年新增批次 · 功率边界试算',
-            '<p>年度中档采用 CTSC 的 900 MW 第三方估计，暂视为集群 IT 功率。若它属于整站功率，则按下表的 PUE 敏感性另算。客户可用份额及与基础批次的去重待核。</p>',
+    aws_count, _ = trainium_mix(power_parameters, aws_2026_it_mw, t2_share=aws_t2_share)
+    aws_counterfactual, _ = trainium_mix(power_parameters, aws_facility_mw, t2_share=aws_t2_share)
+    section('aws-power-sensitivity','AWS 2026 年新增批次 · 整站功率折算',
+            '<p>项目年度中档将 CTSC 的 900 MW 估计按整站功率处理。PUE 1.14 取 AWS 2025 年公布的平均值，具体站点的 PUE 和客户份额仍待核。</p>',
             table(["输入", "用于折算的 IT MW", "估算芯片（万颗）"], [
-                [f"{report_number(aws_sensitivity_mw)} MW 视为 IT 功率", report_number(aws_sensitivity_mw),
-                 stock_number("芯片", aws_it_count, places=1)],
-                [f"{report_number(aws_sensitivity_mw)} MW 视为整站功率，PUE {aws_sensitivity_pue}",
-                 report_number(aws_sensitivity_mw / aws_sensitivity_pue),
-                 stock_number("芯片", aws_facility_count, places=1)],
+                [f"中档采用 · {report_number(aws_facility_mw)} MW 整站功率，PUE {aws_pue}",
+                 report_number(aws_2026_it_mw), stock_number("芯片", aws_count, places=1)],
+                [f"口径对照 · {report_number(aws_facility_mw)} MW 视为 IT 功率",
+                 report_number(aws_facility_mw), stock_number("芯片", aws_counterfactual, places=1)],
             ]),
             '<p>'+link("第三方功率估计", power_sources["CTSC"]["原文 URL"])+' · '+
             link("AWS PUE 参照", power_sources["PUE"]["原文 URL"])+'</p>')

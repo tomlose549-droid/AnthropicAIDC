@@ -30,7 +30,7 @@ def tpu_framework_mw(year, mode="mid"):
 
 
 class H200Report:
-    def __init__(self, path, stock, excerpts, power_parameters, aws_t2_share):
+    def __init__(self, path, stock, excerpts, power_parameters, aws_t2_share, aws_2026_it_mw):
         data = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
         self.specs = {s["id"]: s for s in data["specs"]}
         self.base = self.specs["H200"]["tflops"]
@@ -64,6 +64,9 @@ class H200Report:
                 rule["counts"]["high"] = chip_count(mw, it_kw(power_parameters, "R"))
             elif r["批次"] == "新增 Trainium 混合批次":
                 mw = power_budgets[r["年末"], r["批次"]]
+                if year == 2026:
+                    assert mw == round(aws_2026_it_mw, 3)
+                    mw = aws_2026_it_mw
                 for mode in ("low", "mid", "high"):
                     rule["counts"][mode], rule[mode] = trainium_mix(power_parameters, mw, mode, aws_t2_share)
                 assert rule["counts"]["mid"] == physical

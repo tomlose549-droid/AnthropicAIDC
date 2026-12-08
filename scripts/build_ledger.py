@@ -13,7 +13,8 @@ OUT = BASE.parent / "信源与采用依据"
 OUT.mkdir(exist_ok=True)
 power_chips, power_sources = load_parameters(OUT / WORKBOOK_NAME)
 parameters = {chip["ID"]: chip for chip in power_chips}
-aws_2026_mw, aws_t2_share, _ = load_aws_sensitivity(OUT / WORKBOOK_NAME)
+aws_facility_mw, aws_t2_share, aws_pue = load_aws_sensitivity(OUT / WORKBOOK_NAME)
+aws_2026_it_mw = aws_facility_mw / aws_pue
 a, b = [load_workbook(next(BASE.glob(g)), read_only=True, data_only=True)
         for g in ("*v3_1.xlsx", "*v3.xlsx")]
 sources = {}
@@ -72,18 +73,22 @@ for y in years:
          +f"按每颗分摊 {t2_kw:.3f} kW 集群 IT 负载估算，覆盖 Rainier。")
     if y==2025:
         continue
-    aws_mw = aws_2026_mw if y == 2026 else [1600, 2600, 3600, 4600][y-2027]
+    aws_mw = aws_2026_it_mw if y == 2026 else [1600, 2600, 3600, 4600][y-2027]
     aws_count, _ = trainium_mix(parameters, aws_mw, t2_share=aws_t2_share)
     aws_refs = "AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W"
     t3_kw = it_kw(parameters, "T3")
     t2_mw = aws_mw * aws_t2_share
     t3_mw = aws_mw - t2_mw
+    if y == 2026:
+        aws_refs += " PWR-PUE"
+        boundary = f"项目将 CTSC 的 {aws_facility_mw:,.1f} MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE {aws_pue}，得 {aws_mw:,.1f} IT MW。"
+    else:
+        boundary = f"沿用该年研究分期的 {aws_mw:,.1f} IT MW。"
     aws_note = (
-        f"按 {aws_mw:,.0f} IT MW 折算。Trainium2 按 {t2_mw:,.0f} MW ÷ {t2_kw:.3f} kW/颗，约 {chip_count(t2_mw, t2_kw):,} 颗。"
-        f"Trainium3 按 {t3_mw:,.0f} MW ÷ {t3_kw:.3f} kW/颗，约 {chip_count(t3_mw, t3_kw):,} 颗。"
-        + ("CTSC 第三方功率估计暂视为集群 IT 功率。" if y == 2026 else "沿用该年研究分期容量。")
-        +
-        "实际交付、客户归属和与基础百万颗的重叠待核。"
+        boundary
+        + f"Trainium2 按 {t2_mw:,.1f} IT MW ÷ {t2_kw:.3f} kW/颗，约 {chip_count(t2_mw, t2_kw):,} 颗。"
+        + f"Trainium3 按 {t3_mw:,.1f} IT MW ÷ {t3_kw:.3f} kW/颗，约 {chip_count(t3_mw, t3_kw):,} 颗。"
+        + "实际交付、客户归属和与基础百万颗的重叠待核。"
     )
     both("AWS", "新增 Trainium 混合批次", aws_count, aws_mw, "D", "D", aws_refs, aws_note)
     ironwood_kw = it_kw(parameters, "I7")
