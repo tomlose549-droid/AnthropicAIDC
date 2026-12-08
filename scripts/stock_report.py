@@ -43,23 +43,34 @@ class YearEndStock:
     def split(self, metric, year):
         return [self.values[metric, year, grade] for grade in GRADES]
 
-    def chart(self, metric, path, image_module, draw_module, text):
-        image=image_module.new("RGB",(1480,650),"white")
+    def chart(self, metric, path, image_module, draw_module, text, include_legend=True):
+        compact = metric == "芯片"
+        chart_top = 144 if include_legend else 90
+        height = chart_top + 450 if compact else 650
+        image=image_module.new("RGB",(1480,height),"white")
         self.segments[metric] = []
         draw=draw_module.Draw(image)
         unit = DISPLAY_UNITS[metric]
-        title = "图例" if metric == "芯片" else f"年末可用{metric} · 按采用值的证据等级"
-        text(draw,(54,51),title,38)
-        for n,(g,(label,color)) in enumerate(GRADES.items()):
-            x=57+n*330
-            draw.rectangle((x,98,x+22,120),fill=color)
-            text(draw,(x+35,110),f"{g}  {label}",23)
+        if compact and include_legend:
+            text(draw,(140,42),"图例",20,color="#667b85")
+            x = 216
+            for grade,(label,color) in GRADES.items():
+                draw.rectangle((x,35,x+14,49),fill=color)
+                caption = f"{grade} {label}"
+                text(draw,(x+24,42),caption,20,color="#445b66")
+                x += 192
+        elif not compact:
+            text(draw,(54,51),f"年末可用{metric} · 按采用值的证据等级",38)
+            for n,(g,(label,color)) in enumerate(GRADES.items()):
+                x=57+n*330
+                draw.rectangle((x,98,x+22,120),fill=color)
+                text(draw,(x+35,110),f"{g}  {label}",23)
         totals=[float(display_value(metric,sum(self.split(metric,y)))) for y in self.years]
         step=250 if metric=="芯片" else 4000
         ceiling=ceil(max(totals)/step)*step
-        left,right,top,bottom=140,1420,200,535
+        left,right,top,bottom=140,1420,chart_top if compact else 200,chart_top+335 if compact else 535
         def ypos(v):return bottom-(bottom-top)*v/ceiling
-        text(draw,(54,160),unit,22)
+        text(draw,(54,top-40),unit,22)
         for tick in range(0,ceiling+1,step):
             y=ypos(tick)
             draw.line((left,y,right,y),fill="#d3dfe3",width=2)
@@ -78,7 +89,7 @@ class YearEndStock:
             label=stock_number(metric,sum(self.split(metric,year)),places=1)
             text(draw,(x,ypos(total)-9),label,21,anchor="mb")
             text(draw,(x,bottom+33),year,22,anchor="mm")
-        text(draw,(54,611),"柱顶为已纳入批次的综合估计。图下可核对批次和信源。",21)
+        text(draw,(54,bottom+76),"柱顶为已纳入批次的综合估计。图下可核对批次和信源。",21)
         image.save(path)
 
     def section(self, metric, figure, table, link):

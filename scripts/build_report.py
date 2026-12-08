@@ -11,7 +11,7 @@ from urllib.parse import quote
 
 from cluster_parameters import (WORKBOOK_NAME, PARAMETER_SOURCE_IDS, chip_count, it_kw, load_aws_sensitivity, load_parameters,
                                 parameter_section, source_id, trainium_mix)
-from stock_report import DISPLAY_UNITS, YearEndStock, display_value, report_number, stock_number
+from stock_report import DISPLAY_UNITS, GRADES, YearEndStock, display_value, report_number, stock_number
 from h200_report import H200Report
 from popup_presentation import PopupPresentation
 from source_library import Library
@@ -79,6 +79,7 @@ def text(draw, xy, value, size=24, color=INK, anchor="lm"):
 
 for metric, filename in [("芯片","chips.png"),("容量","capacity.png")]:
     stock.chart(metric, IMG/filename, Image, ImageDraw, text)
+stock.chart("芯片", IMG/"chips-plot.png", Image, ImageDraw, text, include_legend=False)
 
 # 事实图按证据对象排列。客户、设施与框架的范围不同，不绘制可相加的柱高。
 def evidence_plot(filename, title, rows):
@@ -159,6 +160,13 @@ def report(image_dir):
         metric = {"chips.png":"芯片", "capacity.png":"容量"}.get(filename)
         if image_dir != 'figures' or not metric:
             return img
+        legend = ""
+        if metric == "芯片":
+            img = f'<img src="{image_dir}/chips-plot.png" alt="{esc(alt)}" width="100%">'
+            items = "".join(
+                f'<span class="chip-legend-item"><span class="chip-legend-swatch" style="background:{color}" aria-hidden="true"></span>{esc(grade)} {esc(label)}</span>'
+                for grade,(label,color) in GRADES.items())
+            legend = '<div class="chip-legend" aria-label="证据等级图例"><span class="chip-legend-label">图例</span>' + items + '</div>'
         buttons = []
         for year,grade,val,x,y,w,h in stock.segments[metric]:
             unit = DISPLAY_UNITS[metric]
@@ -168,7 +176,7 @@ def report(image_dir):
         hint = "" if metric == "芯片" else (
             '<p class="chart-hint">悬停查看原文，点击色段或表中分级数值可固定浮框。'
             + link("仓库原文摘录",url(excerpt_path)) + '</p>')
-        return hint + '<div class="stock-chart">'+img+''.join(buttons)+'</div>'
+        return hint + legend + '<div class="stock-chart">'+img+''.join(buttons)+'</div>'
     def section(id,title,*blocks):
         sections.append('<section id="'+id+'">\n<h2>'+title+'</h2>\n'+'\n'.join(blocks)+'\n</section>')
     section('observed','年末可用存量 · 中档',
@@ -261,6 +269,11 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}
 .cluster-table-scroll details[open]{min-width:14em}
 .cluster-table-scroll details p{font-size:.87rem;overflow-wrap:anywhere}
 
+.chip-legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding:12px 4.05% 0 9.46%;margin:0;font-size:14px;line-height:1.5;color:#445b66}
+.chip-legend-label{font-size:13px;color:#667b85}
+.chip-legend-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chip-legend-swatch{width:11px;height:11px;flex:none}
+@media(max-width:650px){.chip-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;padding:12px 4% 8px;font-size:13px}.chip-legend-label{grid-column:1/-1}}
 @media(max-width:650px){table{display:block;overflow-x:auto}th,td{min-width:76px;padding:8px}nav a{font-size:.94rem}.cluster-table-scroll table{display:table}}
 """
 title="Anthropic 年末算力测算"
