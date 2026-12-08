@@ -199,6 +199,8 @@ def report(image_dir):
     upside_section(h200,section,link,image_dir,url(h200_path),popup)
     section('capacity','年末园区与云端可用容量 · 中档（IT MW）',
         '<p>Google 既有 Ironwood 框架按约 1,000 IT MW 计。新增 8i 框架按 2027 年 2,500 IT MW、2028 年起 5,000 IT MW 计。相应的芯片估算采用分摊集群 IT 功率。</p>',
+        '<p>Google 两个 TPU 框架、Azure、AMD Helios 和 Colossus 1 沿用项目确认的 IT 功率建模口径。Monarch 合同约 460 MW 有公开 IT 负载依据，2028 年先计 230 IT MW 为项目分期。'+
+        link("查看功率口径核查","sources/index.html#field-audit")+'</p>',
         '<p>具名场址优先列示。为防止场地与设备合同重叠，六个可能承载框架设备的园区全额冲减未映射 TPU 容量，再计余额。这是最大重叠假设，各站的实际芯片归属仍待核实。AWS、Azure NVIDIA、SpaceX、Nscale 及 AMD 首批分别按所列客户批次估计。功率边界或排期依赖假设的行已降级。</p>',
         *stock.section("容量",figure,table,link))
     section('allocation','Google TPU 与 SpaceX 的交付核查',

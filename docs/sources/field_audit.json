@@ -182,10 +182,10 @@
       ]
     },
     {
-      "name": "其他项目的 IT 与整站功率边界",
-      "finding": "Monarch 的 460 MW 明列 IT load。Google Ironwood 与 TPU 8i、Azure 云合同、AMD Helios 首批及 Colossus 1 的 MW 继续按现有模型假设列示。",
-      "gap": "博通只给 Ironwood 约 1 GW 和 TPU 8i 目标 5 GW 的部署规模，未拆设施损耗及各园区边界。Azure 公告给最高 1 GW 计算容量，200／600／1,000 MW 及 IT 口径为项目假设。AMD 公告给首个 1 GW 的部署启动计划，500／1,000 MW 分期为项目假设。Colossus 1 公告给超过 300 MW，现行 340 IT MW 的具体边界待核。",
-      "trigger": "优先确认 Google 1 GW 与 5 GW 各自视为 IT 或整站功率，再确认 Azure、Helios 是否按同一类项目情景处理。Colossus 1 容量单独确认，保持早期两园区披露颗数的独立口径。已披露 IT 负载的场地直接使用 IT 边界。",
+      "name": "其他项目已确认的 IT 功率建模口径",
+      "finding": "2026-12-08 项目确认继续按 IT 功率测算 Ironwood 约 1 GW、TPU 8i 首个 5 GW、Azure 200／600／1,000 MW、Helios 首批 500／1,000 MW 及 Colossus 1 的 340 MW。Monarch 合同 460 MW 有公开 IT load 依据，2028 年 230 IT MW 沿用项目分期。",
+      "gap": "Google、Azure、Helios 和 Colossus 1 的 IT 边界为研究采用口径。公开资料中的项目功率边界、逐年客户验收 MW 及站点分配仍待核实。",
+      "trigger": "取得客户或业主披露的同批次关键 IT MW、整站功率或验收记录后，核对边界与日期。若取得整站功率，按对应站点的适用 PUE 折算。",
       "sources": [
         "AVGOQ3",
         "AVGO8I",
