@@ -46,7 +46,7 @@
         article.append(excerpt);
       }
     }
-    if (s.indexedUrl !== s.url) article.append(externalLink("底稿收录的完整文件", s.indexedUrl));
+    if (s.indexedUrl !== s.url) article.append(externalLink(s.indexedLabel ?? "底稿收录的完整文件", s.indexedUrl));
     return article;
   }
   function linkArchive(article) {

@@ -19,8 +19,10 @@
   },
   "PWR-CTSC": {
     "title": "A US-China Net Assessment in AI Compute",
-    "url": "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total",
-    "location": "Anthropic 小节的 Amazon Trainium 条目",
+    "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95",
+    "date": "2026-12-03",
+    "location": "PDF 第 95 页底部，附录 D 的 Anthropic 小节，Amazon Trainium 条目",
+    "indexedLabel": "报告网页版",
     "passages": [
       {
         "text": "We estimate 900 MW total, split equally between the two chips.",

@@ -193,7 +193,7 @@ def report(image_dir):
                 [f"口径对照 · {report_number(aws_facility_mw)} MW 视为 IT 功率",
                  report_number(aws_facility_mw), stock_number("芯片", aws_counterfactual, places=1)],
             ]),
-            '<p>'+link("第三方功率估计", power_sources["CTSC"]["原文 URL"])+' · '+
+            '<p>'+link("CTSC 报告（PDF 第 95 页）", excerpts["PWR-CTSC"]["url"])+' · '+
             link("AWS PUE 参照", power_sources["PUE"]["原文 URL"])+'</p>')
     h200.render(section,table,link,IMG,image_dir,url(h200_path),popup)
     upside_section(h200,section,link,image_dir,url(h200_path),popup)

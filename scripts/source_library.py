@@ -210,6 +210,8 @@ class Library:
     def build(self, report):
         self.evidence_sources()
         self.claim_sources()
+        alternate_urls = {url: row["url"] for row in self.records.values() for url in row["urls"]
+                          if canonical(url) not in self.records}
         parser = ReportLinks()
         parser.feed(report)
         for url, title in parser.links:
@@ -221,7 +223,7 @@ class Library:
                                    use="GitHub Pages 展示页", state="已引用")
                     row["archive"] = {"kind": "项目原件", "path": relative}
                     continue
-            self.add(url, title=title, use="GitHub Pages 展示页", state="已引用")
+            self.add(alternate_urls.get(url, url), title=title, use="GitHub Pages 展示页", state="已引用")
         for rel in ("05_展示原型/第五步校核记录.md", "06_年度实绩/第六步校核意见.md",
                     "05_展示原型/dist/index.html"):
             for url in URLS.findall((self.base / rel).read_text(encoding="utf-8")):

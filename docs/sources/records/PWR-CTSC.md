@@ -2,7 +2,7 @@
 
 - 信源 ID PWR-CTSC
 - 发布方 Center for Technology & Statecraft
-- 日期 2026-12 · 报告发布 2026-12
+- 日期 2026-12-03 · 2026-12
 - 原文 <https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-07
@@ -19,8 +19,7 @@
 
 ## 原文与底稿定位
 
-- Anthropic 小节的 Amazon Trainium 条目
-- 客户算力估算的 Anthropic 小节，Amazon Trainium 条目
+- PDF 第 95 页底部，附录 D 的 Anthropic 小节，Amazon Trainium 条目
 
 ## 引用位置
 
@@ -37,6 +36,10 @@
 - 2030 年 · 新增 Trainium 混合批次 · 中档采用 4600 IT MW。沿用该年研究分期的 4,600.0 IT MW。Trainium2 按 2,300.0 IT MW ÷ 1.000 kW/颗，约 2,300,000 颗。Trainium3 按 2,300.0 IT MW ÷ 1.200 kW/颗，约 1,916,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。
 - GitHub Pages 展示页
 - 芯片与集群功耗折算.xlsx · 信源表 CTSC
+
+## 其他入口
+
+- <https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95>
 
 ## 引用短摘
 
