@@ -51,7 +51,8 @@ class YearEndStock:
         self.segments[metric] = []
         draw=draw_module.Draw(image)
         unit = DISPLAY_UNITS[metric]
-        text(draw,(54,51),f"年末可用{metric} · 按采用值的证据等级",38)
+        title = "图例" if metric == "芯片" else f"年末可用{metric} · 按采用值的证据等级"
+        text(draw,(54,51),title,38)
         for n,(g,(label,color)) in enumerate(GRADES.items()):
             x=57+n*330
             draw.rectangle((x,98,x+22,120),fill=color)

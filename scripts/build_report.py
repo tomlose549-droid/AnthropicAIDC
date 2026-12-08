@@ -165,8 +165,10 @@ def report(image_dir):
             label = f"{year} 年{metric} · {grade} 类 · {stock_number(metric,val)} {unit}，查看证据"
             pos = f"left:{x:.6%};top:{y:.6%};width:{w:.6%};height:{h:.6%}"
             buttons.append(f'<button class="segment" type="button" data-group="{metric}/{year}/{grade}" style="{pos}" aria-label="{esc(label)}" aria-haspopup="dialog" aria-expanded="false" aria-controls="source-panel"></button>')
-        return ('<p class="chart-hint">悬停查看原文，点击色段或表中分级数值可固定浮框。'+link("仓库原文摘录",url(excerpt_path))+'</p>'
-                + '<div class="stock-chart">'+img+''.join(buttons)+'</div>')
+        hint = "" if metric == "芯片" else (
+            '<p class="chart-hint">悬停查看原文，点击色段或表中分级数值可固定浮框。'
+            + link("仓库原文摘录",url(excerpt_path)) + '</p>')
+        return hint + '<div class="stock-chart">'+img+''.join(buttons)+'</div>'
     def section(id,title,*blocks):
         sections.append('<section id="'+id+'">\n<h2>'+title+'</h2>\n'+'\n'.join(blocks)+'\n</section>')
     section('observed','年末可用存量 · 中档',
