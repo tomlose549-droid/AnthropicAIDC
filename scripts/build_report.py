@@ -296,10 +296,27 @@ for row in stock.rows:
     if row["指标"] == "芯片":
         refs = [ref for ref in refs if ref not in PARAMETER_SOURCE_IDS and ref not in h200.specs]
     assert primary in refs and primary in popup.sources, (row["批次"], primary)
-    groups.setdefault(key, []).append({
+    entry = {
         "name": row["批次"], "value": float(display_value(row["指标"], row["采用值"])), "unit": DISPLAY_UNITS[row["指标"]],
         "caption": caption, "site": site, "reason": row["采用与去重理由"],
-        "sources": [primary, *[key for key in refs if key != primary]]})
+        "sources": [primary, *[key for key in refs if key != primary]]}
+    if (row["指标"], row["年末"], row["批次"]) == ("芯片", "2026", "新增 Trainium 混合批次"):
+        t2_mw = aws_2026_it_mw * aws_t2_share
+        t3_mw = aws_2026_it_mw - t2_mw
+        t2_kw, t3_kw = (it_kw(power_parameters, model) for model in ("T2", "T3"))
+        t2_count, t3_count = chip_count(t2_mw, t2_kw), chip_count(t3_mw, t3_kw)
+        split = (f"Trainium2/Trainium3各{report_number(aws_t2_share * 100, 0)}%功率"
+                 if aws_t2_share == 1 - aws_t2_share else
+                 f"Trainium2 {report_number(aws_t2_share * 100)}%、Trainium3 {report_number((1 - aws_t2_share) * 100)}%功率")
+        entry["analysis"] = {
+            "summary": f"总功率{report_number(aws_facility_mw)}MW，按{split}分配，"
+                       f"折算Trainium2约{stock_number('芯片', t2_count)}万颗，"
+                       f"折算Trainium3约{stock_number('芯片', t3_count)}万颗，合计{stock_number('芯片', row['采用值'])}万颗。",
+            "formula": f"将Center for Technology & Statecraft研究报告的 {report_number(aws_facility_mw)} MW 估计按整站功率处理，"
+                       f"除以 AWS 2025 年平均 PUE {aws_pue}，得 {report_number(aws_2026_it_mw)} IT MW。"
+                       f"Trainium2 按 {report_number(t2_mw)} IT MW ÷ {report_number(t2_kw, 3)} kW/颗，约 {t2_count:,} 颗。"
+                       f"Trainium3 按 {report_number(t3_mw)} IT MW ÷ {report_number(t3_kw, 3)} kW/颗，约 {t3_count:,} 颗。"}
+    groups.setdefault(key, []).append(entry)
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,
                       "archiveLinks": archive_links},
                      ensure_ascii=False).replace("<", "\\u003c")

@@ -103,7 +103,14 @@
         for (const id of others) more.append(sourceArticle(id, row.name));
         detail.append(more);
       }
-      detail.append(node("p", "研究采用 · " + row.reason));
+      if (row.analysis) {
+        detail.append(node("p", row.analysis.summary));
+        const formula = node("details");
+        formula.append(node("summary", "折算公式"), node("p", row.analysis.formula));
+        detail.append(formula);
+      } else {
+        detail.append(node("p", "研究采用 · " + row.reason));
+      }
       body.append(detail);
     }
     body.scrollTop = 0;
