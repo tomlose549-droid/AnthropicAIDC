@@ -3,9 +3,11 @@ from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 from math import ceil
+from chip_chart_style import CHIP_PALETTE, paint_chip_segment
 
 GRADES = {"A": ("直接核实", "#234979"), "B": ("较强依据", "#168577"),
           "C": ("有据测算", "#e4ae3a"), "D": ("情景推测", "#8266a8")}
+CHIP_GRADES = {grade: (label, CHIP_PALETTE[grade]) for grade, (label, _) in GRADES.items()}
 
 DISPLAY_UNITS = {"芯片": "万颗", "容量": "IT MW"}
 
@@ -45,6 +47,7 @@ class YearEndStock:
 
     def chart(self, metric, path, image_module, draw_module, text, include_legend=True):
         compact = metric == "芯片"
+        chart_grades = CHIP_GRADES if compact else GRADES
         chart_top = 144 if include_legend else 90
         height = chart_top + 450 if compact else 650
         image=image_module.new("RGB",(1480,height),"white")
@@ -54,8 +57,8 @@ class YearEndStock:
         if compact and include_legend:
             text(draw,(140,42),"图例",20,color="#667b85")
             x = 216
-            for grade,(label,color) in GRADES.items():
-                draw.rectangle((x,35,x+14,49),fill=color)
+            for grade,(label,color) in chart_grades.items():
+                paint_chip_segment(image, (x,35,x+14,49), color)
                 caption = f"{grade} {label}"
                 text(draw,(x+24,42),caption,20,color="#445b66")
                 x += 192
@@ -78,10 +81,14 @@ class YearEndStock:
         for i,year in enumerate(self.years):
             x=left+(i+.5)*(right-left)/len(self.years)
             total=0
-            for val,(grade,(_,color)) in zip(self.split(metric,year),GRADES.items()):
+            for val,(grade,(_,color)) in zip(self.split(metric,year),chart_grades.items()):
                 if val:
                     upper=total+float(display_value(metric,val))
-                    draw.rectangle((x-44,ypos(upper),x+44,ypos(total)),fill=color)
+                    box = (x-44,ypos(upper),x+44,ypos(total))
+                    if compact:
+                        paint_chip_segment(image, box, color)
+                    else:
+                        draw.rectangle(box,fill=color)
                     self.segments[metric].append((year, grade, val,
                         (x-44)/image.width, ypos(upper)/image.height,
                         88/image.width, (ypos(total)-ypos(upper))/image.height))

@@ -12,7 +12,7 @@ from urllib.parse import quote
 
 from cluster_parameters import (WORKBOOK_NAME, PARAMETER_SOURCE_IDS, chip_count, it_kw, load_aws_sensitivity, load_parameters,
                                 parameter_section, source_id, trainium_mix)
-from stock_report import DISPLAY_UNITS, GRADES, YearEndStock, display_value, report_number, stock_number
+from stock_report import CHIP_GRADES, DISPLAY_UNITS, GRADES, YearEndStock, display_value, report_number, stock_number
 from h200_report import H200Report
 from popup_presentation import PopupPresentation
 from source_library import Library
@@ -166,7 +166,7 @@ def report(image_dir):
             img = f'<img src="{image_dir}/chips-plot.png" alt="{esc(alt)}" width="100%">'
             items = "".join(
                 f'<span class="chip-legend-item"><span class="chip-legend-swatch" style="background:{color}" aria-hidden="true"></span>{esc(grade)} {esc(label)}</span>'
-                for grade,(label,color) in GRADES.items())
+                for grade,(label,color) in CHIP_GRADES.items())
             legend = '<div class="chip-legend" aria-label="证据等级图例"><span class="chip-legend-label">图例</span>' + items + '</div>'
         buttons = []
         for year,grade,val,x,y,w,h in stock.segments[metric]:
@@ -273,7 +273,7 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}
 .chip-legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding:12px 4.05% 0 9.46%;margin:0;font-size:14px;line-height:1.5;color:#445b66}
 .chip-legend-label{font-size:13px;color:#667b85}
 .chip-legend-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.chip-legend-swatch{width:11px;height:11px;flex:none}
+.chip-legend-swatch{width:11px;height:11px;flex:none;border-radius:2px}
 @media(max-width:650px){.chip-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;padding:12px 4% 8px;font-size:13px}.chip-legend-label{grid-column:1/-1}}
 @media(max-width:650px){table{display:block;overflow-x:auto}th,td{min-width:76px;padding:8px}nav a{font-size:.94rem}.cluster-table-scroll table{display:table}}
 """
