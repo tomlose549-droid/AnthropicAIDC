@@ -468,9 +468,12 @@
     "title": "Epoch AI · AI chip owners documentation – Methodology",
     "publisher": "Epoch AI",
     "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
-    "dates": [],
+    "dates": [
+      "访问于2026-12-10"
+    ],
     "locations": [
-      "Epoch AI · AI chip owners documentation – Methodology"
+      "Epoch AI · AI chip owners documentation – Methodology",
+      "脚注18，1 GW按数据中心IT功率处理的研究假设"
     ],
     "uses": [
       "H200 折算与远期试算",
@@ -493,14 +496,17 @@
       "已引用"
     ],
     "aliases": [
-      "EPOCHGW"
+      "EPOCHGW",
+      "EPOCHIT"
     ],
     "urls": [
       "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
       "https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=approximately%201%2C700%20watts%20of%20IT%20power%20per%20chip",
-      "https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=Calculated%20as%20960%20watts"
+      "https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=Calculated%20as%20960%20watts",
+      "https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=assuming%20that%20the%20%E2%80%9C1%20GW%E2%80%9D%20measures%20data%20center%20IT%20power%20rather%20than%20chip%20power%20or%20facility%20power"
     ],
     "quotes": [
+      "assuming that the “1 GW” measures data center IT power rather than chip power or facility power.",
       "roughly 600,000 TPUv7 chips, assuming approximately 1,700 watts of IT power per chip"
     ],
     "archive": {},

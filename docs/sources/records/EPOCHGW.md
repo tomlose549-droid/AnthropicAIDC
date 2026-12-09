@@ -1,8 +1,8 @@
 # Epoch AI · AI chip owners documentation – Methodology
 
-- 信源 ID EPOCHGW
+- 信源 ID EPOCHGW、EPOCHIT
 - 发布方 Epoch AI
-- 日期 发布时间待核
+- 日期 访问于2026-12-10
 - 原文 <https://epoch.ai/data/ai-chip-owners-documentation/methodology>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-06
@@ -15,6 +15,7 @@
 ## 原文与底稿定位
 
 - Epoch AI · AI chip owners documentation – Methodology
+- 脚注18，1 GW按数据中心IT功率处理的研究假设
 
 ## 引用位置
 
@@ -31,6 +32,13 @@
 - 2030 年 · TPU 容量扣除具名园区后的余额 · 中档采用 3878.2 IT MW。中档既有 Ironwood 约 1,000 IT MW + 新框架 5,000 IT MW − 具名园区 2121.8 IT MW。按最大重叠假设扣减，场地与设备的实际对应关系待核。
 - GitHub Pages 展示页
 
+## 其他入口
+
+- <https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=approximately%201%2C700%20watts%20of%20IT%20power%20per%20chip>
+- <https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=Calculated%20as%20960%20watts>
+- <https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=assuming%20that%20the%20%E2%80%9C1%20GW%E2%80%9D%20measures%20data%20center%20IT%20power%20rather%20than%20chip%20power%20or%20facility%20power>
+
 ## 引用短摘
 
-> roughly 600,000 TPUv7 chips, assuming approximately 1,700 watts of IT power per chip
+> assuming that the “1 GW” measures data center IT power rather than chip power or facility power.
+> roughly 600,000 TPUv7 chips, assuming approximately 1,700 watts …
