@@ -316,7 +316,8 @@ for row in stock.rows:
             "formula": f"将Center for Technology & Statecraft研究报告的 {report_number(aws_facility_mw)} MW 估计按整站功率处理，"
                        f"除以 AWS 2025 年平均 PUE {aws_pue}，得 {report_number(aws_2026_it_mw)} IT MW。"
                        f"Trainium2 按 {report_number(t2_mw)} IT MW ÷ {report_number(t2_kw, 3)} kW/颗，约 {t2_count:,} 颗。"
-                       f"Trainium3 按 {report_number(t3_mw)} IT MW ÷ {report_number(t3_kw, 3)} kW/颗，约 {t3_count:,} 颗。"}
+                       f"Trainium3 按 {report_number(t3_mw)} IT MW ÷ {report_number(t3_kw, 3)} kW/颗，约 {t3_count:,} 颗。"
+                       "\n具体AIDC园区未披露"}
     groups.setdefault(key, []).append(entry)
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,
                       "archiveLinks": archive_links},

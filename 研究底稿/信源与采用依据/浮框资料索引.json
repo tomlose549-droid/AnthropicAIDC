@@ -7,7 +7,7 @@
       "name": "新增 Trainium 混合批次",
       "caption": "AWS 新增{quantity} · Trainium2／3",
       "announcement": "Anthropic（2026.04）发布的官方公告",
-      "site": "具体AIDC园区未披露",
+      "site": "",
       "location": "Anthropic官方公告（2026-04-20）· 《Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute》· 首段·末段",
       "passages": [
         {
@@ -43,7 +43,7 @@
       "name": "2026 TPU 扩容批次",
       "caption": "Google 扩容{quantity} · TPU7x（Ironwood）",
       "announcement": "博通（2026.09）发布的财报会资料",
-      "site": "具体AIDC园区未披露"
+      "site": ""
     },
     "url": "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call",
     "support": "支持部署功率"
@@ -64,7 +64,7 @@
       "name": "Azure GPU 批次",
       "caption": "Azure 新增{quantity} · GB300",
       "announcement": "NVIDIA（2026.06）发布的官方公告",
-      "site": "具体AIDC园区未披露"
+      "site": ""
     },
     "support": "支持型号与上线"
   },
