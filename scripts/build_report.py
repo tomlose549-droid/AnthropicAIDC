@@ -1,6 +1,7 @@
 """重建 GitHub 首页审阅版与GitHub Pages 展示页 docs/index.html。依赖 openpyxl、Pillow。"""
 import calendar
 import csv
+import hashlib
 import json
 import os
 import re
@@ -320,12 +321,13 @@ for row in stock.rows:
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,
                       "archiveLinks": archive_links},
                      ensure_ascii=False).replace("<", "\\u003c")
+evidence_version = hashlib.sha256((DOCS / "evidence.js").read_bytes()).hexdigest()[:12]
 panel = ('<aside hidden id="source-panel" role="dialog" aria-labelledby="source-heading">'
          '<div class="panel-head"><div class="panel-heading"><h3 id="source-heading"></h3><div id="source-subheading"></div></div>'
          '<button type="button" class="close-panel" aria-label="关闭证据浮框">关闭</button></div>'
          '<div class="panel-body"></div></aside>'
          f'<script id="stock-evidence" type="application/json">{payload}</script>'
-         '<script defer src="evidence.js"></script><script defer src="upside.js"></script>')
+         f'<script defer src="evidence.js?v={evidence_version}"></script><script defer src="upside.js"></script>')
 page = page.replace("</head>", '<link rel="stylesheet" href="evidence.css"></head>').replace("</body>", panel+"</body>")
 (DOCS/"index.html").write_text(page,encoding="utf-8")
 # 首页采用 GitHub 可直接渲染的 HTML 子集；复用同一表格和图片。

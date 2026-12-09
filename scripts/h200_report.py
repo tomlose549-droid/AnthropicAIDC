@@ -102,6 +102,14 @@ class H200Report:
                           for k, w in weights(choice).items())
 
     def article(self, s, link):
+        if s.get("hideTitleLink"):
+            introduction = (f'<p class="popup-source">{link(s["sourceLabel"] + " ↗", s.get("titleUrl", s["url"]))}</p>'
+                            if s.get("sourceLabel") else "")
+            passage = next((p for p in s.get("passages", []) if p["text"] == s["quote"]), {})
+            position = (f'<p>{link(passage["label"] + " ↗", passage.get("url", s["url"]))}</p>'
+                        if passage.get("label") else "")
+            return (f'<article>{introduction}<small>{escape(s["displayLocation"])}</small>{position}'
+                    f'<blockquote lang="en">{escape(s["quote"])}</blockquote></article>')
         return (f'<article>{link(s["title"], s["url"])}'
                 f'<blockquote lang="en">{escape(s["quote"])}</blockquote></article>')
 
