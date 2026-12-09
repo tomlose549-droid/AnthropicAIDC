@@ -7,6 +7,7 @@ from math import ceil
 from urllib.parse import quote
 
 from cluster_parameters import chip_count, it_kw, parameter_evidence, trainium_mix
+from popup_presentation import chip_batch_sources
 from stock_report import GRADES, report_number as number, stock_number
 
 
@@ -106,18 +107,22 @@ class H200Report:
         if s.get("hideTitleLink"):
             introduction = (f'<p class="popup-source">{link(s["sourceLabel"] + " ↗", s.get("titleUrl", s["url"]))}</p>'
                             if s.get("sourceLabel") else "")
-            passage = next((p for p in s.get("passages", []) if p["text"] == s["quote"]), {})
-            label = passage.get("label")
+            passages = s.get("displayPassages") or [next((p for p in s.get("passages", []) if p["text"] == s["quote"]), {})]
             location = s["displayLocation"]
-            if passage.get("paragraph"):
-                label = "官方公告·" + passage["paragraph"]
-                location = location.rsplit("·", 1)[0] + "· " + passage["paragraph"]
-            address = passage.get("url", s["url"])
-            if passage.get("paragraph") and not passage.get("url"):
-                address += "#:~:text=" + quote(passage["text"], safe="").replace("-", "%2D")
-            position = f'<p>{link(label + " ↗", address)}</p>' if label else ""
-            return (f'<article data-source-url="{escape(s["url"], quote=True)}">{introduction}<small>{escape(location)}</small>{position}'
-                    f'<blockquote lang="en">{escape(s["quote"])}</blockquote></article>')
+            if len(passages) == 1 and passages[0].get("paragraph"):
+                location = location.rsplit("·", 1)[0] + "· " + passages[0]["paragraph"]
+            parts = [f'<article data-source-url="{escape(s["url"], quote=True)}">{introduction}<small>{escape(location)}</small>']
+            for passage in passages:
+                label = passage.get("label")
+                if passage.get("paragraph"):
+                    label = "官方公告·" + passage["paragraph"]
+                address = passage.get("url", s["url"])
+                if passage.get("paragraph") and not passage.get("url"):
+                    address += "#:~:text=" + quote(passage["text"], safe="").replace("-", "%2D")
+                if label:
+                    parts.append(f'<p>{link(label + " ↗", address)}</p>')
+                parts.append(f'<blockquote lang="en">{escape(passage.get("text", s["quote"]))}</blockquote>')
+            return "".join(parts) + '</article>'
         return (f'<article>{link(s["title"], s["url"])}'
                 f'<blockquote lang="en">{escape(s["quote"])}</blockquote></article>')
 
@@ -132,13 +137,17 @@ class H200Report:
             model = self.mix_text(rule[mode])
             analysis.append(f'<p>{MODES[mode]} · {model} · {count} 万颗 → {number(values[mode])} 万颗 H200 等效</p>')
         analysis.append(f'<p>年末数量依据 · {escape(row["采用与去重理由"])}</p>')
-        for id_ in dict.fromkeys([*row["信源ID"].split(), *rule["refs"]]):
+        refs = chip_batch_sources(row["批次"], dict.fromkeys([*row["信源ID"].split(), *rule["refs"]]))
+        for id_ in refs:
             if id_ in self.refs:
                 parts.append(self.article(self.refs[id_], link))
             else:
                 source = self.excerpts[id_]
                 passage = next(p for p in source["passages"] if "batches" not in p or row["批次"] in p["batches"])
-                parts.append(self.article({**source, "quote": passage["text"]}, link))
+                combined = {**source, "quote": passage["text"]}
+                if row["批次"] == "2026 TPU 扩容批次" and id_ == "G01":
+                    combined["displayPassages"] = [p for p in source["passages"] if "batches" not in p or row["批次"] in p["batches"]]
+                parts.append(self.article(combined, link))
         for id_ in dict.fromkeys([*weights(rule["low"]), *weights(rule["mid"]), *weights(rule["high"]), "H200"]):
             s = self.specs[id_]
             analysis.append(f'<p>{s["name"]} · {s["precision"]} {s["tflops"]:,} TFLOPS/颗。{s["note"]}</p>')
@@ -270,6 +279,10 @@ class H200Report:
                        "严格小计（万颗等效）","中档合计（万颗等效）"],totals),
                 '<h3>低、中、高对照</h3><p>Ironwood 低档参考供应链出货估算，中档按约 1 GW 集群 IT 功率重算，高档取 100 万颗框架上限。新 TPU 8i 框架的 2027 年投产量和集群功耗按档位变化。远期 Azure 高档按同等 IT MW 换装 Rubin。</p>',
                 table(["年末","低档等效","中档等效","高档等效","低档实物","中档实物","高档实物"],comparisons),
+                '<details id="google-low-delivery"><summary>Google TPU低档交付估计依据</summary>'
+                + self.article(self.refs["EPOCHQ3"], link)
+                + f'<p>Epoch AI 根据芯片价格等假设，估计博通2026财年第三季度向 Anthropic 交付约{stock_number("芯片", IRONWOOD_COUNTS["low"])}万颗 TPUv7。'
+                  '本项目将其作为低档情景参考；它是单财季的研究估计，不是核实的交付下限，也不作为中档数量的直接依据。</p></details>',
                 '<p>等效与实物单位均为万颗。另见 <a href="#h200-upside">远期增量情景图</a>。</p>',
                 '<details><summary>查看严格折算主图</summary>'+
                 annual_chart("strict","h200-strict","年末严格折算小计")+'</details>',

@@ -31,6 +31,13 @@ CAPACITY = {
 }
 
 
+def chip_batch_sources(batch, refs):
+    """中档 Google 批次只列功率、计划规模和型号的直接依据。"""
+    if batch == "2026 TPU 扩容批次":
+        return [key for key in ("AVGOQ3", "G01") if key in refs]
+    return list(refs)
+
+
 class PopupPresentation:
     def __init__(self, path, sources):
         metadata = json.loads(path.read_text(encoding="utf-8"))

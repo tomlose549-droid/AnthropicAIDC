@@ -14,7 +14,7 @@ from cluster_parameters import (WORKBOOK_NAME, PARAMETER_SOURCE_IDS, chip_count,
                                 parameter_section, source_id, trainium_mix)
 from stock_report import CHIP_GRADES, DISPLAY_UNITS, GRADES, YearEndStock, display_value, report_number, stock_number
 from h200_report import H200Report, MID_IRONWOOD_MW
-from popup_presentation import PopupPresentation
+from popup_presentation import PopupPresentation, chip_batch_sources
 from source_library import Library
 from upside_report import upside_section
 from PIL import Image, ImageDraw, ImageFont
@@ -61,6 +61,7 @@ h200 = H200Report(h200_path, stock, {**excerpts, **extra_excerpts}, power_parame
 for key, ref in h200.refs.items():
     extra_excerpts[key] = {**ref, "passages": ref.get("passages", [{"text": ref["quote"]}])}
 excerpts = {**excerpts, **extra_excerpts}
+h200.excerpts = excerpts
 popup = PopupPresentation(EVIDENCE / "浮框资料索引.json", {**excerpts, **h200.specs})
 for row in stock.rows:
     for key in row["信源ID"].split():
@@ -296,6 +297,7 @@ for row in stock.rows:
     refs = row["信源ID"].split()
     if row["指标"] == "芯片":
         refs = [ref for ref in refs if ref not in PARAMETER_SOURCE_IDS and ref not in h200.specs]
+        refs = chip_batch_sources(row["批次"], refs)
     assert primary in refs and primary in popup.sources, (row["批次"], primary)
     entry = {
         "name": row["批次"], "value": float(display_value(row["指标"], row["采用值"])), "unit": DISPLAY_UNITS[row["指标"]],
@@ -319,9 +321,17 @@ for row in stock.rows:
                        f"Trainium3 按 {report_number(t3_mw)} IT MW ÷ {report_number(t3_kw, 3)} kW/颗，约 {t3_count:,} 颗。"
                        "\n具体AIDC园区未披露"}
     elif row["指标"] == "芯片" and row["批次"] == "2026 TPU 扩容批次":
+        ironwood_kw = it_kw(power_parameters, "I7")
+        ironwood_count = chip_count(MID_IRONWOOD_MW, ironwood_kw)
+        assert ironwood_count == int(row["采用值"])
         entry["analysis"] = {
-            "summary": f"总功率{report_number(MID_IRONWOOD_MW)} IT MW，按TPU7x（Ironwood）芯片，"
-                       f"折算TPU7x（Ironwood）芯片约{stock_number('芯片', row['采用值'])}万颗。"}
+            "summary": f"总功率{report_number(MID_IRONWOOD_MW)} IT MW，按TPU7x（Ironwood）技术参数，"
+                       f"折算TPU7x（Ironwood）芯片约{stock_number('芯片', row['采用值'])}万颗。",
+            "formula": f"将博通管理层发言实录中约1.0 GW的Ironwood部署规模，按本项目采用的集群IT功率口径计为{report_number(MID_IRONWOOD_MW)} IT MW。"
+                       f"TPU7x（Ironwood）按 {report_number(MID_IRONWOOD_MW)} IT MW × 1,000 kW/MW ÷ {report_number(ironwood_kw, 3)} kW/颗，"
+                       f"约 {ironwood_count:,} 颗，即{stock_number('芯片', ironwood_count)}万颗。"
+                       "每颗分摊功耗包含芯片及配套IT设备；计算使用未四舍五入的集群功耗参数。"
+                       "\n具体AIDC园区未披露"}
     groups.setdefault(key, []).append(entry)
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,
                       "archiveLinks": archive_links},

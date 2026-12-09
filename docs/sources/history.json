@@ -647,10 +647,13 @@
       "IRON"
     ],
     "urls": [
-      "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services"
+      "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
+      "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services#:~:text=we%20plan%20to%20expand%20our%20use%20of%20Google%20Cloud%20technologies%2C%20including%20up%20to%20one%20million%20TPUs",
+      "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services#:~:text=including%20our%20seventh%20generation%20TPU%2C%20Ironwood"
     ],
     "quotes": [
       "we plan to expand our use of Google Cloud technologies, including up to one million TPUs",
+      "including our seventh generation TPU, Ironwood.",
       "including our seventh generation TPU, Ironwood."
     ],
     "archive": {},

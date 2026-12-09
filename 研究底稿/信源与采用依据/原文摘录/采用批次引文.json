@@ -96,10 +96,18 @@
   },
   "G01": {
     "title": "Expanding our use of Google Cloud TPUs and Services",
+    "hideTitleLink": true,
+    "displayLocation": "Anthropic官方公告（2025-10-23）· 《Expanding our use of Google Cloud TPUs and Services》· 首段·第2段",
     "url": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
     "passages": [
       {
+        "paragraph": "首段",
         "text": "we plan to expand our use of Google Cloud technologies, including up to one million TPUs"
+      },
+      {
+        "paragraph": "第2段",
+        "text": "including our seventh generation TPU, Ironwood.",
+        "batches": ["2026 TPU 扩容批次"]
       }
     ]
   },

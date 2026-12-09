@@ -109,6 +109,17 @@ def parameter_evidence(chip, power_sources, excerpts, link, index_url):
             '<article>' + link(title, address) + f'<small>{escape(location)}</small>'
             f'<p>{escape(summary)}</p>' + link("信源资料索引", index_url + "#" + quote(source_id(code)))
             + '</article>')
+    if chip["ID"] == "I7":
+        citation = excerpts["EPOCHGW"]
+        adopted = report_number(chip["中档 IT kW/颗"], 3)
+        articles.append(
+            '<article>' + link(citation["title"], citation["url"])
+            + '<small>Epoch AI 方法说明 · Google TPU 小节及脚注18</small>'
+            + f'<blockquote lang="en">{escape(citation["passages"][0]["text"])}</blockquote>'
+            + link("信源资料索引", index_url + "#EPOCHGW")
+            + f'<p>对照估计（未采用）：Epoch AI 按约 1.700 IT kW/颗，将 1 GW 折算为约60.0万颗 TPUv7；'
+              f'其中包含 IT 配套功耗分摊。本项目中档采用 {adopted} IT kW/颗，两者假设不同，'
+              'Epoch AI 的数值不作为本项目中档折算参数。</p></article>')
     return "".join(articles)
 
 
