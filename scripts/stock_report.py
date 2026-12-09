@@ -5,8 +5,8 @@ from html import escape
 from math import ceil
 from chip_chart_style import CHIP_PALETTE, paint_chip_segment
 
-GRADES = {"A": ("直接核实", "#234979"), "B": ("较强依据", "#168577"),
-          "C": ("有据测算", "#e4ae3a"), "D": ("情景推测", "#8266a8")}
+GRADES = {"A": ("直接核实", CHIP_PALETTE["A"]), "B": ("较强依据", CHIP_PALETTE["B"]),
+          "C": ("有据测算", CHIP_PALETTE["C"]), "D": ("情景推测", CHIP_PALETTE["D"])}
 CHIP_GRADES = {grade: (label, CHIP_PALETTE[grade]) for grade, (label, _) in GRADES.items()}
 
 DISPLAY_UNITS = {"芯片": "万颗", "容量": "IT MW"}
@@ -66,7 +66,7 @@ class YearEndStock:
             text(draw,(54,51),f"年末可用{metric} · 按采用值的证据等级",38)
             for n,(g,(label,color)) in enumerate(GRADES.items()):
                 x=57+n*330
-                draw.rectangle((x,98,x+22,120),fill=color)
+                paint_chip_segment(image, (x,98,x+22,120), color)
                 text(draw,(x+35,110),f"{g}  {label}",23)
         totals=[float(display_value(metric,sum(self.split(metric,y)))) for y in self.years]
         step=250 if metric=="芯片" else 4000
@@ -85,10 +85,7 @@ class YearEndStock:
                 if val:
                     upper=total+float(display_value(metric,val))
                     box = (x-44,ypos(upper),x+44,ypos(total))
-                    if compact:
-                        paint_chip_segment(image, box, color)
-                    else:
-                        draw.rectangle(box,fill=color)
+                    paint_chip_segment(image, box, color)
                     self.segments[metric].append((year, grade, val,
                         (x-44)/image.width, ypos(upper)/image.height,
                         88/image.width, (ypos(total)-ypos(upper))/image.height))

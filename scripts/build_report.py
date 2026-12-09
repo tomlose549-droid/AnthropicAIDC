@@ -18,6 +18,7 @@ from popup_presentation import PopupPresentation, chip_batch_sources
 from source_library import Library
 from upside_report import upside_section
 from PIL import Image, ImageDraw, ImageFont
+from chip_chart_style import chart_asset_url
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -157,14 +158,14 @@ def report(image_dir):
     lake = sec + '1083301/000162828026071306/terawulfq32026investorpr.htm'
     c1 = 'https://www.anthropic.com/news/higher-limits-spacex'
     def figure(filename,alt):
-        path=f'{image_dir}/{filename}'
+        path=chart_asset_url(image_dir, filename, IMG)
         img = f'<img src="{path}" alt="{esc(alt)}" width="100%">'
         metric = {"chips.png":"芯片", "capacity.png":"容量"}.get(filename)
         if image_dir != 'figures' or not metric:
             return img
         legend = ""
         if metric == "芯片":
-            img = f'<img src="{image_dir}/chips-plot.png" alt="{esc(alt)}" width="100%">'
+            img = f'<img src="{chart_asset_url(image_dir, "chips-plot.png", IMG)}" alt="{esc(alt)}" width="100%">'
             items = "".join(
                 f'<span class="chip-legend-item"><span class="chip-legend-swatch" style="background:{color}" aria-hidden="true"></span>{esc(grade)} {esc(label)}</span>'
                 for grade,(label,color) in CHIP_GRADES.items())
@@ -336,12 +337,13 @@ payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popu
                       "archiveLinks": archive_links},
                      ensure_ascii=False).replace("<", "\\u003c")
 evidence_version = hashlib.sha256((DOCS / "evidence.js").read_bytes()).hexdigest()[:12]
+upside_version = hashlib.sha256((DOCS / "upside.js").read_bytes()).hexdigest()[:12]
 panel = ('<aside hidden id="source-panel" role="dialog" aria-labelledby="source-heading">'
          '<div class="panel-head"><div class="panel-heading"><h3 id="source-heading"></h3><div id="source-subheading"></div></div>'
          '<button type="button" class="close-panel" aria-label="关闭证据浮框">关闭</button></div>'
          '<div class="panel-body"></div></aside>'
          f'<script id="stock-evidence" type="application/json">{payload}</script>'
-         f'<script defer src="evidence.js?v={evidence_version}"></script><script defer src="upside.js"></script>')
+         f'<script defer src="evidence.js?v={evidence_version}"></script><script defer src="upside.js?v={upside_version}"></script>')
 page = page.replace("</head>", '<link rel="stylesheet" href="evidence.css"></head>').replace("</body>", panel+"</body>")
 (DOCS/"index.html").write_text(page,encoding="utf-8")
 # 首页采用 GitHub 可直接渲染的 HTML 子集；复用同一表格和图片。

@@ -9,6 +9,7 @@ from urllib.parse import quote
 from cluster_parameters import chip_count, it_kw, parameter_evidence, trainium_mix
 from popup_presentation import chip_batch_sources
 from stock_report import GRADES, report_number as number, stock_number
+from chip_chart_style import CHIP_PALETTE, chart_asset_url, svg_c4_bar
 
 
 def weights(choice):
@@ -169,7 +170,7 @@ class H200Report:
                     pos = f"left:{x/width:.6%};top:{y/height:.6%};width:{w/width:.6%};height:{h/height:.6%}"
                     buttons.append(f'<button type="button" class="segment" data-proof="{key}" aria-label="{escape(label)}" aria-haspopup="dialog" aria-expanded="false" aria-controls="source-panel" style="{pos}"></button>')
                     templates.append(f'<template id="{key}">{content}</template>')
-            return (f'<div class="stock-chart eq-chart"><img src="{image_dir}/{name}.svg" alt="{title}，精确数值见表">'
+            return (f'<div class="stock-chart eq-chart"><img src="{chart_asset_url(image_dir, name + ".svg", img)}" alt="{title}，精确数值见表">'
                     + ''.join(buttons) + '</div>' + ''.join(templates))
 
         def label(x,y,value,anchor="start"):
@@ -188,7 +189,7 @@ class H200Report:
                 y = 34 + i*38
                 rate = Decimal(str(s["tflops"])) / self.base
                 width = float(rate)*scale
-                shapes += [label(8,y+14,s["name"]),rect(x0,y,width,19,"#167b70" if strict else "#8266a8"),
+                shapes += [label(8,y+14,s["name"]),svg_c4_bar(x0,y,width,19,CHIP_PALETTE["B" if strict else "D"],f"{name}-{i}",horizontal=True),
                            label(x0+width+9,y+15,number(rate,3))]
                 targets.append((x0,y,width,19,f'{s["name"]} · {number(rate,3)} 颗 H200 等效',
                                 popup.source_line(s["id"],link) +
@@ -242,7 +243,7 @@ class H200Report:
                         continue
                     h = float(val)*scale
                     y -= h
-                    shapes.append(rect(x-24,y,48,h,GRADES[g][1]))
+                    shapes.append(svg_c4_bar(x-24,y,48,h,GRADES[g][1],f"{filename}-{year}-{g}"))
                     selected = [entry for entry in self.rows[year] if entry[2][mode] is not None and
                                 (entry[0]["等级"] if entry[1]["strict"] else "D")==g]
                     targets.append((x-24,y,48,h,f"{year} 年 · {title} · {g} · {number(val)} 万颗 H200 等效",

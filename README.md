@@ -22,7 +22,7 @@
 <p>年末测算按项目与批次汇总。各项采用值、证据等级、分期及去重依据见<a href="https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E9%80%90%E5%B9%B4%E9%87%87%E7%94%A8%E6%98%8E%E7%BB%86.csv">《逐年采用明细》</a>，待确认事项见<a href="https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E5%BE%85%E6%A0%B8%E4%B8%8E%E6%8E%92%E9%99%A4.csv">《待核与排除》</a>。原文可按信源编号在<a href="https://tomlose549-droid.github.io/AnthropicAIDC/sources/index.html">信源资料索引</a>中查阅。</p>
 
 <h2>年末可用芯片 · 中档（万颗）</h2>
-<img src="docs/figures/chips.png" alt="芯片年度四色堆叠柱图，数值见下表" width="100%">
+<img src="docs/figures/chips.png?v=b1008b386ba6" alt="芯片年度四色堆叠柱图，数值见下表" width="100%">
 <table><thead><tr><th scope="col">年末</th><th scope="col">A 直接核实</th><th scope="col">B 较强依据</th><th scope="col">C 有据测算</th><th scope="col">D 情景推测</th><th scope="col">A+B</th><th scope="col">合计（万颗）</th></tr></thead><tbody>
 <tr><td><a href="#chips-2025">2025</a></td><td>0.0</td><td>0.0</td><td>50.0</td><td>0.0</td><td>0.0</td><td>50.0</td></tr>
 <tr><td><a href="#chips-2026">2026</a></td><td>0.0</td><td>100.0</td><td>32.5</td><td>163.0</td><td>100.0</td><td>295.5</td></tr>
@@ -121,9 +121,9 @@
 <h2>每颗芯片折合多少颗 H200 SXM</h2>
 <p>单颗系数 = 每颗稠密矩阵峰值（TFLOPS）÷ 990。H200 SXM 取 1。优先采用厂商同型号、同精度的单颗技术规格。等效量比较理论算力，实际吞吐还取决于内存、互联、软件和负载。悬停或点击色条可查看规格原文。</p>
 <h3>主图 · 有 FP16 规格的型号</h3>
-<div class="stock-chart eq-chart"><img src="docs/figures/h200-factors.svg" alt="单颗 FP16 稠密折算系数，精确数值见表"></div>
+<div class="stock-chart eq-chart"><img src="docs/figures/h200-factors.svg?v=a89c5f7cbd3b" alt="单颗 FP16 稠密折算系数，精确数值见表"></div>
 <h3>情景图 · 代理和推导系数</h3><p>TPU7x 采用 Google Cloud 的 BF16 规格。TPU 8t、8i 按 JAX 单颗 FP8 峰值除以 2 作情景估算。Trainium4 使用 AWS 相对倍率推导。</p>
-<div class="stock-chart eq-chart"><img src="docs/figures/h200-proxy.svg" alt="单颗情景折算系数，精确数值见表"></div>
+<div class="stock-chart eq-chart"><img src="docs/figures/h200-proxy.svg?v=49169d0994c6" alt="单颗情景折算系数，精确数值见表"></div>
 <table><thead><tr><th scope="col">型号</th><th scope="col">精度或估算口径</th><th scope="col">TFLOPS/颗</th><th scope="col">H200 等效颗/颗</th><th scope="col">采用口径与规格出处</th></tr></thead><tbody>
 <tr><td>H200 SXM</td><td>FP16</td><td>990.0</td><td>1.000</td><td>NVIDIA 标明 1,979 TFLOPS 为稀疏峰值。按 Hopper 2:4 理论吞吐折半约 989.5，联想同款规格表列稠密 990。沿用项目分母 990 TFLOPS/颗。 <a href="https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf#page=4">NVIDIA · H200 Tensor Core GPU Datasheet</a></td></tr>
 <tr><td>Trainium2</td><td>FP16</td><td>667.0</td><td>0.674</td><td>AWS Neuron 直接列出芯片 8 核合计的稠密 FP16/BF16 峰值，稀疏峰值单列。 <a href="https://awsdocs-neuron.readthedocs-hosted.com/en/v2.33.0/about-neuron/arch/neuron-hardware/trainium2.html">AWS Neuron · Trainium2 Architecture</a></td></tr>
@@ -142,8 +142,8 @@
 
 <h2>年末可用芯片折合 H200 SXM（万颗等效）</h2>
 <p>每年独立计算 12 月 31 日存量。各批次实物万颗 × 单颗系数，先求和再四舍五入。覆盖率按实物颗数计算。严格折算要求型号和 FP16 系数可核实，实物颗数仍沿用原底稿的证据等级。</p>
-<p><span style="color:#234979">■</span> A 直接核实　<span style="color:#168577">■</span> B 较强依据　<span style="color:#e4ae3a">■</span> C 有据测算　<span style="color:#8266a8">■</span> D 情景推测</p><h3>主图 · 年末中档，按证据等级</h3>
-<div class="stock-chart eq-chart"><img src="docs/figures/h200-scenario.svg" alt="年末中档 H200 等效量，精确数值见表"></div>
+<p><span style="color:#416c9e">■</span> A 直接核实　<span style="color:#24a994">■</span> B 较强依据　<span style="color:#dca354">■</span> C 有据测算　<span style="color:#6556ba">■</span> D 情景推测</p><h3>主图 · 年末中档，按证据等级</h3>
+<div class="stock-chart eq-chart"><img src="docs/figures/h200-scenario.svg?v=ba1cfbc9c94d" alt="年末中档 H200 等效量，精确数值见表"></div>
 <p>采用型号配比或情景系数的折算归 D。悬停或点击色段可查各批次数量、型号和规格。</p>
 <table><thead><tr><th scope="col">年末</th><th scope="col">中档实物（万颗）</th><th scope="col">严格已覆盖（万颗）</th><th scope="col">严格待折算（万颗）</th><th scope="col">严格覆盖率</th><th scope="col">严格小计（万颗等效）</th><th scope="col">中档合计（万颗等效）</th></tr></thead><tbody>
 <tr><td>2025</td><td>50.0</td><td>50.0</td><td>0.0</td><td>100.0%</td><td>33.7</td><td>33.7</td></tr>
@@ -164,7 +164,7 @@
 </tbody></table>
 <details id="google-low-delivery"><summary>Google TPU低档交付估计依据</summary><article><a href="https://epoch.ai/data-insights/tpu-production-doubling">Epoch AI · Broadcom TPU compute shipments doubled from Q2 to Q3 2026</a><blockquote lang="en">340,000 we estimate from chip prices</blockquote></article><p>Epoch AI 根据芯片价格等假设，估计博通2026财年第三季度向 Anthropic 交付约34.0万颗 TPUv7。本项目将其作为低档情景参考；它是单财季的研究估计，不是核实的交付下限，也不作为中档数量的直接依据。</p></details>
 <p>等效与实物单位均为万颗。另见 <a href="https://tomlose549-droid.github.io/AnthropicAIDC/index.html#h200-upside">远期增量情景图</a>。</p>
-<details><summary>查看严格折算主图</summary><div class="stock-chart eq-chart"><img src="docs/figures/h200-strict.svg" alt="年末严格折算小计，精确数值见表"></div></details>
+<details><summary>查看严格折算主图</summary><div class="stock-chart eq-chart"><img src="docs/figures/h200-strict.svg?v=69d26e6bfca6" alt="年末严格折算小计，精确数值见表"></div></details>
 <h3>逐年复算</h3><p>各档等效值以万颗 H200 SXM 计。展开批次可核对实物来源、型号映射与厂商规格。</p>
 <details><summary>2025 年 · 批次与出处</summary><table><thead><tr><th scope="col">批次</th><th scope="col">实物等级</th><th scope="col">中档实物万颗</th><th scope="col">严格等效</th><th scope="col">低档</th><th scope="col">中档</th><th scope="col">高档</th><th scope="col">证据</th></tr></thead><tbody>
 <tr><td>Trainium2 基础批次</td><td>C</td><td>50.0</td><td>33.7</td><td>33.7</td><td>33.7</td><td>33.7</td><td><details><summary>型号、计算与原文</summary><h4>Trainium2 基础批次 · 中档实物 50.0 万颗 · C 级</h4><article><a href="https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/">Amazon.com Announces Third Quarter Results</a><blockquote lang="en">Launched Project Rainier, a massive AI compute cluster containing nearly 500,000 Trainium2 chips, to build and deploy Anthropic’s leading Claude AI models.</blockquote></article><article><a href="https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster">AWS activates Project Rainier: One of the world’s largest AI compute clusters comes online</a><blockquote lang="en">Project Rainier is now in use, featuring one of the world&#x27;s largest AI compute clusters with nearly half a million Trainium2 chips.</blockquote></article><article><a href="https://epoch.ai/data/ai-chip-users-documentation/methodology#:~:text=871%20IT%20Watts">Epoch AI · EPOCH2</a><blockquote lang="en">信源定位摘要 · Trainium2 估约 871 W IT/颗。AWS 未披露官方系统功耗。</blockquote></article><article><a href="https://newsletter.semianalysis.com/p/amazons-ai-self-sufficiency-trainium2-architecture-networking">SemiAnalysis · SEMI2</a><blockquote lang="en">信源定位摘要 · Trainium2 约 500 W/颗，分析了不同组网配置的功耗差异。</blockquote></article><article><a href="https://awsdocs-neuron.readthedocs-hosted.com/en/v2.33.0/about-neuron/arch/neuron-hardware/trainium2.html">AWS Neuron · Trainium2 Architecture</a><blockquote lang="en">667 BF16/FP16/TF32 TFLOPS</blockquote></article><article><a href="https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf#page=4">NVIDIA · H200 Tensor Core GPU Datasheet</a><blockquote lang="en">FP16 Tensor Core² | 1,979 TFLOPS</blockquote></article><p>客户已披露使用 Trainium2，年末留用与数量沿用底稿。</p><p>低档 · Trainium2 · 50.0 万颗 → 33.7 万颗 H200 等效</p><p>中档 · Trainium2 · 50.0 万颗 → 33.7 万颗 H200 等效</p><p>高档 · Trainium2 · 50.0 万颗 → 33.7 万颗 H200 等效</p><p>年末数量依据 · Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。</p><p>Trainium2 · FP16 667 TFLOPS/颗。AWS Neuron 直接列出芯片 8 核合计的稠密 FP16/BF16 峰值，稀疏峰值单列。</p><p>H200 SXM · FP16 990 TFLOPS/颗。NVIDIA 标明 1,979 TFLOPS 为稀疏峰值。按 Hopper 2:4 理论吞吐折半约 989.5，联想同款规格表列稠密 990。沿用项目分母 990 TFLOPS/颗。</p></details></td></tr>
@@ -221,7 +221,7 @@
 <p>Google 既有 Ironwood 框架按约 1,000 IT MW 计。新增 8i 框架按 2027 年 2,500 IT MW、2028 年起 5,000 IT MW 计。相应的芯片估算采用分摊集群 IT 功率。</p>
 <p>Google 两个 TPU 框架、Azure、AMD Helios 和 Colossus 1 沿用项目确认的 IT 功率建模口径。Monarch 合同约 460 MW 有公开 IT 负载依据，2028 年先计 230 IT MW 为项目分期。<a href="sources/index.html#field-audit">查看功率口径核查</a></p>
 <p>具名场址优先列示。为防止场地与设备合同重叠，六个可能承载框架设备的园区全额冲减未映射 TPU 容量，再计余额。这是最大重叠假设，各站的实际芯片归属仍待核实。AWS、Azure NVIDIA、SpaceX、Nscale 及 AMD 首批分别按所列客户批次估计。功率边界或排期依赖假设的行已降级。</p>
-<img src="docs/figures/capacity.png" alt="容量年度四色堆叠柱图，数值见下表" width="100%">
+<img src="docs/figures/capacity.png?v=0b384d404755" alt="容量年度四色堆叠柱图，数值见下表" width="100%">
 <table><thead><tr><th scope="col">年末</th><th scope="col">A 直接核实</th><th scope="col">B 较强依据</th><th scope="col">C 有据测算</th><th scope="col">D 情景推测</th><th scope="col">A+B</th><th scope="col">合计（IT MW）</th></tr></thead><tbody>
 <tr><td><a href="#capacity-2025">2025</a></td><td>0.0</td><td>0.0</td><td>0.0</td><td>500.0</td><td>0.0</td><td>500.0</td></tr>
 <tr><td><a href="#capacity-2026">2026</a></td><td>0.0</td><td>0.0</td><td>340.0</td><td>2,989.5</td><td>0.0</td><td>3,329.5</td></tr>
@@ -321,14 +321,14 @@
 
 <h2>园区交付时间线</h2>
 <h3>主图 · 已发生的项目进展</h3>
-<img src="docs/figures/timeline-facts.png" alt="Barber Lake 租户入场和设备部署、Corsicana 租约生效。" width="100%">
+<img src="docs/figures/timeline-facts.png?v=64060579e731" alt="Barber Lake 租户入场和设备部署、Corsicana 租约生效。" width="100%">
 <table><thead><tr><th scope="col">披露期与项目</th><th scope="col">已发生的里程碑</th><th scope="col">可核实范围</th></tr></thead><tbody>
 <tr><td>2026.08  ·  Barber Lake</td><td>租户部分入场</td><td>现场部署网络机架，客户已验收的关键 IT MW 待披露。</td></tr>
 <tr><td>2026.11  ·  Barber Lake</td><td>租户在部署计算设备</td><td>Cipher 三季度项目更新；首批 HPC 交付仍列在计划内。</td></tr>
 <tr><td>2026.11  ·  Corsicana</td><td>租约已生效</td><td>Riot 向 SEC 具名披露，项目仍处于分期交付之前。</td></tr>
 </tbody></table>
 <h3>情景图 · 合同列示的目标窗口</h3>
-<img src="docs/figures/timeline.png" alt="Barber Lake 和 Corsicana 的预计窗口，具体日期与单位见下表。" width="100%">
+<img src="docs/figures/timeline.png?v=ee547ed8ba9f" alt="Barber Lake 和 Corsicana 的预计窗口，具体日期与单位见下表。" width="100%">
 <table><thead><tr><th scope="col">项目</th><th scope="col">记录口径</th><th scope="col">披露窗口</th><th scope="col">一手来源</th></tr></thead><tbody>
 <tr><td>Barber Lake 初始交期</td><td>原交付期限</td><td>原预计到 2026 年 9 月交付</td><td><a href="https://www.globenewswire.com/news-release/2025/09/25/3156107/0/en/Cipher-Mining-Signs-168-MW-10-Year-AI-Hosting-Agreement-with-Fluidstack.html">EV-C0</a></td></tr>
 <tr><td>Barber Lake 分厅修订</td><td>预计逐厅交付</td><td>2026-Q4 至 2027-Q1</td><td><a href="https://www.sec.gov/Archives/edgar/data/1819989/000181998926000043/cifr-20260924.htm">EV-B1</a></td></tr>

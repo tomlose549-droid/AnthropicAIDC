@@ -2,6 +2,7 @@
   const form = document.getElementById("upside-form");
   if (!form) return;
   const data = JSON.parse(document.getElementById("upside-data").textContent);
+  const style = data.chartStyle;
   const chart = document.getElementById("upside-bars");
   const chartTitle = document.getElementById("upside-chart-title");
   const status = document.getElementById("upside-result");
@@ -23,6 +24,40 @@
     for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
     if (text !== undefined) el.textContent = text;
     return el;
+  }
+
+  function c4Bar(x, y, width, height, color, index) {
+    const key = "upside-c4-" + index;
+    const ratio = width / style.referenceWidth;
+    const radius = Math.min(style.radius * ratio, width / 2, height / 2);
+    const period = style.spacing * ratio;
+    const line = style.lineWidth * ratio;
+    const tint = white => "#" + color.slice(1).match(/../g).map(c =>
+      Math.round(parseInt(c, 16) * (1 - white) + 255 * white).toString(16).padStart(2, "0")).join("");
+    const dark = "#" + color.slice(1).match(/../g).map(c =>
+      Math.round(parseInt(c, 16) * .67).toString(16).padStart(2, "0")).join("");
+    const box = {x, y, width, height, rx: radius};
+    const defs = svg("defs", {});
+    const clip = svg("clipPath", {id: key + "-clip"});
+    clip.append(svg("rect", box));
+    const gradient = svg("linearGradient", {id: key + "-fill", x1: "0%", y1: "0%", x2: "0%", y2: "100%"});
+    gradient.append(svg("stop", {"stop-color": tint(.18)}), svg("stop", {offset: 1, "stop-color": tint(.34)}));
+    const filter = svg("filter", {id: key + "-glow", x: "-100%", y: "-100%", width: "300%", height: "300%"});
+    filter.append(svg("feGaussianBlur", {stdDeviation: style.halo * ratio}));
+    const pattern = svg("pattern", {id: key + "-lines", x, y, width: period, height: period, patternUnits: "userSpaceOnUse"});
+    const d = `M0 ${period}L${period} 0 M${-period} ${period}L${period} ${-period} M0 ${2*period}L${2*period} 0`;
+    pattern.append(
+      svg("path", {d, transform: `translate(0,${-style.offset*ratio})`, stroke: dark, "stroke-opacity": style.shadowAlpha, "stroke-width": line}),
+      svg("path", {d, stroke: tint(.8), "stroke-opacity": style.glowAlpha, "stroke-width": line, filter: `url(#${key}-glow)`}),
+      svg("path", {d, stroke: tint(.8), "stroke-opacity": style.lineAlpha, "stroke-width": line}));
+    defs.append(clip, gradient, filter, pattern);
+    const result = svg("g", {"data-c4-bar": "true"});
+    const painted = svg("g", {"clip-path": `url(#${key}-clip)`});
+    painted.append(svg("rect", {...box, fill: `url(#${key}-fill)`}),
+      svg("rect", {...box, fill: `url(#${key}-lines)`}),
+      svg("rect", {...box, fill: "none", stroke: color, "stroke-opacity": .42, "stroke-width": .55*ratio}));
+    result.append(defs, painted);
+    return result;
   }
 
   function render() {
@@ -86,8 +121,8 @@
           stroke: "#627984", "stroke-dasharray": "4 4"}));
       }
       if (height) {
-        chart.append(svg("rect", {x: x - 44, y: y(end), width: 88, height: y(start) - y(end),
-          fill: delta ? "url(#upside-hatch)" : "#167b70"}));
+        chart.append(c4Bar(x - 44, y(end), 88, y(start) - y(end),
+          style.palette[delta ? "D" : "B"], index));
       }
       const valueLabel = delta && height ? "+" + format.format(height) : format.format(height);
       chart.append(svg("text", {x, y: y(end) - 8, "text-anchor": "middle"}, valueLabel),

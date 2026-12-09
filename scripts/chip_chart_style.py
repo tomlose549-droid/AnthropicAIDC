@@ -1,9 +1,48 @@
-"""C4 芯片柱体：P5 柔雾渐变、独立四角圆角与微弱柔光明暗斜线。"""
+"""本研究默认 C4 柱体样式：供 PNG、SVG 和交互图共用。"""
 from math import ceil, exp, floor
+from hashlib import sha256
 
 from PIL import Image, ImageColor, ImageDraw
 
 CHIP_PALETTE = {"A": "#416c9e", "B": "#24a994", "C": "#dca354", "D": "#6556ba"}
+C4_STYLE = {"palette": CHIP_PALETTE, "referenceWidth": 1400 * .825 / 6.2 * .53,
+            "spacing": 12, "lineWidth": .68, "offset": 1.1, "halo": .95,
+            "radius": 7, "shadowAlpha": .15, "glowAlpha": .10, "lineAlpha": .43}
+
+
+def chart_asset_url(image_dir, filename, image_root):
+    """Version chart URLs by content, so a deployed redesign bypasses old cache."""
+    version = sha256((image_root / filename).read_bytes()).hexdigest()[:12]
+    return f"{image_dir}/{filename}?v={version}"
+
+
+def c4_tint(color, white):
+    return '#'+''.join(f'{round(v*(1-white)+255*white):02x}' for v in ImageColor.getrgb(color))
+
+
+def svg_c4_bar(x, y, width, height, color, key, horizontal=False):
+    """Style a quantitative bar, never gridlines; preserve the original box."""
+    if width <= 0 or height <= 0:
+        return ""
+    thickness = min(width, height * 4) if horizontal else width
+    ratio = thickness / C4_STYLE["referenceWidth"]
+    radius = min(7*ratio, width/2, height/2)
+    period, offset, halo = (C4_STYLE[k]*ratio for k in ("spacing", "offset", "halo"))
+    line = C4_STYLE["lineWidth"]*ratio
+    path = f'M0 {period}L{period} 0 M{-period} {period}L{period} {-period} M0 {2*period}L{2*period} 0'
+    box = f'x="{x}" y="{y}" width="{width}" height="{height}" rx="{radius}"'
+    dark = '#'+''.join(f'{round(v*.67):02x}' for v in ImageColor.getrgb(color))
+    light = c4_tint(color, .8)
+    return (f'<defs><clipPath id="{key}-clip"><rect {box}/></clipPath>'
+            f'<linearGradient id="{key}-fill" x1="0%" y1="0%" x2="0%" y2="100%">'
+            f'<stop stop-color="{c4_tint(color,.18)}"/><stop offset="1" stop-color="{c4_tint(color,.34)}"/></linearGradient>'
+            f'<filter id="{key}-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="{halo}"/></filter>'
+            f'<pattern id="{key}-lines" x="{x}" y="{y}" width="{period}" height="{period}" patternUnits="userSpaceOnUse">'
+            f'<path d="{path}" transform="translate(0,{-offset})" stroke="{dark}" stroke-opacity=".15" stroke-width="{line}"/>'
+            f'<path d="{path}" stroke="{light}" stroke-opacity=".10" stroke-width="{line}" filter="url(#{key}-glow)"/>'
+            f'<path d="{path}" stroke="{light}" stroke-opacity=".43" stroke-width="{line}"/></pattern></defs>'
+            f'<g data-c4-bar="true" clip-path="url(#{key}-clip)"><rect {box} fill="url(#{key}-fill)"/>'
+            f'<rect {box} fill="url(#{key}-lines)"/><rect {box} fill="none" stroke="{color}" stroke-opacity=".42" stroke-width="{.55*ratio}"/></g>')
 
 
 def paint_chip_segment(image, box, color):
@@ -20,8 +59,8 @@ def paint_chip_segment(image, box, color):
     scale = 3
     sw, sh = (right - left) * scale, (bottom - top) * scale
     # Reference C4 bar width in its 100 dpi design coordinate system.
-    ratio = width / (1400 * .825 / 6.2 * .53)
-    spacing, line_width, offset, halo = (v * ratio for v in (12, .68, 1.1, .95))
+    ratio = width / C4_STYLE["referenceWidth"]
+    spacing, line_width, offset, halo = (C4_STYLE[k] * ratio for k in ("spacing", "lineWidth", "offset", "halo"))
     base = tuple(v / 255 for v in ImageColor.getrgb(color))
     dark = tuple(v * .67 for v in base)
     light = tuple(v * .20 + .80 for v in base)

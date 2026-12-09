@@ -5,6 +5,7 @@ from html import escape
 
 from cluster_parameters import POWER_COLUMNS, it_kw
 from h200_report import weights
+from chip_chart_style import C4_STYLE
 
 
 def upside_section(h200, section, link, image_dir, source_url, popup):
@@ -32,6 +33,7 @@ def upside_section(h200, section, link, image_dir, source_url, popup):
     tpu_power = {mode: it_kw(h200.power_parameters, "8I", mode) for mode in POWER_COLUMNS}
     mix = h200.rules["Colossus 1+2 早期合约"]["low"]
     settings = {
+        "chartStyle": C4_STYLE,
         "years": years,
         "t4Net": float(peak["T4"] / h200.base),
         "t4Replace": float((peak["T4"] - peak["T3"]) / h200.base),
@@ -71,10 +73,6 @@ def upside_section(h200, section, link, image_dir, source_url, popup):
     <div class="stock-chart upside-plot">
       <svg id="upside-chart" viewBox="0 0 900 300" role="img" aria-labelledby="upside-chart-title">
         <title id="upside-chart-title">年度中档与增量试算，单位为万颗 H200 SXM 等效</title>
-        <defs><pattern id="upside-hatch" width="7" height="7" patternUnits="userSpaceOnUse">
-          <rect width="7" height="7" fill="#ede7f6"/>
-          <path d="M-2 2L2 -2 M0 7L7 0 M5 9L9 5" stroke="#735693" stroke-width="1.3"/>
-        </pattern></defs>
         <g id="upside-bars"></g>
       </svg>
       {"".join(f'<button type="button" class="segment" data-upside-bar="{key}" data-proof="upside-proof-{key}" aria-label="{label}依据" aria-haspopup="dialog" aria-controls="source-panel" aria-expanded="false"></button>' for key, label in [("aws","AWS Trainium4"),("space","SpaceX 扩约"),("google","Google 后续 TPU")])}
@@ -122,6 +120,6 @@ def upside_section(h200, section, link, image_dir, source_url, popup):
 <noscript><p>启用 JavaScript 后可使用增量试算。中档和证据仍可在年度表中查阅。</p></noscript>
 """
     section("h200-upside","远期增量试算 · 2027–2030 年",
-            '<p>先选年份，再填入该年末可用的增量假设。输入按同批次累计，图中扣除该年中档已计入的同批次增量。斜纹表示试算增量，单位为万颗 H200 SXM 等效，合计使用未舍入值。</p>',
+            '<p>先选年份，再填入该年末可用的增量假设。输入按同批次累计，图中扣除该年中档已计入的同批次增量。绿色柱为中档与合计，紫色悬浮柱为试算增量；斜纹仅作装饰。单位为万颗 H200 SXM 等效，合计使用未舍入值。</p>',
             templates, controls, f'<script id="upside-data" type="application/json">{data}</script>',
             '<p>'+link("规格、原文及年度增量扣减设置", source_url)+'</p>')
