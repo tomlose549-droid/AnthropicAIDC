@@ -330,7 +330,6 @@ for row in stock.rows:
             "formula": f"将博通管理层发言实录中约1.0 GW的Ironwood部署规模，按本项目采用的集群IT功率口径计为{report_number(MID_IRONWOOD_MW)} IT MW。"
                        f"TPU7x（Ironwood）按 {report_number(MID_IRONWOOD_MW)} IT MW × 1,000 kW/MW ÷ {report_number(ironwood_kw, 3)} kW/颗，"
                        f"约 {ironwood_count:,} 颗，即{stock_number('芯片', ironwood_count)}万颗。"
-                       "每颗分摊功耗包含芯片及配套IT设备；计算使用未四舍五入的集群功耗参数。"
                        "\n具体AIDC园区未披露"}
     groups.setdefault(key, []).append(entry)
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,

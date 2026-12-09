@@ -496,7 +496,9 @@
       "EPOCHGW"
     ],
     "urls": [
-      "https://epoch.ai/data/ai-chip-owners-documentation/methodology"
+      "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
+      "https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=approximately%201%2C700%20watts%20of%20IT%20power%20per%20chip",
+      "https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=Calculated%20as%20960%20watts"
     ],
     "quotes": [
       "roughly 600,000 TPUv7 chips, assuming approximately 1,700 watts of IT power per chip"
@@ -3955,6 +3957,31 @@
     "support": [],
     "gaps": [],
     "registered": "2026-12-06"
+  },
+  "https://epoch.ai/data-insights/gpus-power-usage-in-ai-data-centers": {
+    "id": "SRC-74c157af192f",
+    "title": "GPUs account for about 40% of power usage in AI data centers",
+    "publisher": "",
+    "url": "https://epoch.ai/data-insights/gpus-power-usage-in-ai-data-centers",
+    "dates": [],
+    "locations": [],
+    "uses": [
+      "GitHub Pages 展示页"
+    ],
+    "data": [],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [],
+    "urls": [
+      "https://epoch.ai/data-insights/gpus-power-usage-in-ai-data-centers",
+      "https://epoch.ai/data-insights/gpus-power-usage-in-ai-data-centers#:~:text=IT%20power%20overhead%20factor"
+    ],
+    "quotes": [],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
   },
   "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E8%8A%AF%E7%89%87%E4%B8%8E%E9%9B%86%E7%BE%A4%E5%8A%9F%E8%80%97%E6%8A%98%E7%AE%97.xlsx": {
     "id": "SRC-0e68cb3c1796",
