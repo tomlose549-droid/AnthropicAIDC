@@ -108,9 +108,11 @@
       }
       if (row.analysis) {
         detail.append(node("p", row.analysis.summary));
-        const formula = node("details");
-        formula.append(node("summary", "折算公式"), ...row.analysis.formula.split("\n").map(line => node("p", line)));
-        detail.append(formula);
+        if (row.analysis.formula) {
+          const formula = node("details");
+          formula.append(node("summary", "折算公式"), ...row.analysis.formula.split("\n").map(line => node("p", line)));
+          detail.append(formula);
+        }
       } else {
         detail.append(node("p", "研究采用 · " + row.reason));
       }

@@ -13,7 +13,7 @@ from urllib.parse import quote
 from cluster_parameters import (WORKBOOK_NAME, PARAMETER_SOURCE_IDS, chip_count, it_kw, load_aws_sensitivity, load_parameters,
                                 parameter_section, source_id, trainium_mix)
 from stock_report import CHIP_GRADES, DISPLAY_UNITS, GRADES, YearEndStock, display_value, report_number, stock_number
-from h200_report import H200Report
+from h200_report import H200Report, MID_IRONWOOD_MW
 from popup_presentation import PopupPresentation
 from source_library import Library
 from upside_report import upside_section
@@ -318,6 +318,10 @@ for row in stock.rows:
                        f"Trainium2 按 {report_number(t2_mw)} IT MW ÷ {report_number(t2_kw, 3)} kW/颗，约 {t2_count:,} 颗。"
                        f"Trainium3 按 {report_number(t3_mw)} IT MW ÷ {report_number(t3_kw, 3)} kW/颗，约 {t3_count:,} 颗。"
                        "\n具体AIDC园区未披露"}
+    elif row["指标"] == "芯片" and row["批次"] == "2026 TPU 扩容批次":
+        entry["analysis"] = {
+            "summary": f"总功率{report_number(MID_IRONWOOD_MW)} IT MW，按TPU7x（Ironwood）芯片，"
+                       f"折算TPU7x（Ironwood）芯片约{stock_number('芯片', row['采用值'])}万颗。"}
     groups.setdefault(key, []).append(entry)
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,
                       "archiveLinks": archive_links},
