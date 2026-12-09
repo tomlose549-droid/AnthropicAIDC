@@ -61,5 +61,7 @@ class PopupPresentation:
 
     def source_line(self, key, link):
         source = self.sources[key]
+        if source.get("announcement"):
+            return f'<span class="popup-source">{link(source["announcement"], source["url"])}</span>'
         text = f'{source["month"]} · {source["publisher"]} · '
         return f'<span class="popup-source">{escape(text)}{link(source["label"], source["url"])}</span>'

@@ -38,6 +38,13 @@
     "month": "2026.09",
     "publisher": "博通",
     "label": "财年三季度财报会",
+    "announcement": "博通（2026.09）发布的财报会资料",
+    "chipBatch": {
+      "name": "2026 TPU 扩容批次",
+      "caption": "Google 扩容{quantity} · TPU7x（Ironwood）",
+      "announcement": "博通（2026.09）发布的财报会资料",
+      "site": "具体AIDC园区未披露"
+    },
     "url": "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call",
     "support": "支持部署功率"
   },
@@ -52,6 +59,13 @@
     "month": "2026.06",
     "publisher": "NVIDIA",
     "label": "Claude 在 Azure 上线公告",
+    "announcement": "NVIDIA（2026.06）发布的官方公告",
+    "chipBatch": {
+      "name": "Azure GPU 批次",
+      "caption": "Azure 新增{quantity} · GB300",
+      "announcement": "NVIDIA（2026.06）发布的官方公告",
+      "site": "具体AIDC园区未披露"
+    },
     "support": "支持型号与上线"
   },
   "H03": {

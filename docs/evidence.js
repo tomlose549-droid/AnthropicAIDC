@@ -67,6 +67,7 @@
   }
   function sourceLine(id, announcement) {
     const source = popupSources[id];
+    announcement = announcement ?? source.announcement;
     const line = node("span");
     line.className = "popup-source";
     if (!announcement) line.append(source.month + " · " + source.publisher + " · ");
