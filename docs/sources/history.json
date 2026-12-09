@@ -60,12 +60,14 @@
     "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/",
     "dates": [
       "2026.09",
+      "2026-09-09",
       "2026-09",
       "会议文字稿 2026-09"
     ],
     "locations": [
       "Broadcom · 2027 年 8i 与 2028 年新增路线图（管理层发言实录）",
       "Broadcom · Q3 FY2026 Earnings Call（管理层发言实录）",
+      "Hock Tan发言中“Moving on to Anthropic”所在段落；2026-09-09为实录页面发布日期，会议日期页面另列为2026-09-02",
       "管理层 AWS 之外的 Anthropic TPU 路线说明，Ironwood 部署与后续 TPU 8i"
     ],
     "uses": [
@@ -104,7 +106,8 @@
     ],
     "urls": [
       "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/",
-      "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call"
+      "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call",
+      "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/#:~:text=the%201%20gigawatt%20of%20Ironwood%20we%20are%20deploying%20in%202026"
     ],
     "quotes": [
       "We expect Anthropic to deploy another 5 gigawatts of TPU version 8i in 2027.",

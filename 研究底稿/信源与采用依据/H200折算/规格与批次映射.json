@@ -162,7 +162,18 @@
       "quote": "once all capacity has been delivered, which we expect in December 2026"
     },
     "AVGOQ3": {
-      "title": "Broadcom · Q3 FY2026 Earnings Call（管理层发言实录）",
+      "title": "Broadcom (AVGO) Q3 2026 Earnings Call Transcript",
+      "hideTitleLink": true,
+      "date": "2026-09-09",
+      "displayLocation": "Broadcom管理层发言实录（2026-09-09）· 《Broadcom (AVGO) Q3 2026 Earnings Call Transcript》· Hock Tan发言中“Moving on to Anthropic”所在段落",
+      "location": "Hock Tan发言中“Moving on to Anthropic”所在段落；2026-09-09为实录页面发布日期，会议日期页面另列为2026-09-02",
+      "passages": [
+        {
+          "label": "发言实录·Hock Tan发言（Anthropic段）",
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/#:~:text=the%201%20gigawatt%20of%20Ironwood%20we%20are%20deploying%20in%202026",
+          "text": "the 1 gigawatt of Ironwood we are deploying in 2026"
+        }
+      ],
       "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/",
       "quote": "the 1 gigawatt of Ironwood we are deploying in 2026"
     },

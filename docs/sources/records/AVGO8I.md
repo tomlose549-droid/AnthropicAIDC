@@ -2,7 +2,7 @@
 
 - 信源 ID AVGO8I、AVGOQ3、PWR-IRONDEP
 - 发布方 Broadcom
-- 日期 2026.09 · 2026-09 · 会议文字稿 2026-09
+- 日期 2026.09 · 2026-09-09 · 2026-09 · 会议文字稿 2026-09
 - 原文 <https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-06
@@ -27,6 +27,7 @@
 
 - Broadcom · 2027 年 8i 与 2028 年新增路线图（管理层发言实录）
 - Broadcom · Q3 FY2026 Earnings Call（管理层发言实录）
+- Hock Tan发言中“Moving on to Anthropic”所在段落；2026-09-09为实录页面发布日期，会议日期页面另列为2026-09-02
 - 管理层 AWS 之外的 Anthropic TPU 路线说明，Ironwood 部署与后续 TPU 8i
 
 ## 引用位置
@@ -54,6 +55,7 @@
 ## 其他入口
 
 - <https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call>
+- <https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/#:~:text=the%201%20gigawatt%20of%20Ironwood%20we%20are%20deploying%20in%202026>
 
 ## 引用短摘
 

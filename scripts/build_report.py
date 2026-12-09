@@ -59,7 +59,7 @@ for code, source in power_sources.items():
                                      "passages": [{"text": "信源定位摘要 · " + source["可复核内容"]}]}
 h200 = H200Report(h200_path, stock, {**excerpts, **extra_excerpts}, power_parameters, aws_t2_share, power_sources, aws_2026_it_mw)
 for key, ref in h200.refs.items():
-    extra_excerpts[key] = {**ref, "passages":[{"text":ref["quote"]}]}
+    extra_excerpts[key] = {**ref, "passages": ref.get("passages", [{"text": ref["quote"]}])}
 excerpts = {**excerpts, **extra_excerpts}
 popup = PopupPresentation(EVIDENCE / "浮框资料索引.json", {**excerpts, **h200.specs})
 for row in stock.rows:
