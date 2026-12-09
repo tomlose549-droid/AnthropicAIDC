@@ -31,7 +31,12 @@
     const s = sources[id];
     const article = node("article");
     const location = presentation?.location ?? s.displayLocation ?? [s.publisher, s.date, s.location].join(" · ");
-    article.append(externalLink(s.title, s.url), node("small", location));
+    if (s.sourceLabel) {
+      const introduction = node("p");
+      introduction.append(externalLink(s.sourceLabel, s.titleUrl ?? s.url));
+      article.append(introduction);
+    }
+    article.append(externalLink(s.title, s.titleUrl ?? s.url), node("small", location));
     for (const p of presentation?.passages ?? s.passages) {
       if (!p.batches || p.batches.includes(batch)) {
         if (p.paragraph || p.label) {
@@ -46,7 +51,7 @@
         article.append(excerpt);
       }
     }
-    if (s.indexedUrl !== s.url) article.append(externalLink(s.indexedLabel ?? "底稿收录的完整文件", s.indexedUrl));
+    if (!s.hideIndexedLink && s.indexedUrl !== s.url) article.append(externalLink(s.indexedLabel ?? "底稿收录的完整文件", s.indexedUrl));
     return article;
   }
   function linkArchive(article) {

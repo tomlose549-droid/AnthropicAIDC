@@ -21,11 +21,13 @@
   },
   "PWR-CTSC": {
     "title": "A US-China Net Assessment in AI Compute",
+    "sourceLabel": "Center for Technology & Statecraft（2026.12）发布的研究报告",
+    "titleUrl": "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total",
+    "hideIndexedLink": true,
     "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95",
     "date": "2026-12-03",
     "location": "PDF 第 95 页底部，附录 D 的 Anthropic 小节，Amazon Trainium 条目",
-    "displayLocation": "Center for Technology & Statecraft 发布的研究报告（2026-12-03）·PDF第95页",
-    "indexedLabel": "报告网页版",
+    "displayLocation": "Center for Technology & Statecraft研究报告（2026-12-03）·PDF第95页",
     "passages": [
       {
         "label": "研究报告·第95页",
