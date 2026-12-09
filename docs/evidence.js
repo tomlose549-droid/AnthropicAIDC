@@ -37,7 +37,8 @@
       introduction.append(externalLink(s.sourceLabel, s.titleUrl ?? s.url));
       article.append(introduction);
     }
-    article.append(externalLink(s.title, s.titleUrl ?? s.url), node("small", location));
+    if (!s.hideTitleLink) article.append(externalLink(s.title, s.titleUrl ?? s.url));
+    article.append(node("small", location));
     for (const p of presentation?.passages ?? s.passages) {
       if (!p.batches || p.batches.includes(batch)) {
         if (p.paragraph || p.label) {
