@@ -110,16 +110,36 @@ def parameter_evidence(chip, power_sources, excerpts, link, index_url):
             f'<p>{escape(summary)}</p>' + link("信源资料索引", index_url + "#" + quote(source_id(code)))
             + '</article>')
     if chip["ID"] == "I7":
-        citation = excerpts["EPOCHGW"]
         adopted = report_number(chip["中档 IT kW/颗"], 3)
+        pod = report_number(chip["架内 kW/颗"], 3)
+        network, storage, management = (
+            report_number(chip[key], 3)
+            for key in ("外部网络 kW/颗", "共享存储 kW/颗", "控制等 kW/颗"))
+        epoch_url = "https://epoch.ai/data/ai-chip-owners-documentation/methodology"
+        overhead_url = "https://epoch.ai/data-insights/gpus-power-usage-in-ai-data-centers"
         articles.append(
-            '<article>' + link(citation["title"], citation["url"])
-            + '<small>Epoch AI 方法说明 · Google TPU 小节及脚注18</small>'
-            + f'<blockquote lang="en">{escape(citation["passages"][0]["text"])}</blockquote>'
+            '<article>' + link("AI chip owners documentation – Methodology", epoch_url)
+            + '<small>Epoch AI 方法说明 · Google TPU 小节及脚注18（核查于2026-12-10）</small>'
+            + link("方法说明·Google TPU 小节", epoch_url + "#:~:text=approximately%201%2C700%20watts%20of%20IT%20power%20per%20chip")
+            + '<blockquote lang="en">approximately 1,700 watts of IT power per chip</blockquote>'
+            + link("方法说明·脚注18", epoch_url + "#:~:text=Calculated%20as%20960%20watts")
+            + '<blockquote lang="en">960 watts of thermal design power (TDP) per chip</blockquote>'
             + link("信源资料索引", index_url + "#EPOCHGW")
-            + f'<p>对照估计（未采用）：Epoch AI 按约 1.700 IT kW/颗，将 1 GW 折算为约60.0万颗 TPUv7；'
-              f'其中包含 IT 配套功耗分摊。本项目中档采用 {adopted} IT kW/颗，两者假设不同，'
-              'Epoch AI 的数值不作为本项目中档折算参数。</p></article>')
+            + '</article><article>'
+            + link("GPUs account for about 40% of power usage in AI data centers", overhead_url)
+            + '<small>Epoch AI（2025-12-18）发布的数据研究 · Data 小节</small>'
+            + '<p>研究区分芯片、服务器、全部 IT 设备与整站功率；IT 配套系数基于 GPU 服务器和参考架构，未给出 Ironwood 专属设备清单。</p>'
+            + link("数据研究·IT 配套系数", overhead_url + "#:~:text=IT%20power%20overhead%20factor")
+            + '</article>'
+            + '<h4>功耗口径与采用值</h4>'
+            + f'<p><strong>本项目中档继续采用 {adopted} IT kW/颗。</strong>这是每颗分摊集群 IT 功耗的项目估算，不是原厂单芯片 TDP。</p>'
+            + f'<p>原厂 Pod 参照：Google 披露9,216颗、接近10 MW，按10,000 kW ÷ 9,216颗约为 {pod} kW/颗。'
+              '原文未逐项拆分主机、网络及其他配套边界，不能直接认定为芯片 TDP 或完整数据中心 IT 功耗。</p>'
+            + f'<p>项目分摊公式：Pod 参照 {pod} + 外部网络 {network} + 共享存储 {storage} + 管理节点 {management}'
+              f' ≈ {adopted} IT kW/颗。后三项为项目假设，计算保留完整精度；是否与 Pod 已含设备重叠仍待核实。</p>'
+            + '<p>单芯片参考：959 W 来自 Stanford CS149 课程材料，为第三方参考估值；本次核查的 Google Cloud 技术参数表未列出单颗 TDP。</p>'
+            + '<p>Epoch 对照（未采用）：正文约为 1.700 IT kW/颗，脚注18按960 W × 1.7倍 IT 配套系数推导，算术结果为1.632 IT kW/颗。'
+              '两者分别保留为正文近似值与脚注计算值；配套系数不是 PUE，也不是 Ironwood 原厂参数。上述对照值均不参与本项目年度数量及 H200 等效重算。</p>')
     return "".join(articles)
 
 
