@@ -4,6 +4,7 @@ from decimal import Decimal
 from html import escape
 import json
 from math import ceil
+from urllib.parse import quote
 
 from cluster_parameters import chip_count, it_kw, parameter_evidence, trainium_mix
 from stock_report import GRADES, report_number as number, stock_number
@@ -106,9 +107,16 @@ class H200Report:
             introduction = (f'<p class="popup-source">{link(s["sourceLabel"] + " ↗", s.get("titleUrl", s["url"]))}</p>'
                             if s.get("sourceLabel") else "")
             passage = next((p for p in s.get("passages", []) if p["text"] == s["quote"]), {})
-            position = (f'<p>{link(passage["label"] + " ↗", passage.get("url", s["url"]))}</p>'
-                        if passage.get("label") else "")
-            return (f'<article>{introduction}<small>{escape(s["displayLocation"])}</small>{position}'
+            label = passage.get("label")
+            location = s["displayLocation"]
+            if passage.get("paragraph"):
+                label = "官方公告·" + passage["paragraph"]
+                location = location.rsplit("·", 1)[0] + "· " + passage["paragraph"]
+            address = passage.get("url", s["url"])
+            if passage.get("paragraph") and not passage.get("url"):
+                address += "#:~:text=" + quote(passage["text"], safe="").replace("-", "%2D")
+            position = f'<p>{link(label + " ↗", address)}</p>' if label else ""
+            return (f'<article data-source-url="{escape(s["url"], quote=True)}">{introduction}<small>{escape(location)}</small>{position}'
                     f'<blockquote lang="en">{escape(s["quote"])}</blockquote></article>')
         return (f'<article>{link(s["title"], s["url"])}'
                 f'<blockquote lang="en">{escape(s["quote"])}</blockquote></article>')

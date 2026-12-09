@@ -1,8 +1,9 @@
 {
   "AWS01": {
     "title": "Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute",
+    "hideTitleLink": true,
     "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
-    "displayLocation": "Anthropic官方公告（2026-04-20）·第2段",
+    "displayLocation": "Anthropic官方公告（2026-04-20）· 《Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute》· 第2段",
     "passages": [
       {
         "paragraph": "第2段",
@@ -12,6 +13,7 @@
         ]
       },
       {
+        "paragraph": "首段",
         "text": "nearly 1GW total of Trainium2 and Trainium3 capacity coming online by the end of 2026.",
         "batches": [
           "新增 Trainium 混合批次"

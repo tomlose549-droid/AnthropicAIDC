@@ -68,6 +68,11 @@
 - 历史测算引用
 - 芯片与集群功耗折算.xlsx · 信源表 AWS01
 
+## 其他入口
+
+- <https://www.anthropic.com/news/anthropic-amazon-compute#:~:text=we%20currently%20use%20over%20one%20million%20Trainium2%20chips>
+- <https://www.anthropic.com/news/anthropic-amazon-compute#:~:text=nearly%201GW%20total%20of%20Trainium2%20and%20Trainium3%20capacity%20coming%20online%20by%20the%20end%20of%202026>
+
 ## 引用短摘
 
 > we currently use over one million Trainium2 chips

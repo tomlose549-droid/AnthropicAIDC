@@ -30,6 +30,7 @@
   function sourceArticle(id, batch, presentation) {
     const s = sources[id];
     const article = node("article");
+    article.dataset.sourceUrl = s.url;
     const location = presentation?.location ?? s.displayLocation ?? [s.publisher, s.date, s.location].join(" · ");
     if (s.sourceLabel) {
       const introduction = node("p");
@@ -57,7 +58,7 @@
     return article;
   }
   function linkArchive(article) {
-    const url = article.querySelector("a").getAttribute("href");
+    const url = article.dataset.sourceUrl ?? article.querySelector("a")?.getAttribute("href");
     if (archiveLinks[url]) {
       const index = node("small");
       index.append(externalLink("信源资料索引", "sources/index.html#" + encodeURIComponent(archiveLinks[url])));
