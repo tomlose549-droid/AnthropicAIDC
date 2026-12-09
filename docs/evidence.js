@@ -33,6 +33,7 @@
     const location = presentation?.location ?? s.displayLocation ?? [s.publisher, s.date, s.location].join(" · ");
     if (s.sourceLabel) {
       const introduction = node("p");
+      introduction.className = "popup-source";
       introduction.append(externalLink(s.sourceLabel, s.titleUrl ?? s.url));
       article.append(introduction);
     }
