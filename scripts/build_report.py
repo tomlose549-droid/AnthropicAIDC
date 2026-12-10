@@ -312,6 +312,7 @@ sources = {key: {**excerpt, "publisher": stock.sources[key]["发布方"],
                  "location": excerpt.get("location", stock.sources[key]["原文定位"])}
            for key, excerpt in excerpts.items()}
 popup_2025 = json.loads((EVIDENCE / "浮框展示/2025芯片C.json").read_text(encoding="utf-8"))
+popup_2026_bc = json.loads((EVIDENCE / "浮框展示/2026芯片BC.json").read_text(encoding="utf-8"))["entries"]
 groups = {}
 for row in stock.rows:
     key = "/".join(row[column] for column in ("指标", "年末", "等级"))
@@ -362,10 +363,21 @@ for row in stock.rows:
     if key == "芯片/2026/D" and row["批次"] == "2026 TPU 扩容批次":
         entry["presentation"] = {**popup.sources[primary]["chipBatch"],
                                  "caption": "Google 新增{quantity} · TPU7x（Ironwood）"}
+    for config in popup_2026_bc:
+        if key == config["group"] and row["批次"] == config["batch"]:
+            entry["sources"] = config["sources"]
+            entry["presentation"] = config["presentation"]
+            entry["panelHeading"] = config["panelHeading"]
+            entry["sourceOverrides"] = {key: {**sources[key], **override}
+                                        for key, override in config["sourceOverrides"].items()}
+            values = {"chip_count": f"{int(row['采用值']):,}", "wan_count": stock_number("芯片", row["采用值"])}
+            entry["analysis"] = {key: template.format(**values) for key, template in config["analysis"].items()}
     azure_analysis = azure_2026_analysis(row, power_parameters, stock.rows)
     if azure_analysis:
         entry["analysis"] = azure_analysis
     groups.setdefault(key, []).append(entry)
+assert_locked_popup(EVIDENCE / "浮框展示/2025芯片C已确认.json",
+                    {"groups": groups, "sources": sources, "popupSources": popup.sources})
 assert_locked_popup(EVIDENCE / "浮框展示/2026芯片D已确认.json",
                     {"groups": groups, "sources": sources, "popupSources": popup.sources})
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,

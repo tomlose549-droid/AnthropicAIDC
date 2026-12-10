@@ -948,6 +948,17 @@
       "use": "芯片与集群功耗折算.xlsx · 信源表 规格 MI · 主页面「芯片与集群功耗参数」· Instinct MI455X / Helios",
       "datum": "Instinct MI455X，项目采用 5,033 TFLOPS/颗（FP16）。",
       "state": "已引用"
+    },
+    {
+      "id_": "JPM",
+      "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=74",
+      "title": "J.P. Morgan Asset & Wealth Management AI Tracker",
+      "publisher": "J.P. Morgan Asset & Wealth Management",
+      "dates": "2026.12",
+      "location": "2026年12月版，PDF第74页，附录A[a]，GPU mix assumptions",
+      "use": "2026年黄色芯片柱段：型号配比依据",
+      "datum": "当前12月版在第74页列示GB300 29.2%、GB200 9.2%、H200 15.4%、H100 46.2%。旧底稿第59页指向此前版本；本次仅更正2026年黄色浮框的当前版定位。",
+      "state": "已引用"
     }
   ],
   "copies": {

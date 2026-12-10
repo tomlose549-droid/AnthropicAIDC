@@ -1,0 +1,109 @@
+{
+  "entries": [
+    {
+      "group": "芯片/2026/B",
+      "batch": "Trainium2 基础批次",
+      "sources": [
+        "AWS01",
+        "AWSDEC"
+      ],
+      "panelHeading": {
+        "title": "2026 年 · 投产算力芯片 · {quantity}",
+        "subtitle": "确定数据"
+      },
+      "presentation": {
+        "caption": "AWS 在用{quantity} · Trainium2",
+        "announcement": "Anthropic（2026.04）发布的官方公告",
+        "site": ""
+      },
+      "sourceOverrides": {
+        "AWS01": {
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "displayLocation": "Anthropic官方公告（2026-04-20）· 《Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute》· 第2段",
+          "passages": [
+            {
+              "label": "官方公告·第2段",
+              "url": "https://www.anthropic.com/news/anthropic-amazon-compute#:~:text=we%20currently%20use%20over%20one%20million%20Trainium2%20chips",
+              "text": "we currently use over one million Trainium2 chips"
+            }
+          ]
+        },
+        "AWSDEC": {
+          "sourceLabel": "Amazon（2026.12）发布的官方公告",
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "date": "2026-12-01",
+          "displayLocation": "Amazon官方公告（2026-12-01）· 《Amazon unveils Trainium3SR, a faster AI inference chip, plus new Trainium, Graviton, and Nitro advancements》· “From chatbots to robots, Trainium is already at work”小节首段",
+          "passages": [
+            {
+              "label": "官方公告·Trainium应用小节首段",
+              "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip#:~:text=Anthropic%27s%20Claude%20models%20run%20on%20more%20than%201%20million%20Trainium2%20chips",
+              "text": "Anthropic's Claude models run on more than 1 million Trainium2 chips"
+            }
+          ]
+        }
+      },
+      "analysis": {
+        "summary": "2026年末按AWS在用Trainium2芯片的披露下限{wan_count}万颗计入。",
+        "formula": "依据Anthropic（2026-04-20）和Amazon（2026-12-01）官方公告披露的“超过100万颗Trainium2芯片”，取披露下限{wan_count}万颗作为2026年末算力芯片规模。"
+      }
+    },
+    {
+      "group": "芯片/2026/C",
+      "batch": "Colossus 1+2 早期合约",
+      "sources": [
+        "H03",
+        "JPM"
+      ],
+      "panelHeading": {
+        "title": "2026 年 · 合约算力芯片 · {quantity}",
+        "subtitle": "按早期合约估算"
+      },
+      "presentation": {
+        "caption": "SpaceX 早期合约{quantity} · NVIDIA GPU",
+        "announcement": "SpaceX（2026.06）发布的招股书",
+        "site": ""
+      },
+      "sourceOverrides": {
+        "H03": {
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "displayLocation": "SpaceX招股书（2026-06-11）· 《Space Exploration Technologies Corp. Form 424B4》· 原文第147页，Compute Services Agreements with Third Parties的Anthropic段",
+          "passages": [
+            {
+              "label": "招股书·第147页（Anthropic协议）",
+              "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm#:~:text=Compute%20capacity%20provided%20includes%20approximately%20325%2C000%20NVIDIA%20GPUs",
+              "text": "Compute capacity provided includes approximately 325,000 NVIDIA GPUs"
+            },
+            {
+              "label": "招股书·第147页（交付节奏）",
+              "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm#:~:text=with%20capacity%20ramping%20in%20May%20and%20June%202026%20at%20a%20reduced%20fee",
+              "text": "with capacity ramping in May and June 2026 at a reduced fee"
+            }
+          ]
+        },
+        "JPM": {
+          "sourceLabel": "J.P. Morgan（2026.12）发布的投资策略资料",
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=74",
+          "titleUrl": "https://am.jpmorgan.com/us/en/asset-management/liq/insights/market-insights/eye-on-the-market/",
+          "date": "2026-12",
+          "displayLocation": "J.P. Morgan投资策略资料（2026.12）· 《J.P. Morgan Asset & Wealth Management AI Tracker》· PDF第74页，附录A[a]（型号配比假设）",
+          "passages": [
+            {
+              "label": "策略资料·第74页",
+              "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=74",
+              "text": "29.2% GB300 GPUs, 9.2% GB200 GPUs, 15.4% H200 GPUs and 46.2% H100 GPUs"
+            }
+          ]
+        }
+      },
+      "analysis": {
+        "summary": "按SpaceX早期合约约{wan_count}万颗NVIDIA GPU计入2026年末规模，型号采用GB300、GB200、H200和H100配比。",
+        "formula": "依据SpaceX（2026-06-11）招股书披露的约325,000颗NVIDIA GPU，取{wan_count}万颗作为早期合约规模，假设2026年完成爬坡并留用至年末。按J.P. Morgan资料中的型号配比假设，GB300占29.2%、GB200占9.2%、H200占15.4%、H100占46.2%。这是按协议颗数采用的批次；后续扩约不据此追加数量。"
+      }
+    }
+  ]
+}

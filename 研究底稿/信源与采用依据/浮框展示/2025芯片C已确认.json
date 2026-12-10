@@ -1,0 +1,114 @@
+{
+  "group": "芯片/2025/C",
+  "label": "2025年黄色柱状图浮框",
+  "approved_commit": "54d001a848aef9ab349013aafac1b06d8d1c8019",
+  "approval_date": "2026-12-11",
+  "rule": "用户已确定并要求锁定。任何数字或文字变更必须先取得用户明确同意，不得自行更新快照。",
+  "snapshot": {
+    "rows": [
+      {
+        "name": "Trainium2 基础批次",
+        "value": 50.0,
+        "unit": "万颗",
+        "caption": "AWS 基础 · Trainium2",
+        "site": "该年采用 Rainier 项目规模。",
+        "reason": "Rainier 年内接近 50 万颗，取代表值，假定年底仍供客户使用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。",
+        "sources": [
+          "AWS03",
+          "AWS05"
+        ],
+        "presentation": {
+          "caption": "AWS 投产{quantity} · Trainium2",
+          "announcement": "Amazon（2025.10）发布的官方公告",
+          "site": ""
+        },
+        "panelHeading": {
+          "title": "2025 年 · 投产算力芯片 · {quantity}",
+          "subtitle": "确定数据"
+        },
+        "sourceOverrides": {
+          "AWS03": {
+            "title": "Amazon.com Announces Third Quarter Results",
+            "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/",
+            "passages": [
+              {
+                "label": "官方公告·业绩亮点第2条",
+                "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/#:~:text=Launched%20Project%20Rainier%2C%20a%20massive%20AI%20compute%20cluster%20containing%20nearly%20500%2C000%20Trainium2%20chips",
+                "text": "Launched Project Rainier, a massive AI compute cluster containing nearly 500,000 Trainium2 chips"
+              }
+            ],
+            "publisher": "Amazon IR",
+            "indexedUrl": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/",
+            "date": "2025-10-30",
+            "location": "HTML无固定页码；Some other highlights，第2个bullet",
+            "hideTitleLink": true,
+            "hideIndexedLink": true,
+            "displayLocation": "Amazon官方公告（2025-10-30）· 《Amazon.com Announces Third Quarter Results》· 业绩亮点第2条"
+          },
+          "AWS05": {
+            "title": "AWS activates Project Rainier: One of the world’s largest AI compute clusters comes online",
+            "url": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
+            "passages": [
+              {
+                "label": "官方公告·开头要点第1条",
+                "url": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster#:~:text=Project%20Rainier%20is%20now%20in%20use%2C%20featuring%20one%20of%20the%20world%27s%20largest%20AI%20compute%20clusters%20with%20nearly%20half%20a%20million%20Trainium2%20chips.",
+                "text": "Project Rainier is now in use, featuring one of the world's largest AI compute clusters with nearly half a million Trainium2 chips."
+              }
+            ],
+            "publisher": "Amazon",
+            "indexedUrl": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
+            "date": "2025-10-29",
+            "location": "HTML无固定页码；开头bullet/正文；A mountain of compute；From traditional to ultra；Sustainability at scale",
+            "sourceLabel": "Amazon（2025.10）更新的官方公告",
+            "hideTitleLink": true,
+            "hideIndexedLink": true,
+            "date_published": "2025-06-24",
+            "date_updated": "2025-10-29",
+            "displayLocation": "Amazon官方公告（更新于2025-10-29）· 《AWS activates Project Rainier: One of the world’s largest AI compute clusters comes online》· 开头要点第1条"
+          }
+        },
+        "analysis": {
+          "summary": "2025年末按Project Rainier约50.0万颗Trainium2芯片计入。",
+          "formula": "依据Amazon第三季度业绩公告披露的“接近500,000颗Trainium2芯片”，取50.0万颗作为2025年末算力芯片规模。"
+        }
+      }
+    ],
+    "sources": {
+      "AWS03": {
+        "title": "Amazon.com Announces Third Quarter Results",
+        "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/",
+        "passages": [
+          {
+            "text": "Launched Project Rainier, a massive AI compute cluster containing nearly 500,000 Trainium2 chips, to build and deploy Anthropic’s leading Claude AI models."
+          }
+        ],
+        "publisher": "Amazon IR",
+        "indexedUrl": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/",
+        "date": "2025-10-30",
+        "location": "HTML无固定页码；Some other highlights，第2个bullet"
+      },
+      "AWS05": {
+        "title": "AWS activates Project Rainier: One of the world’s largest AI compute clusters comes online",
+        "url": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
+        "passages": [
+          {
+            "text": "Project Rainier is now in use, featuring one of the world's largest AI compute clusters with nearly half a million Trainium2 chips."
+          }
+        ],
+        "publisher": "Amazon",
+        "indexedUrl": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster",
+        "date": "2025-06-24; page shows updated2025-10-29; retrieved2026-12-01",
+        "location": "HTML无固定页码；开头bullet/正文；A mountain of compute；From traditional to ultra；Sustainability at scale"
+      }
+    },
+    "popupSources": {
+      "AWS03": {
+        "month": "2025.10",
+        "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/",
+        "publisher": "Amazon",
+        "label": "三季度业绩与 Rainier",
+        "support": "支持集群规模"
+      }
+    }
+  }
+}
