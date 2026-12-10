@@ -338,8 +338,7 @@ for row in stock.rows:
             "formula": f"将Center for Technology & Statecraft研究报告的 {report_number(aws_facility_mw)} MW 估计按整站功率处理，"
                        f"除以 AWS 2025 年平均 PUE {aws_pue}，得 {report_number(aws_2026_it_mw)} IT MW。"
                        f"Trainium2 按 {report_number(t2_mw)} IT MW ÷ {report_number(t2_kw, 3)} kW/颗，约 {t2_count:,} 颗。"
-                       f"Trainium3 按 {report_number(t3_mw)} IT MW ÷ {report_number(t3_kw, 3)} kW/颗，约 {t3_count:,} 颗。"
-                       "\n具体AIDC园区未披露"}
+                       f"Trainium3 按 {report_number(t3_mw)} IT MW ÷ {report_number(t3_kw, 3)} kW/颗，约 {t3_count:,} 颗。"}
     elif row["指标"] == "芯片" and row["批次"] == "2026 TPU 扩容批次":
         ironwood_kw = it_kw(power_parameters, "I7")
         ironwood_count = chip_count(MID_IRONWOOD_MW, ironwood_kw)
@@ -350,7 +349,7 @@ for row in stock.rows:
             "formula": f"将博通管理层发言实录中约1.0 GW的Ironwood部署规模，按Epoch AI的IT功率口径{report_number(MID_IRONWOOD_MW)} MW。"
                        f"TPU7x（Ironwood）按 {report_number(MID_IRONWOOD_MW)} IT MW ÷ {report_number(ironwood_kw, 3)} kW/颗，"
                        f"约 {ironwood_count:,} 颗，即{stock_number('芯片', ironwood_count)}万颗。"
-                       "\n具体AIDC园区未披露"}
+                       + ("\n具体AIDC园区未披露" if row["年末"] != "2026" else "")}
     azure_analysis = azure_2026_analysis(row, power_parameters, stock.rows)
     if azure_analysis:
         entry["analysis"] = azure_analysis
