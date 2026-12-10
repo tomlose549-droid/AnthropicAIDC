@@ -78,8 +78,10 @@
     const [metric, year, grade] = key.split("/");
     const rows = groups[key];
     const total = rows.reduce((n, row) => n + row.value, 0);
-    heading.textContent = year + " 年 · " + metric + " · " + grade + " " + grades[grade] + " · " + format.format(total) + " " + rows[0].unit;
-    subheading.textContent = "规模为项目中档估算";
+    heading.textContent = key === "芯片/2026/D"
+      ? year + " 年 · 新增算力芯片 · " + format.format(total) + " " + rows[0].unit
+      : year + " 年 · " + metric + " · " + grade + " " + grades[grade] + " · " + format.format(total) + " " + rows[0].unit;
+    subheading.textContent = key === "芯片/2026/D" ? "推测数据" : "规模为项目中档估算";
     body.replaceChildren();
     for (const row of rows) {
       const detail = node("details");
