@@ -329,7 +329,7 @@ for row in stock.rows:
             "summary": f"总功率{report_number(MID_IRONWOOD_MW)} IT MW，按TPU7x（Ironwood）技术参数，"
                        f"折算TPU7x（Ironwood）芯片约{stock_number('芯片', row['采用值'])}万颗。",
             "formula": f"将博通管理层发言实录中约1.0 GW的Ironwood部署规模，按本项目采用的集群IT功率口径计为{report_number(MID_IRONWOOD_MW)} IT MW。"
-                       f"TPU7x（Ironwood）按 {report_number(MID_IRONWOOD_MW)} IT MW × 1,000 kW/MW ÷ {report_number(ironwood_kw, 3)} kW/颗，"
+                       f"TPU7x（Ironwood）按 {report_number(MID_IRONWOOD_MW)} IT MW ÷ {report_number(ironwood_kw, 3)} kW/颗，"
                        f"约 {ironwood_count:,} 颗，即{stock_number('芯片', ironwood_count)}万颗。"
                        "\n具体AIDC园区未披露"}
     groups.setdefault(key, []).append(entry)
