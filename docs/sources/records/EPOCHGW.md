@@ -2,7 +2,7 @@
 
 - 信源 ID EPOCHGW、EPOCHIT
 - 发布方 Epoch AI
-- 日期 访问于2026-12-10
+- 日期 2026-05-12
 - 原文 <https://epoch.ai/data/ai-chip-owners-documentation/methodology>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-06

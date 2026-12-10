@@ -103,7 +103,14 @@
       if (others.length) {
         const more = node("details");
         more.append(node("summary", "其他依据（" + others.length + "）"));
-        for (const id of others) more.append(sourceArticle(id, row.name));
+        for (const [index, id] of others.entries()) {
+          const article = sourceArticle(id, row.name);
+          article.className = "secondary-source";
+          const number = node("span", String.fromCodePoint(0x2460 + index) + " ");
+          number.className = "evidence-number";
+          article.firstElementChild.prepend(number);
+          more.append(article);
+        }
         detail.append(more);
       }
       if (row.analysis) {

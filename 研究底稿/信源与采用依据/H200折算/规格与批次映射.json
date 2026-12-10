@@ -179,14 +179,16 @@
     },
     "EPOCHIT": {
       "title": "AI chip owners documentation – Methodology",
-      "sourceLabel": "Epoch AI发布的方法说明",
+      "sourceLabel": "Epoch AI（2026.5）发布的研究报告",
+      "date_published": "2026-04-06",
+      "date_updated": "2026-05-12",
       "hideTitleLink": true,
-      "displayLocation": "Epoch AI方法说明（访问于2026-12-10）· 《AI chip owners documentation – Methodology》· 脚注18（IT功率假设）",
+      "displayLocation": "Epoch AI研究报告（2026-05-12）· 《AI chip owners documentation – Methodology》· 脚注18（IT功率假设）",
       "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
       "quote": "assuming that the “1 GW” measures data center IT power rather than chip power or facility power.",
       "passages": [
         {
-          "label": "方法说明·脚注18",
+          "label": "研究报告·脚注18",
           "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=assuming%20that%20the%20%E2%80%9C1%20GW%E2%80%9D%20measures%20data%20center%20IT%20power%20rather%20than%20chip%20power%20or%20facility%20power.",
           "text": "assuming that the “1 GW” measures data center IT power rather than chip power or facility power."
         }

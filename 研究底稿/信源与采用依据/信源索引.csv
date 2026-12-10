@@ -8,7 +8,7 @@ AWS05,Amazon,2025-06-24; page shows updated2025-10-29; retrieved2026-12-01,AWS a
 AWSDEC,Amazon,2026-12-01,Trainium3SR and Trainium4,Trainium / Claude models,https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip
 AZGB300,NVIDIA,,NVIDIA · Claude Meets Blackwell Ultra（2026-06-29）,NVIDIA · Claude Meets Blackwell Ultra（2026-06-29）,https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/
 CIPHER,Cipher / SEC,2026-09-25,Barber Lake Lease Amendment,分厅交付窗口,https://www.sec.gov/Archives/edgar/data/1819989/000181998926000043/cifr-20260924.htm
-EPOCHGW,Epoch AI,,Epoch AI · AI chip owners documentation – Methodology,Epoch AI · AI chip owners documentation – Methodology,https://epoch.ai/data/ai-chip-owners-documentation/methodology
+EPOCHGW,Epoch AI,2026-05-12,Epoch AI · AI chip owners documentation – Methodology,Epoch AI · AI chip owners documentation – Methodology,https://epoch.ai/data/ai-chip-owners-documentation/methodology
 EPOCHQ3,Epoch AI,,Epoch AI · Broadcom TPU compute shipments doubled from Q2 to Q3 2026,Epoch AI · Broadcom TPU compute shipments doubled from Q2 to Q3 2026,https://epoch.ai/data-insights/tpu-production-doubling
 FOUNDRY,Anthropic,,Anthropic · Claude in Microsoft Foundry is now generally available,Anthropic · Claude in Microsoft Foundry is now generally available,https://claude.com/blog/claude-in-microsoft-foundry
 G01,Anthropic,2025-10-23,Expanding our use of Google Cloud TPUs and Services,HTML正文首段，无固定页码,https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services
@@ -98,4 +98,4 @@ TR4,Anthropic,,Anthropic · Anthropic and Amazon expand compute collaboration,An
 园区27,DigiCo SYD1,,项目或报道,候选园区公开披露,https://www.laurenceo.com/intelligence/story/2026-10-17/digico-signs-15-year-71mw-sydney-data-centre-lease-with-unna
 园区28,EverWind Tupper Campus,,项目或报道,候选园区公开披露,https://www.remio.ai/post/anthropic-canada-data-center-deal-puts-a-420mw-promise-against-grid-reality
 园区58,Zerra DC Western Downs,,项目或报道,候选园区公开披露,https://m.economictimes.com/tech/artificial-intelligence/australian-state-pauses-anthropics-big-data-centre-application-until-2027/amp_articleshow/136287716.cms
-EPOCHIT,Epoch AI,访问于2026-12-10,AI chip owners documentation – Methodology,脚注18，1 GW按数据中心IT功率处理的研究假设,https://epoch.ai/data/ai-chip-owners-documentation/methodology
+EPOCHIT,Epoch AI,2026-05-12,AI chip owners documentation – Methodology,脚注18，1 GW按数据中心IT功率处理的研究假设,https://epoch.ai/data/ai-chip-owners-documentation/methodology

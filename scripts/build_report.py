@@ -337,6 +337,7 @@ payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popu
                       "archiveLinks": archive_links},
                      ensure_ascii=False).replace("<", "\\u003c")
 evidence_version = hashlib.sha256((DOCS / "evidence.js").read_bytes()).hexdigest()[:12]
+evidence_style_version = hashlib.sha256((DOCS / "evidence.css").read_bytes()).hexdigest()[:12]
 upside_version = hashlib.sha256((DOCS / "upside.js").read_bytes()).hexdigest()[:12]
 panel = ('<aside hidden id="source-panel" role="dialog" aria-labelledby="source-heading">'
          '<div class="panel-head"><div class="panel-heading"><h3 id="source-heading"></h3><div id="source-subheading"></div></div>'
@@ -344,7 +345,7 @@ panel = ('<aside hidden id="source-panel" role="dialog" aria-labelledby="source-
          '<div class="panel-body"></div></aside>'
          f'<script id="stock-evidence" type="application/json">{payload}</script>'
          f'<script defer src="evidence.js?v={evidence_version}"></script><script defer src="upside.js?v={upside_version}"></script>')
-page = page.replace("</head>", '<link rel="stylesheet" href="evidence.css"></head>').replace("</body>", panel+"</body>")
+page = page.replace("</head>", f'<link rel="stylesheet" href="evidence.css?v={evidence_style_version}"></head>').replace("</body>", panel+"</body>")
 (DOCS/"index.html").write_text(page,encoding="utf-8")
 # 首页采用 GitHub 可直接渲染的 HTML 子集；复用同一表格和图片。
 preview=report('docs/figures').replace('href="#h200-upside"', 'href="https://tomlose549-droid.github.io/AnthropicAIDC/index.html#h200-upside"')
