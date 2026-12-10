@@ -109,6 +109,17 @@ def parameter_evidence(chip, power_sources, excerpts, link, index_url):
             '<article>' + link(title, address) + f'<small>{escape(location)}</small>'
             f'<p>{escape(summary)}</p>' + link("信源资料索引", index_url + "#" + quote(source_id(code)))
             + '</article>')
+    if chip["ID"] == "GB300":
+        reference = Decimal(str(chip["架内 kW/颗"])) + Decimal(str(chip["外部网络 kW/颗"]))
+        storage = report_number(chip["共享存储 kW/颗"], 3)
+        adopted = report_number(chip["中档 IT kW/颗"], 3)
+        articles.append(
+            '<h4>集群 IT 功耗折算</h4>'
+            + f'<p>施耐德 Reference Design 111 第4页的集群参考设计：7,536 kW ÷ 3,456颗GPU ≈ {report_number(reference, 3)} kW/颗，'
+              '已含计算架及网络架。</p>'
+            + f'<p>项目另加共享存储余量 {storage} kW/颗，合计约 {adopted} IT kW/颗。'
+              f'折算公式：{report_number(reference, 3)} + {storage} ≈ {adopted} IT kW/颗；内部计算保留完整精度。</p>'
+            + '<p>共享存储余量为项目假设；该值不是单GPU TDP，也不是Azure实际部署的实测值。</p>')
     if chip["ID"] == "I7":
         adopted = report_number(chip["中档 IT kW/颗"], 3)
         pod = report_number(chip["架内 kW/颗"], 3)
