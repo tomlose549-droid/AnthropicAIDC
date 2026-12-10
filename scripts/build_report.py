@@ -354,6 +354,7 @@ for row in stock.rows:
                        + ("\n具体AIDC园区未披露" if row["年末"] != "2026" else "")}
     if key == popup_2025["group"] and row["批次"] == popup_2025["batch"]:
         entry["presentation"] = popup_2025["presentation"]
+        entry["panelHeading"] = popup_2025["panelHeading"]
         entry["sourceOverrides"] = {key: {**sources[key], **override}
                                     for key, override in popup_2025["sourceOverrides"].items()}
         values = {"chip_count": f"{int(row['采用值']):,}", "wan_count": stock_number("芯片", row["采用值"])}

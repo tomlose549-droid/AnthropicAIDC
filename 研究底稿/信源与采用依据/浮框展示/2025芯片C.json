@@ -38,6 +38,10 @@
   },
   "analysis": {
     "summary": "2025年末按Project Rainier约{wan_count}万颗Trainium2芯片计入。",
-    "formula": "依据Amazon第三季度业绩公告披露的“接近500,000颗Trainium2芯片”，项目取{chip_count}颗作为中档代表值，即{wan_count}万颗，并假设2025年末仍供Anthropic使用。"
+    "formula": "依据Amazon第三季度业绩公告披露的“接近500,000颗Trainium2芯片”，取{wan_count}万颗作为2025年末算力芯片规模。"
+  },
+  "panelHeading": {
+    "title": "2025 年 · 投产算力芯片 · {quantity}",
+    "subtitle": "确定数据"
   }
 }
