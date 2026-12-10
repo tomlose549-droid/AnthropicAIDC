@@ -27,8 +27,8 @@
     link.rel = "noopener noreferrer";
     return link;
   }
-  function sourceArticle(id, batch, presentation) {
-    const s = sources[id];
+  function sourceArticle(id, batch, presentation, sourceOverride) {
+    const s = sourceOverride ?? sources[id];
     const article = node("article");
     article.dataset.sourceUrl = s.url;
     const location = presentation?.location ?? s.displayLocation ?? [s.publisher, s.date, s.location].join(" · ");
@@ -91,7 +91,7 @@
       lines.className = "popup-lines";
       const [primary, ...others] = row.sources;
       const {chipBatch} = popupSources[primary];
-      const presentation = metric === "芯片" && chipBatch?.name === row.name ? chipBatch : null;
+      const presentation = row.presentation ?? (metric === "芯片" && chipBatch?.name === row.name ? chipBatch : null);
       const quantity = format.format(row.value) + " " + row.unit;
       const caption = presentation?.caption.replace("{quantity}", quantity) ?? row.caption + " · " + quantity;
       const name = node("span", caption);
@@ -101,12 +101,12 @@
       detail.append(summary);
       const site = presentation?.site ?? (row.site && "园区 · " + row.site);
       if (site) detail.append(node("p", site));
-      detail.append(sourceArticle(primary, row.name, presentation));
+      detail.append(sourceArticle(primary, row.name, presentation, row.sourceOverrides?.[primary]));
       if (others.length) {
         const more = node("details");
         more.append(node("summary", "其他依据（" + others.length + "）"));
         for (const [index, id] of others.entries()) {
-          const article = sourceArticle(id, row.name);
+          const article = sourceArticle(id, row.name, undefined, row.sourceOverrides?.[id]);
           article.className = "secondary-source";
           const number = node("span", String.fromCodePoint(0x2460 + index) + " ");
           number.className = "evidence-number";

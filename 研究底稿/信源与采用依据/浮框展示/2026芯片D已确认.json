@@ -1,0 +1,304 @@
+{
+  "group": "芯片/2026/D",
+  "approved_commit": "9b10d8bb729869934042c9a777698aa6bca01e50",
+  "approval_date": "2026-12-10",
+  "rule": "任何数字、文字或计算说明变更必须先获得用户明确同意；未经同意不得修改此快照。",
+  "snapshot": {
+    "rows": [
+      {
+        "name": "新增 Trainium 混合批次",
+        "value": 72.3684,
+        "unit": "万颗",
+        "caption": "AWS 新增 · Trainium2／3",
+        "site": "具体园区未披露。",
+        "reason": "项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
+        "sources": [
+          "AWS01",
+          "PWR-CTSC"
+        ],
+        "analysis": {
+          "summary": "总功率900.0MW，按Trainium2/Trainium3各50%功率分配，折算Trainium2约39.5万颗，折算Trainium3约32.9万颗，合计72.4万颗。",
+          "formula": "将Center for Technology & Statecraft研究报告的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。"
+        }
+      },
+      {
+        "name": "2026 TPU 扩容批次",
+        "value": 81.628,
+        "unit": "万颗",
+        "caption": "Google 扩容 · TPU7x（Ironwood）",
+        "site": "框架覆盖托管及云端安排，逐园区分配未披露。",
+        "reason": "按项目确认的 IT 功率口径，中档约 1,000 IT MW ÷ 1.225 kW/颗，后续年度假定留用。百万颗为框架上限。具名托管园区与框架去重。",
+        "sources": [
+          "AVGOQ3",
+          "G01",
+          "EPOCHIT"
+        ],
+        "analysis": {
+          "summary": "总功率1,000.0 IT MW，按TPU7x（Ironwood）技术参数，折算TPU7x（Ironwood）芯片约81.6万颗。",
+          "formula": "将博通管理层发言实录中约1.0 GW的Ironwood部署规模，按Epoch AI的IT功率口径1,000.0 MW。TPU7x（Ironwood）按 1,000.0 IT MW ÷ 1.225 kW/颗，约 816,280 颗，即81.6万颗。"
+        }
+      },
+      {
+        "name": "Azure GPU 批次",
+        "value": 8.9664,
+        "unit": "万颗",
+        "caption": "Azure · GB300",
+        "site": "Azure 已披露运行型号，具体园区未披露。",
+        "reason": "中档按 200 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。",
+        "sources": [
+          "AZGB300",
+          "FOUNDRY",
+          "CTSC-AZURE"
+        ],
+        "analysis": {
+          "summary": "2026年投产200.0 IT MW，按GB300 NVL72技术参数，折算GB300芯片约9.0万颗。",
+          "formula": "按项目分期假设（2026年投产200MW，2027年600MW、2028年起1,000MW），2026年采用200.0 IT MW。GB300按 200.0 IT MW ÷ 2.231 kW/颗，约 89,664 颗，即9.0万颗。"
+        }
+      }
+    ],
+    "sources": {
+      "AVGOQ3": {
+        "title": "Broadcom (AVGO) Q3 2026 Earnings Call Transcript",
+        "hideTitleLink": true,
+        "date": "",
+        "displayLocation": "Broadcom管理层发言实录（2026-09-09）· 《Broadcom (AVGO) Q3 2026 Earnings Call Transcript》· Hock Tan发言中“Moving on to Anthropic”所在段落",
+        "location": "Hock Tan发言中“Moving on to Anthropic”所在段落；2026-09-09为实录页面发布日期，会议日期页面另列为2026-09-02",
+        "passages": [
+          {
+            "label": "发言实录·Hock Tan发言（Anthropic段）",
+            "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/#:~:text=the%201%20gigawatt%20of%20Ironwood%20we%20are%20deploying%20in%202026",
+            "text": "the 1 gigawatt of Ironwood we are deploying in 2026"
+          }
+        ],
+        "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/",
+        "quote": "the 1 gigawatt of Ironwood we are deploying in 2026",
+        "publisher": "Broadcom",
+        "indexedUrl": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/"
+      },
+      "AWS01": {
+        "title": "Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute",
+        "hideTitleLink": true,
+        "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+        "displayLocation": "Anthropic官方公告（2026-04-20）· 《Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute》· 第2段",
+        "passages": [
+          {
+            "paragraph": "第2段",
+            "text": "we currently use over one million Trainium2 chips",
+            "batches": [
+              "Trainium2 基础批次"
+            ]
+          },
+          {
+            "paragraph": "首段",
+            "text": "nearly 1GW total of Trainium2 and Trainium3 capacity coming online by the end of 2026.",
+            "batches": [
+              "新增 Trainium 混合批次"
+            ]
+          }
+        ],
+        "publisher": "Anthropic",
+        "indexedUrl": "https://www.anthropic.com/news/anthropic-amazon-compute",
+        "date": "2026-04-20",
+        "location": "HTML无固定页码；正文首段、第2段；Infrastructure at scale；Meeting record demand末段"
+      },
+      "AZGB300": {
+        "title": "Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure",
+        "hideTitleLink": true,
+        "date": "2026-06-29",
+        "displayLocation": "NVIDIA官方公告（2026-06-29）· 《Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure》· 首段",
+        "passages": [
+          {
+            "paragraph": "首段",
+            "text": "hosted on Microsoft Azure and running on NVIDIA GB300 Blackwell Ultra GPUs"
+          }
+        ],
+        "url": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
+        "quote": "hosted on Microsoft Azure and running on NVIDIA GB300 Blackwell Ultra GPUs",
+        "publisher": "NVIDIA",
+        "indexedUrl": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
+        "location": "正文首段，Azure托管及GB300运行型号"
+      },
+      "CTSC-AZURE": {
+        "title": "A US-China Net Assessment in AI Compute",
+        "sourceLabel": "Center for Technology & Statecraft（2026.12）发布的研究报告",
+        "hideTitleLink": true,
+        "hideIndexedLink": true,
+        "titleUrl": "https://techstatecraft.org/compute/",
+        "date": "2026-12-03",
+        "location": "附录D，PDF第96页，Anthropic小节的Microsoft and smaller clouds条目",
+        "displayLocation": "Center for Technology & Statecraft研究报告（2026-12-03）· 《A US-China Net Assessment in AI Compute》· PDF第96页（附录D，B300e算力等效估计）",
+        "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96",
+        "quote": "Microsoft and smaller clouds, about 95k. … perhaps about 60k B300e. Lambda and CoreWeave combined add another 35k B300e.",
+        "note": "2026年末对照估计：微软6.0万颗B300e；CoreWeave和Lambda合计3.5万颗B300e；总计9.5万颗B300e。未替换项目9.0万颗GB300实物估计，未向Azure数量另加小型云算力。",
+        "passages": [
+          {
+            "label": "研究报告·第96页",
+            "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96",
+            "text": "Microsoft and smaller clouds, about 95k. … perhaps about 60k B300e. Lambda and CoreWeave combined add another 35k B300e."
+          }
+        ],
+        "publisher": "Center for Technology & Statecraft",
+        "indexedUrl": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96"
+      },
+      "EPOCHIT": {
+        "title": "AI chip owners documentation – Methodology",
+        "sourceLabel": "Epoch AI（2026.5）发布的研究报告",
+        "date_published": "2026-04-06",
+        "date_updated": "2026-05-12",
+        "hideTitleLink": true,
+        "displayLocation": "Epoch AI研究报告（2026-05-12）· 《AI chip owners documentation – Methodology》· 脚注18（IT功率假设）",
+        "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
+        "quote": "assuming that the “1 GW” measures data center IT power rather than chip power or facility power.",
+        "passages": [
+          {
+            "label": "研究报告·脚注18",
+            "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=assuming%20that%20the%20%E2%80%9C1%20GW%E2%80%9D%20measures%20data%20center%20IT%20power%20rather%20than%20chip%20power%20or%20facility%20power.",
+            "text": "assuming that the “1 GW” measures data center IT power rather than chip power or facility power."
+          }
+        ],
+        "publisher": "Epoch AI",
+        "indexedUrl": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
+        "date": "2026-05-12",
+        "location": "脚注18，1 GW按数据中心IT功率处理的研究假设"
+      },
+      "FOUNDRY": {
+        "title": "Claude in Microsoft Foundry is now generally available",
+        "sourceLabel": "Anthropic（2026.06）发布的官方公告",
+        "hideTitleLink": true,
+        "date": "2026-06-29",
+        "location": "NVIDIA代表Justin Boitano引语所在段落",
+        "displayLocation": "Anthropic官方公告（2026-06-29）· 《Claude in Microsoft Foundry is now generally available》· Justin Boitano引语所在段落",
+        "url": "https://claude.com/resources/articles/claude-in-microsoft-foundry",
+        "quote": "Claude now available in Microsoft Foundry running on NVIDIA GB300 GPUs",
+        "passages": [
+          {
+            "label": "官方公告·Justin Boitano引语",
+            "url": "https://claude.com/resources/articles/claude-in-microsoft-foundry#:~:text=Claude%20now%20available%20in%20Microsoft%20Foundry%20running%20on%20NVIDIA%20GB300%20GPUs",
+            "text": "Claude now available in Microsoft Foundry running on NVIDIA GB300 GPUs"
+          }
+        ],
+        "publisher": "Anthropic",
+        "indexedUrl": "https://claude.com/resources/articles/claude-in-microsoft-foundry"
+      },
+      "G01": {
+        "title": "Expanding our use of Google Cloud TPUs and Services",
+        "sourceLabel": "Anthropic（2025.10）发布的官方公告",
+        "hideTitleLink": true,
+        "displayLocation": "Anthropic官方公告（2025-10-23）· 《Expanding our use of Google Cloud TPUs and Services》· 首段·第2段",
+        "url": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
+        "passages": [
+          {
+            "paragraph": "首段",
+            "text": "we plan to expand our use of Google Cloud technologies, including up to one million TPUs"
+          },
+          {
+            "paragraph": "第2段",
+            "text": "including our seventh generation TPU, Ironwood.",
+            "batches": [
+              "2026 TPU 扩容批次"
+            ]
+          }
+        ],
+        "publisher": "Anthropic",
+        "indexedUrl": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
+        "date": "2025-10-23",
+        "location": "HTML正文首段，无固定页码"
+      },
+      "PWR-CTSC": {
+        "title": "A US-China Net Assessment in AI Compute",
+        "sourceLabel": "Center for Technology & Statecraft（2026.12）发布的研究报告",
+        "hideTitleLink": true,
+        "titleUrl": "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total",
+        "hideIndexedLink": true,
+        "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95",
+        "date": "2026-12-03",
+        "location": "PDF 第 95 页底部，附录 D 的 Anthropic 小节，Amazon Trainium 条目",
+        "displayLocation": "Center for Technology & Statecraft研究报告（2026-12-03）· 《A US-China Net Assessment in AI Compute》· PDF第95页",
+        "passages": [
+          {
+            "label": "研究报告·第95页",
+            "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95",
+            "text": "We estimate 900 MW total, split equally between the two chips.",
+            "batches": [
+              "新增 Trainium 混合批次"
+            ]
+          }
+        ],
+        "publisher": "Center for Technology & Statecraft",
+        "indexedUrl": "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total"
+      }
+    },
+    "popupSources": {
+      "AVGOQ3": {
+        "month": "2026.09",
+        "url": "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call",
+        "date_detail": "2026-09-09",
+        "publisher": "博通",
+        "label": "财年三季度财报会",
+        "announcement": "博通（2026.09）发布的财报会资料",
+        "chipBatch": {
+          "name": "2026 TPU 扩容批次",
+          "caption": "Google 扩容{quantity} · TPU7x（Ironwood）",
+          "announcement": "博通（2026.09）发布的财报会资料",
+          "site": ""
+        },
+        "support": "支持部署功率"
+      },
+      "AWS01": {
+        "month": "2026.04",
+        "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+        "publisher": "Anthropic",
+        "label": "AWS 算力扩容公告",
+        "chipBatch": {
+          "name": "新增 Trainium 混合批次",
+          "caption": "AWS 新增{quantity} · Trainium2／3",
+          "announcement": "Anthropic（2026.04）发布的官方公告",
+          "site": "",
+          "location": "Anthropic官方公告（2026-04-20）· 《Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute》· 首段·末段",
+          "passages": [
+            {
+              "paragraph": "首段",
+              "text": "nearly 1GW total of Trainium2 and Trainium3"
+            },
+            {
+              "paragraph": "末段",
+              "text": "nearly 1GW in total before the end of the year"
+            }
+          ]
+        },
+        "support": "支持型号和扩容计划"
+      },
+      "AZGB300": {
+        "month": "2026.06",
+        "url": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
+        "date_detail": "2026-06-29",
+        "publisher": "NVIDIA",
+        "label": "Claude 在 Azure 上线公告",
+        "announcement": "NVIDIA（2026.06）发布的官方公告",
+        "chipBatch": {
+          "name": "Azure GPU 批次",
+          "caption": "Azure 新增{quantity} · GB300",
+          "announcement": "NVIDIA（2026.06）发布的官方公告",
+          "site": ""
+        },
+        "support": "支持型号与上线"
+      },
+      "CTSC-AZURE": {
+        "month": "2026.12",
+        "url": "https://techstatecraft.org/compute/",
+        "date_detail": "2026-12-03",
+        "publisher": "Center for Technology & Statecraft",
+        "label": "2026年末微软与小型云算力估计",
+        "announcement": "Center for Technology & Statecraft（2026.12）发布的研究报告"
+      },
+      "FOUNDRY": {
+        "month": "2026.06",
+        "url": "https://claude.com/resources/articles/claude-in-microsoft-foundry",
+        "date_detail": "2026-06-29",
+        "publisher": "Anthropic",
+        "label": "Claude在Microsoft Foundry上线公告",
+        "announcement": "Anthropic（2026.06）发布的官方公告"
+      }
+    }
+  }
+}

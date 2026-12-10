@@ -1,0 +1,43 @@
+{
+  "group": "芯片/2025/C",
+  "batch": "Trainium2 基础批次",
+  "presentation": {
+    "caption": "AWS 投产{quantity} · Trainium2",
+    "announcement": "Amazon（2025.10）发布的官方公告",
+    "site": ""
+  },
+  "sourceOverrides": {
+    "AWS03": {
+      "hideTitleLink": true,
+      "hideIndexedLink": true,
+      "displayLocation": "Amazon官方公告（2025-10-30）· 《Amazon.com Announces Third Quarter Results》· 业绩亮点第2条",
+      "passages": [
+        {
+          "label": "官方公告·业绩亮点第2条",
+          "url": "https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/#:~:text=Launched%20Project%20Rainier%2C%20a%20massive%20AI%20compute%20cluster%20containing%20nearly%20500%2C000%20Trainium2%20chips",
+          "text": "Launched Project Rainier, a massive AI compute cluster containing nearly 500,000 Trainium2 chips"
+        }
+      ]
+    },
+    "AWS05": {
+      "sourceLabel": "Amazon（2025.10）更新的官方公告",
+      "hideTitleLink": true,
+      "hideIndexedLink": true,
+      "date": "2025-10-29",
+      "date_published": "2025-06-24",
+      "date_updated": "2025-10-29",
+      "displayLocation": "Amazon官方公告（更新于2025-10-29）· 《AWS activates Project Rainier: One of the world’s largest AI compute clusters comes online》· 开头要点第1条",
+      "passages": [
+        {
+          "label": "官方公告·开头要点第1条",
+          "url": "https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster#:~:text=Project%20Rainier%20is%20now%20in%20use%2C%20featuring%20one%20of%20the%20world%27s%20largest%20AI%20compute%20clusters%20with%20nearly%20half%20a%20million%20Trainium2%20chips.",
+          "text": "Project Rainier is now in use, featuring one of the world's largest AI compute clusters with nearly half a million Trainium2 chips."
+        }
+      ]
+    }
+  },
+  "analysis": {
+    "summary": "2025年末按Project Rainier约{wan_count}万颗Trainium2芯片计入。",
+    "formula": "依据Amazon第三季度业绩公告披露的“接近500,000颗Trainium2芯片”，项目取{chip_count}颗作为中档代表值，即{wan_count}万颗，并假设2025年末仍供Anthropic使用。"
+  }
+}

@@ -16,6 +16,7 @@ from stock_report import CHIP_GRADES, DISPLAY_UNITS, GRADES, YearEndStock, displ
 from h200_report import H200Report, MID_IRONWOOD_MW
 from popup_presentation import PopupPresentation, azure_2026_analysis, chip_batch_sources
 from source_library import Library
+from popup_guard import assert_locked_popup
 from upside_report import upside_section
 from PIL import Image, ImageDraw, ImageFont
 from chip_chart_style import chart_asset_url
@@ -310,6 +311,7 @@ sources = {key: {**excerpt, "publisher": stock.sources[key]["发布方"],
                  "date": stock.sources[key]["日期"],
                  "location": excerpt.get("location", stock.sources[key]["原文定位"])}
            for key, excerpt in excerpts.items()}
+popup_2025 = json.loads((EVIDENCE / "浮框展示/2025芯片C.json").read_text(encoding="utf-8"))
 groups = {}
 for row in stock.rows:
     key = "/".join(row[column] for column in ("指标", "年末", "等级"))
@@ -350,10 +352,18 @@ for row in stock.rows:
                        f"TPU7x（Ironwood）按 {report_number(MID_IRONWOOD_MW)} IT MW ÷ {report_number(ironwood_kw, 3)} kW/颗，"
                        f"约 {ironwood_count:,} 颗，即{stock_number('芯片', ironwood_count)}万颗。"
                        + ("\n具体AIDC园区未披露" if row["年末"] != "2026" else "")}
+    if key == popup_2025["group"] and row["批次"] == popup_2025["batch"]:
+        entry["presentation"] = popup_2025["presentation"]
+        entry["sourceOverrides"] = {key: {**sources[key], **override}
+                                    for key, override in popup_2025["sourceOverrides"].items()}
+        values = {"chip_count": f"{int(row['采用值']):,}", "wan_count": stock_number("芯片", row["采用值"])}
+        entry["analysis"] = {key: template.format(**values) for key, template in popup_2025["analysis"].items()}
     azure_analysis = azure_2026_analysis(row, power_parameters, stock.rows)
     if azure_analysis:
         entry["analysis"] = azure_analysis
     groups.setdefault(key, []).append(entry)
+assert_locked_popup(EVIDENCE / "浮框展示/2026芯片D已确认.json",
+                    {"groups": groups, "sources": sources, "popupSources": popup.sources})
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,
                       "archiveLinks": archive_links},
                      ensure_ascii=False).replace("<", "\\u003c")
