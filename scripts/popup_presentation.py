@@ -32,9 +32,11 @@ CAPACITY = {
 
 
 def chip_batch_sources(batch, refs):
-    """中档 Google 批次只列功率、计划规模和型号的直接依据。"""
+    """只列当前批次的直接依据；长期框架和合同背景另列。"""
     if batch == "2026 TPU 扩容批次":
         return ["AVGOQ3", "G01", "EPOCHIT"]
+    if batch == "Azure GPU 批次":
+        return ["AZGB300", "FOUNDRY"]
     return list(refs)
 
 

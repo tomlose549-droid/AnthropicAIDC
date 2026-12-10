@@ -221,5 +221,12 @@
     "label": "TPU 8i FP8 规格源码",
     "url": "https://github.com/jax-ml/jax/blob/main/jax/_src/tpu_info.py#L507-L523",
     "support": "支持 FP8 峰值；项目按 FP8÷2 估算"
+  },
+  "FOUNDRY": {
+    "month": "2026.06",
+    "date_detail": "2026-06-29",
+    "publisher": "Anthropic",
+    "label": "Claude在Microsoft Foundry上线公告",
+    "announcement": "Anthropic（2026.06）发布的官方公告"
   }
 }

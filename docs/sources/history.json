@@ -564,14 +564,17 @@
     ],
     "registered": "2026-12-06"
   },
-  "https://claude.com/blog/claude-in-microsoft-foundry": {
+  "https://claude.com/resources/articles/claude-in-microsoft-foundry": {
     "id": "FOUNDRY",
-    "title": "Anthropic · Claude in Microsoft Foundry is now generally available",
+    "title": "Claude in Microsoft Foundry is now generally available",
     "publisher": "Anthropic",
-    "url": "https://claude.com/blog/claude-in-microsoft-foundry",
-    "dates": [],
+    "url": "https://claude.com/resources/articles/claude-in-microsoft-foundry",
+    "dates": [
+      "2026-06-29"
+    ],
     "locations": [
-      "Anthropic · Claude in Microsoft Foundry is now generally available"
+      "NVIDIA代表Justin Boitano引语所在段落；仅支撑GB300型号和上线",
+      "NVIDIA代表Justin Boitano引语所在段落"
     ],
     "uses": [
       "H200 折算与远期试算",
@@ -592,7 +595,8 @@
       "FOUNDRY"
     ],
     "urls": [
-      "https://claude.com/blog/claude-in-microsoft-foundry"
+      "https://claude.com/resources/articles/claude-in-microsoft-foundry",
+      "https://claude.com/resources/articles/claude-in-microsoft-foundry#:~:text=Claude%20now%20available%20in%20Microsoft%20Foundry%20running%20on%20NVIDIA%20GB300%20GPUs"
     ],
     "quotes": [
       "Claude now available in Microsoft Foundry running on NVIDIA GB300 GPUs"
@@ -1293,7 +1297,8 @@
       "SPEXT"
     ],
     "urls": [
-      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#:~:text=we%20entered%20into%20an%20agreement%20with%20Microsoft"
     ],
     "quotes": [
       "which we expect in December 2026",
@@ -1402,7 +1407,8 @@
       "H05"
     ],
     "urls": [
-      "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships"
+      "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships",
+      "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships#:~:text=up%20to%20one%20gigawatt%20of%20compute%20capacity%20with%20NVIDIA%20Grace%20Blackwell%20and%20Vera%20Rubin%20systems"
     ],
     "quotes": [
       "up to one gigawatt of compute capacity with NVIDIA Grace Blackwell and Vera Rubin systems."

@@ -10,7 +10,7 @@ AZGB300,NVIDIA,2026-06-29,Claude Meets Blackwell Ultra: Anthropic’s Models Now
 CIPHER,Cipher / SEC,2026-09-25,Barber Lake Lease Amendment,分厅交付窗口,https://www.sec.gov/Archives/edgar/data/1819989/000181998926000043/cifr-20260924.htm
 EPOCHGW,Epoch AI,2026-05-12,Epoch AI · AI chip owners documentation – Methodology,Epoch AI · AI chip owners documentation – Methodology,https://epoch.ai/data/ai-chip-owners-documentation/methodology
 EPOCHQ3,Epoch AI,,Epoch AI · Broadcom TPU compute shipments doubled from Q2 to Q3 2026,Epoch AI · Broadcom TPU compute shipments doubled from Q2 to Q3 2026,https://epoch.ai/data-insights/tpu-production-doubling
-FOUNDRY,Anthropic,,Anthropic · Claude in Microsoft Foundry is now generally available,Anthropic · Claude in Microsoft Foundry is now generally available,https://claude.com/blog/claude-in-microsoft-foundry
+FOUNDRY,Anthropic,2026-06-29,Claude in Microsoft Foundry is now generally available,NVIDIA代表Justin Boitano引语所在段落；仅支撑GB300型号和上线,https://claude.com/resources/articles/claude-in-microsoft-foundry
 G01,Anthropic,2025-10-23,Expanding our use of Google Cloud TPUs and Services,HTML正文首段，无固定页码,https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services
 G02,Anthropic,2026-04-06,Anthropic expands partnership with Google and Broadcom,HTML正文首段，无固定页码,https://www.anthropic.com/news/google-broadcom-partnership-compute
 G03,Anthropic,2026-05-06,Higher usage limits and a SpaceX compute deal,HTML 'This joins our other significant compute announcements' 第二项,https://www.anthropic.com/news/higher-limits-spacex

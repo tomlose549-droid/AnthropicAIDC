@@ -204,14 +204,31 @@
       "hideTitleLink": true,
       "date": "2026-06-29",
       "displayLocation": "NVIDIA官方公告（2026-06-29）· 《Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure》· 首段",
-      "passages": [{"paragraph": "首段", "text": "hosted on Microsoft Azure and running on NVIDIA GB300 Blackwell Ultra GPUs"}],
+      "passages": [
+        {
+          "paragraph": "首段",
+          "text": "hosted on Microsoft Azure and running on NVIDIA GB300 Blackwell Ultra GPUs"
+        }
+      ],
       "url": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
       "quote": "hosted on Microsoft Azure and running on NVIDIA GB300 Blackwell Ultra GPUs"
     },
     "FOUNDRY": {
-      "title": "Anthropic · Claude in Microsoft Foundry is now generally available",
-      "url": "https://claude.com/blog/claude-in-microsoft-foundry",
-      "quote": "Claude now available in Microsoft Foundry running on NVIDIA GB300 GPUs"
+      "title": "Claude in Microsoft Foundry is now generally available",
+      "sourceLabel": "Anthropic（2026.06）发布的官方公告",
+      "hideTitleLink": true,
+      "date": "2026-06-29",
+      "location": "NVIDIA代表Justin Boitano引语所在段落",
+      "displayLocation": "Anthropic官方公告（2026-06-29）· 《Claude in Microsoft Foundry is now generally available》· Justin Boitano引语所在段落",
+      "url": "https://claude.com/resources/articles/claude-in-microsoft-foundry",
+      "quote": "Claude now available in Microsoft Foundry running on NVIDIA GB300 GPUs",
+      "passages": [
+        {
+          "label": "官方公告·Justin Boitano引语",
+          "url": "https://claude.com/resources/articles/claude-in-microsoft-foundry#:~:text=Claude%20now%20available%20in%20Microsoft%20Foundry%20running%20on%20NVIDIA%20GB300%20GPUs",
+          "text": "Claude now available in Microsoft Foundry running on NVIDIA GB300 GPUs"
+        }
+      ]
     },
     "TR4": {
       "title": "Anthropic · Anthropic and Amazon expand compute collaboration",

@@ -231,6 +231,25 @@ def report(image_dir):
             [link("SpaceX · 三季度业绩",sec+"1181412/000162828026066482/spaceexplorationtechnologi.htm"),"9 月 30 日公司铭牌算力达 1.7 GW（1,700 MW，供应商铭牌口径）。","涉及多个客户与自用，无法分配给 Anthropic。"],
             [link("Anthropic · 11 月最终招股书",filing),"5–10 月签订及修订数份协议。全部交付后约 31 亿美元/月，预计 12 月达到。","扩约后实际颗数和最终交付日待证。综合存量仅采用早期协议量并按年末延续条件分级。"]]),
         '<p>2025 年末还有独立的规模参照。'+link("Epoch AI 方法说明","https://epoch.ai/data/ai-chip-users-documentation/methodology")+'引述竞争方 OpenAI 对 Anthropic 的约 1.4 GW（1,400 MW）的估计，并讨论其不确定性。其功率边界及覆盖范围与本表不同，仅供对照。</p>')
+    azure_framework = excerpts["H05"]
+    microsoft_contract = excerpts["H02"]
+    framework_quote = azure_framework["passages"][0]["text"]
+    contract_quote = "we entered into an agreement with Microsoft"
+    section('azure-background','Azure长期合作框架与合同背景',
+        '<details id="azure-long-term-framework"><summary>长期合作框架说明</summary>'
+        '<p class="popup-source">'+link('Anthropic（2025.11）发布的官方公告 ↗',azure_framework["url"])+'</p>'
+        '<p>Anthropic官方公告（2025-11-18）· 《Microsoft, NVIDIA, and Anthropic announce strategic partnerships》· 第2段</p>'
+        '<p>'+link('官方公告·第2段 ↗',azure_framework["url"]+'#:~:text='+quote(framework_quote,safe=''))+'</p>'
+        '<blockquote lang="en">'+esc(framework_quote)+'</blockquote>'
+        '<p>'+link('信源资料索引 ↗','sources/index.html#H05')+'</p>'
+        '<p>公告说明长期合作初期最高1.0 GW，覆盖Grace Blackwell和Vera Rubin。该框架没有确认2026年末交付规模，也没有确认全部采用GB300，不作为2026年9.0万颗的直接依据。</p></details>',
+        '<details id="azure-contract-background"><summary>合同背景说明</summary>'
+        '<p class="popup-source">'+link('Anthropic（2026.11）发布的招股书 ↗',microsoft_contract["url"])+'</p>'
+        '<p>Anthropic招股书（2026-11-18）· 《Anthropic, PBC Form 424B4》· 原文印刷第179页，Infrastructure Service Arrangements首段</p>'
+        '<p>'+link('招股书·第179页（Microsoft合同） ↗',microsoft_contract["url"]+'#:~:text='+quote(contract_quote,safe=''))+'</p>'
+        '<blockquote lang="en">'+contract_quote+'</blockquote>'
+        '<p>'+link('信源资料索引 ↗','sources/index.html#H02')+'</p>'
+        '<p>招股书披露Microsoft协议及支出承诺，未给出2026年末GB300的已交付颗数。短摘仅确认合同关系，不作为9.0万颗的数量依据。</p></details>')
     ids=["EV-C0","EV-B1","EV-R1","EV-R2","EV-R3"]
     section('timeline','园区交付时间线',
         '<h3>主图 · 已发生的项目进展</h3>',
