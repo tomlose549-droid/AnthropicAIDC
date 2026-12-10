@@ -14,7 +14,7 @@ from cluster_parameters import (WORKBOOK_NAME, PARAMETER_SOURCE_IDS, chip_count,
                                 parameter_section, source_id, trainium_mix)
 from stock_report import CHIP_GRADES, DISPLAY_UNITS, GRADES, YearEndStock, display_value, report_number, stock_number
 from h200_report import H200Report, MID_IRONWOOD_MW
-from popup_presentation import PopupPresentation, chip_batch_sources
+from popup_presentation import PopupPresentation, azure_2026_analysis, chip_batch_sources
 from source_library import Library
 from upside_report import upside_section
 from PIL import Image, ImageDraw, ImageFont
@@ -351,6 +351,9 @@ for row in stock.rows:
                        f"TPU7x（Ironwood）按 {report_number(MID_IRONWOOD_MW)} IT MW ÷ {report_number(ironwood_kw, 3)} kW/颗，"
                        f"约 {ironwood_count:,} 颗，即{stock_number('芯片', ironwood_count)}万颗。"
                        "\n具体AIDC园区未披露"}
+    azure_analysis = azure_2026_analysis(row, power_parameters, stock.rows)
+    if azure_analysis:
+        entry["analysis"] = azure_analysis
     groups.setdefault(key, []).append(entry)
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,
                       "archiveLinks": archive_links},

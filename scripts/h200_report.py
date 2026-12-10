@@ -7,7 +7,7 @@ from math import ceil
 from urllib.parse import quote
 
 from cluster_parameters import chip_count, it_kw, parameter_evidence, trainium_mix
-from popup_presentation import chip_batch_sources
+from popup_presentation import azure_2026_analysis, chip_batch_sources
 from stock_report import GRADES, report_number as number, stock_number
 from chip_chart_style import CHIP_PALETTE, chart_asset_url, svg_c4_bar
 
@@ -137,7 +137,13 @@ class H200Report:
             count = stock_number("芯片",rule["counts"][mode])
             model = self.mix_text(rule[mode])
             analysis.append(f'<p>{MODES[mode]} · {model} · {count} 万颗 → {number(values[mode])} 万颗 H200 等效</p>')
-        analysis.append(f'<p>年末数量依据 · {escape(row["采用与去重理由"])}</p>')
+        azure_analysis = azure_2026_analysis(row, self.power_parameters, self.stock.rows)
+        if azure_analysis:
+            formula = ''.join(f'<p>{escape(line)}</p>' for line in azure_analysis["formula"].split("\n"))
+            analysis.append(f'<p>{escape(azure_analysis["summary"])}</p>'
+                            '<details><summary>折算公式</summary>' + formula + '</details>')
+        else:
+            analysis.append(f'<p>年末数量依据 · {escape(row["采用与去重理由"])}</p>')
         refs = chip_batch_sources(row["批次"], dict.fromkeys([*row["信源ID"].split(), *rule["refs"]]), row["年末"])
         for id_ in refs:
             if id_ in self.refs:
