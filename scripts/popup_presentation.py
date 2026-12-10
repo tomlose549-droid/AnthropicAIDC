@@ -31,12 +31,12 @@ CAPACITY = {
 }
 
 
-def chip_batch_sources(batch, refs):
+def chip_batch_sources(batch, refs, year=None):
     """只列当前批次的直接依据；长期框架和合同背景另列。"""
     if batch == "2026 TPU 扩容批次":
         return ["AVGOQ3", "G01", "EPOCHIT"]
     if batch == "Azure GPU 批次":
-        return ["AZGB300", "FOUNDRY"]
+        return ["AZGB300", "FOUNDRY", *(["CTSC-AZURE"] if str(year) == "2026" else [])]
     return list(refs)
 
 

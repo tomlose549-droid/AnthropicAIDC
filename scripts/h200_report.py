@@ -138,7 +138,7 @@ class H200Report:
             model = self.mix_text(rule[mode])
             analysis.append(f'<p>{MODES[mode]} · {model} · {count} 万颗 → {number(values[mode])} 万颗 H200 等效</p>')
         analysis.append(f'<p>年末数量依据 · {escape(row["采用与去重理由"])}</p>')
-        refs = chip_batch_sources(row["批次"], dict.fromkeys([*row["信源ID"].split(), *rule["refs"]]))
+        refs = chip_batch_sources(row["批次"], dict.fromkeys([*row["信源ID"].split(), *rule["refs"]]), row["年末"])
         for id_ in refs:
             if id_ in self.refs:
                 parts.append(self.article(self.refs[id_], link))

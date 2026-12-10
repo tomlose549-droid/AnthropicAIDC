@@ -259,6 +259,26 @@
       "title": "Anthropic · Expanding our use of Google Cloud TPUs and Services",
       "url": "https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services",
       "quote": "including our seventh generation TPU, Ironwood."
+    },
+    "CTSC-AZURE": {
+      "title": "A US-China Net Assessment in AI Compute",
+      "sourceLabel": "Center for Technology & Statecraft（2026.12）发布的研究报告",
+      "hideTitleLink": true,
+      "hideIndexedLink": true,
+      "titleUrl": "https://techstatecraft.org/compute/",
+      "date": "2026-12-03",
+      "location": "附录D，PDF第96页，Anthropic小节的Microsoft and smaller clouds条目",
+      "displayLocation": "Center for Technology & Statecraft研究报告（2026-12-03）· 《A US-China Net Assessment in AI Compute》· PDF第96页（附录D，B300e算力等效估计）",
+      "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96",
+      "quote": "Microsoft and smaller clouds, about 95k. … perhaps about 60k B300e. Lambda and CoreWeave combined add another 35k B300e.",
+      "note": "2026年末对照估计：微软6.0万颗B300e；CoreWeave和Lambda合计3.5万颗B300e；总计9.5万颗B300e。未替换项目9.0万颗GB300实物估计，未向Azure数量另加小型云算力。",
+      "passages": [
+        {
+          "label": "研究报告·第96页",
+          "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96",
+          "text": "Microsoft and smaller clouds, about 95k. … perhaps about 60k B300e. Lambda and CoreWeave combined add another 35k B300e."
+        }
+      ]
     }
   },
   "rules": [

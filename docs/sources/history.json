@@ -1733,12 +1733,14 @@
     "url": "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total",
     "dates": [
       "2026-12-03",
+      "2026.12",
       "2026-12"
     ],
     "locations": [
       "PDF 第 95 页底部，附录 D 的 Anthropic 小节，Amazon Trainium 条目"
     ],
     "uses": [
+      "浮框主来源，关联 CTSC-AZURE",
       "芯片与集群功耗折算",
       "2026 年 · 新增 Trainium 混合批次 · 中档采用 723684 颗。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
       "2026 年 · 新增 Trainium 混合批次 · 中档采用 789.474 IT MW。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
@@ -1754,6 +1756,7 @@
       "芯片与集群功耗折算.xlsx · 信源表 CTSC"
     ],
     "data": [
+      "原始会议或公告入口。数字与摘录参见关联信源条目。",
       "新增 Trainium 中档估 900 MW，两代各半功率。B300e 是算力当量。"
     ],
     "states": [
@@ -1765,7 +1768,8 @@
     ],
     "urls": [
       "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total",
-      "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95"
+      "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95",
+      "https://techstatecraft.org/compute/"
     ],
     "quotes": [
       "We estimate 900 MW total, split equally between the two chips.",
@@ -2149,6 +2153,45 @@
     "support": [],
     "gaps": [],
     "registered": "2026-12-06"
+  },
+  "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf": {
+    "id": "CTSC-AZURE",
+    "title": "A US-China Net Assessment in AI Compute",
+    "publisher": "Center for Technology & Statecraft",
+    "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96",
+    "dates": [
+      "2026-12-03"
+    ],
+    "locations": [
+      "附录D，PDF第96页，Anthropic小节的Microsoft and smaller clouds条目；2026年末B300e对照估计",
+      "附录D，PDF第96页，Anthropic小节的Microsoft and smaller clouds条目"
+    ],
+    "uses": [
+      "H200 折算与远期试算",
+      "GitHub Pages 展示页"
+    ],
+    "data": [
+      "2026年末对照估计：微软6.0万颗B300e；CoreWeave和Lambda合计3.5万颗B300e；总计9.5万颗B300e。未替换项目9.0万颗GB300实物估计，未向Azure数量另加小型云算力。"
+    ],
+    "states": [
+      "已进入模型或试算说明",
+      "已引用"
+    ],
+    "aliases": [
+      "CTSC-AZURE"
+    ],
+    "urls": [
+      "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96",
+      "https://techstatecraft.org/compute/",
+      "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95"
+    ],
+    "quotes": [
+      "Microsoft and smaller clouds, about 95k. … perhaps about 60k B300e. Lambda and CoreWeave combined add another 35k B300e."
+    ],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-07"
   },
   "https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf": {
     "id": "H200",

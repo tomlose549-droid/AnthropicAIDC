@@ -228,5 +228,13 @@
     "publisher": "Anthropic",
     "label": "Claude在Microsoft Foundry上线公告",
     "announcement": "Anthropic（2026.06）发布的官方公告"
+  },
+  "CTSC-AZURE": {
+    "month": "2026.12",
+    "date_detail": "2026-12-03",
+    "publisher": "Center for Technology & Statecraft",
+    "label": "2026年末微软与小型云算力估计",
+    "announcement": "Center for Technology & Statecraft（2026.12）发布的研究报告",
+    "url": "https://techstatecraft.org/compute/"
   }
 }

@@ -2,7 +2,7 @@
 
 - 信源 ID PWR-CTSC
 - 发布方 Center for Technology & Statecraft
-- 日期 2026-12-03 · 2026-12
+- 日期 2026-12-03 · 2026.12 · 2026-12
 - 原文 <https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-07
@@ -10,6 +10,7 @@
 
 ## 关键数据与口径
 
+- 原始会议或公告入口。数字与摘录参见关联信源条目。
 - 新增 Trainium 中档估 900 MW，两代各半功率。B300e 是算力当量。
 
 ## 待补证据
@@ -23,6 +24,7 @@
 
 ## 引用位置
 
+- 浮框主来源，关联 CTSC-AZURE
 - 芯片与集群功耗折算
 - 2026 年 · 新增 Trainium 混合批次 · 中档采用 723684 颗。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。
 - 2026 年 · 新增 Trainium 混合批次 · 中档采用 789.474 IT MW。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。
@@ -40,6 +42,7 @@
 ## 其他入口
 
 - <https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=95>
+- <https://techstatecraft.org/compute/>
 
 ## 引用短摘
 

@@ -317,7 +317,7 @@ for row in stock.rows:
     refs = row["信源ID"].split()
     if row["指标"] == "芯片":
         refs = [ref for ref in refs if ref not in PARAMETER_SOURCE_IDS and ref not in h200.specs]
-        refs = chip_batch_sources(row["批次"], refs)
+        refs = chip_batch_sources(row["批次"], refs, row["年末"])
     assert primary in refs and primary in popup.sources, (row["批次"], primary)
     entry = {
         "name": row["批次"], "value": float(display_value(row["指标"], row["采用值"])), "unit": DISPLAY_UNITS[row["指标"]],
