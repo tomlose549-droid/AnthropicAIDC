@@ -369,14 +369,14 @@
   },
   "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure": {
     "id": "AZGB300",
-    "title": "NVIDIA · Claude Meets Blackwell Ultra（2026-06-29）",
+    "title": "Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure",
     "publisher": "NVIDIA",
     "url": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
     "dates": [
-      "2026.06"
+      "2026-06-29"
     ],
     "locations": [
-      "NVIDIA · Claude Meets Blackwell Ultra（2026-06-29）"
+      "正文首段，Azure托管及GB300运行型号"
     ],
     "uses": [
       "H200 折算与远期试算",
@@ -397,7 +397,8 @@
       "AZGB300"
     ],
     "urls": [
-      "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/"
+      "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
+      "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/#:~:text=hosted%20on%20Microsoft%20Azure%20and%20running%20on%20NVIDIA%20GB300%20Blackwell%20Ultra%20GPUs"
     ],
     "quotes": [
       "hosted on Microsoft Azure and running on NVIDIA GB300 Blackwell Ultra GPUs"

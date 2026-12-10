@@ -58,6 +58,7 @@
   },
   "AZGB300": {
     "month": "2026.06",
+    "date_detail": "2026-06-29",
     "publisher": "NVIDIA",
     "label": "Claude 在 Azure 上线公告",
     "announcement": "NVIDIA（2026.06）发布的官方公告",

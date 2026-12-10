@@ -1,8 +1,8 @@
-# NVIDIA · Claude Meets Blackwell Ultra（2026-06-29）
+# Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure
 
 - 信源 ID AZGB300
 - 发布方 NVIDIA
-- 日期 2026.06
+- 日期 2026-06-29
 - 原文 <https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-06
@@ -18,7 +18,7 @@
 
 ## 原文与底稿定位
 
-- NVIDIA · Claude Meets Blackwell Ultra（2026-06-29）
+- 正文首段，Azure托管及GB300运行型号
 
 ## 引用位置
 
@@ -29,6 +29,10 @@
 - 2029 年 · Azure GPU 批次 · 中档采用 448319 颗。中档按 1,000 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。
 - 2030 年 · Azure GPU 批次 · 中档采用 448319 颗。中档按 1,000 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。
 - GitHub Pages 展示页
+
+## 其他入口
+
+- <https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/#:~:text=hosted%20on%20Microsoft%20Azure%20and%20running%20on%20NVIDIA%20GB300%20Blackwell%20Ultra%20GPUs>
 
 ## 引用短摘
 

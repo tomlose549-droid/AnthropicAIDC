@@ -200,7 +200,11 @@
       "quote": "roughly 600,000 TPUv7 chips, assuming approximately 1,700 watts of IT power per chip"
     },
     "AZGB300": {
-      "title": "NVIDIA · Claude Meets Blackwell Ultra（2026-06-29）",
+      "title": "Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure",
+      "hideTitleLink": true,
+      "date": "2026-06-29",
+      "displayLocation": "NVIDIA官方公告（2026-06-29）· 《Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure》· 首段",
+      "passages": [{"paragraph": "首段", "text": "hosted on Microsoft Azure and running on NVIDIA GB300 Blackwell Ultra GPUs"}],
       "url": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
       "quote": "hosted on Microsoft Azure and running on NVIDIA GB300 Blackwell Ultra GPUs"
     },
