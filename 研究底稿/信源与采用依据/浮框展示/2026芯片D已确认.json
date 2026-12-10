@@ -36,6 +36,12 @@
         "analysis": {
           "summary": "总功率1,000.0 IT MW，按TPU7x（Ironwood）技术参数，折算TPU7x（Ironwood）芯片约81.6万颗。",
           "formula": "将博通管理层发言实录中约1.0 GW的Ironwood部署规模，按Epoch AI的IT功率口径1,000.0 MW。TPU7x（Ironwood）按 1,000.0 IT MW ÷ 1.225 kW/颗，约 816,280 颗，即81.6万颗。"
+        },
+        "presentation": {
+          "name": "2026 TPU 扩容批次",
+          "caption": "Google 新增{quantity} · TPU7x（Ironwood）",
+          "announcement": "博通（2026.09）发布的财报会资料",
+          "site": ""
         }
       },
       {
@@ -300,5 +306,13 @@
         "announcement": "Anthropic（2026.06）发布的官方公告"
       }
     }
-  }
+  },
+  "approved_changes": [
+    {
+      "date": "2026-12-10",
+      "base_commit": "384721f707ca15ce04a023df9e79f7139a2428ed",
+      "user_request": "附件图片中“扩容”改为“新增”。我确定要修改。",
+      "scope": "仅2026年紫色芯片浮框的Google标题，Google 扩容改为Google 新增；其余文字及数字不变。"
+    }
+  ]
 }

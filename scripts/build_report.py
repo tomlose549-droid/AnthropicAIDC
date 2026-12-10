@@ -359,6 +359,9 @@ for row in stock.rows:
                                     for key, override in popup_2025["sourceOverrides"].items()}
         values = {"chip_count": f"{int(row['采用值']):,}", "wan_count": stock_number("芯片", row["采用值"])}
         entry["analysis"] = {key: template.format(**values) for key, template in popup_2025["analysis"].items()}
+    if key == "芯片/2026/D" and row["批次"] == "2026 TPU 扩容批次":
+        entry["presentation"] = {**popup.sources[primary]["chipBatch"],
+                                 "caption": "Google 新增{quantity} · TPU7x（Ironwood）"}
     azure_analysis = azure_2026_analysis(row, power_parameters, stock.rows)
     if azure_analysis:
         entry["analysis"] = azure_analysis
