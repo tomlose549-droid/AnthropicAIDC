@@ -15,6 +15,7 @@ from cluster_parameters import (WORKBOOK_NAME, PARAMETER_SOURCE_IDS, chip_count,
 from stock_report import CHIP_LEGEND, DISPLAY_UNITS, GRADES, YearEndStock, display_value, report_number, stock_number
 from h200_report import H200Report, MID_IRONWOOD_MW
 from popup_presentation import PopupPresentation, azure_2026_analysis, chip_batch_sources
+from popup_2027 import chip_2027_analysis
 from source_library import Library
 from popup_guard import assert_locked_popup
 from upside_report import upside_section
@@ -313,6 +314,9 @@ sources = {key: {**excerpt, "publisher": stock.sources[key]["发布方"],
            for key, excerpt in excerpts.items()}
 popup_2025 = json.loads((EVIDENCE / "浮框展示/2025芯片C.json").read_text(encoding="utf-8"))
 popup_2026_bc = json.loads((EVIDENCE / "浮框展示/2026芯片BC.json").read_text(encoding="utf-8"))["entries"]
+popup_2027 = json.loads((EVIDENCE / "浮框展示/2027芯片D.json").read_text(encoding="utf-8"))
+popup_2027_entries = {config["batch"]: config for config in popup_2027["entries"]}
+
 groups = {}
 for row in stock.rows:
     key = "/".join(row[column] for column in ("指标", "年末", "等级"))
@@ -375,6 +379,13 @@ for row in stock.rows:
     azure_analysis = azure_2026_analysis(row, power_parameters, stock.rows)
     if azure_analysis:
         entry["analysis"] = azure_analysis
+    if key == popup_2027["group"]:
+        config = popup_2027_entries[row["批次"]]
+        for field in ("sources", "presentation", "panelHeading"):
+            entry[field] = config[field]
+        entry["sourceOverrides"] = {ref: {**sources[ref], **override}
+                                    for ref, override in config["sourceOverrides"].items()}
+        entry["analysis"] = chip_2027_analysis(row, power_parameters, stock.rows, aws_t2_share)
     groups.setdefault(key, []).append(entry)
 assert_locked_popup(EVIDENCE / "浮框展示/2025芯片C已确认.json",
                     {"groups": groups, "sources": sources, "popupSources": popup.sources})

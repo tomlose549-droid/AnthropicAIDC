@@ -1,0 +1,279 @@
+{
+  "group": "芯片/2027/D",
+  "entries": [
+    {
+      "batch": "Trainium2 基础批次",
+      "sources": [
+        "AWS01",
+        "AWSDEC"
+      ],
+      "panelHeading": {
+        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "subtitle": "推测数据"
+      },
+      "presentation": {
+        "caption": "AWS 留用{quantity} · Trainium2",
+        "announcement": "Anthropic（2026.04）发布的官方公告",
+        "site": ""
+      },
+      "sourceOverrides": {
+        "AWS01": {
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "displayLocation": "Anthropic官方公告（2026-04-20）· 《Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute》· 第2段",
+          "passages": [
+            {
+              "label": "官方公告·第2段",
+              "url": "https://www.anthropic.com/news/anthropic-amazon-compute#:~:text=we%20currently%20use%20over%20one%20million%20Trainium2%20chips",
+              "text": "we currently use over one million Trainium2 chips"
+            }
+          ]
+        },
+        "AWSDEC": {
+          "sourceLabel": "Amazon（2026.12）发布的官方公告",
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "date": "2026-12-01",
+          "displayLocation": "Amazon官方公告（2026-12-01）· 《Amazon unveils Trainium3SR, a faster AI inference chip, plus new Trainium, Graviton, and Nitro advancements》· “From chatbots to robots, Trainium is already at work”小节首段",
+          "passages": [
+            {
+              "label": "官方公告·Trainium应用小节首段",
+              "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip#:~:text=Anthropic%27s%20Claude%20models%20run%20on%20more%20than%201%20million%20Trainium2%20chips",
+              "text": "Anthropic's Claude models run on more than 1 million Trainium2 chips"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "batch": "新增 Trainium 混合批次",
+      "sources": [
+        "AWS01"
+      ],
+      "panelHeading": {
+        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "subtitle": "推测数据"
+      },
+      "presentation": {
+        "caption": "AWS 新增批次{quantity} · Trainium2／3",
+        "announcement": "Anthropic（2026.04）发布的官方公告",
+        "site": ""
+      },
+      "sourceOverrides": {
+        "AWS01": {
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "date": "2026-04-20",
+          "displayLocation": "Anthropic官方公告（2026-04-20）· 《Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute》· 首段（芯片型号）",
+          "title": "Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute",
+          "passages": [
+            {
+              "label": "官方公告·首段（芯片型号）",
+              "url": "https://www.anthropic.com/news/anthropic-amazon-compute#:~:text=Trainium2%20and%20Trainium3%20capacity",
+              "text": "Trainium2 and Trainium3 capacity"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "batch": "2026 TPU 扩容批次",
+      "sources": [
+        "AVGOQ3",
+        "G01",
+        "EPOCHIT"
+      ],
+      "panelHeading": {
+        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "subtitle": "推测数据"
+      },
+      "presentation": {
+        "caption": "Google 留用{quantity} · TPU7x（Ironwood）",
+        "announcement": "博通（2026.09）发布的财报会资料",
+        "site": ""
+      },
+      "sourceOverrides": {}
+    },
+    {
+      "batch": "新一代 TPU 框架",
+      "sources": [
+        "AVGO8I",
+        "G02",
+        "G03"
+      ],
+      "panelHeading": {
+        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "subtitle": "推测数据"
+      },
+      "presentation": {
+        "caption": "Google 新增{quantity} · TPU 8i",
+        "announcement": "博通（2026.09）发布的财报会资料",
+        "site": ""
+      },
+      "sourceOverrides": {
+        "AVGO8I": {
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "title": "Broadcom (AVGO) Q3 2026 Earnings Call Transcript",
+          "date": "2026-09-09",
+          "displayLocation": "Broadcom管理层发言实录（2026-09-09）· 《Broadcom (AVGO) Q3 2026 Earnings Call Transcript》· Hock Tan发言中“Moving on to Anthropic”所在段落",
+          "passages": [
+            {
+              "label": "发言实录·Hock Tan发言（Anthropic段）",
+              "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/#:~:text=We%20expect%20Anthropic%20to%20deploy%20another%205%20gigawatts%20of%20TPU%20version%208i%20in%202027.",
+              "text": "We expect Anthropic to deploy another 5 gigawatts of TPU version 8i in 2027."
+            }
+          ]
+        },
+        "G02": {
+          "sourceLabel": "Anthropic（2026.04）发布的官方公告",
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "date": "2026-04-06",
+          "displayLocation": "Anthropic官方公告（2026-04-06）· 《Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute》· 首段",
+          "title": "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute",
+          "passages": [
+            {
+              "label": "官方公告·首段",
+              "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute#:~:text=multiple%20gigawatts%20of%20next%2Dgeneration%20TPU%20capacity%20that%20we%20expect%20to%20come%20online%20starting%20in%202027.",
+              "text": "multiple gigawatts of next-generation TPU capacity that we expect to come online starting in 2027."
+            }
+          ]
+        },
+        "G03": {
+          "sourceLabel": "Anthropic（2026.05）发布的官方公告",
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "date": "2026-05-06",
+          "displayLocation": "Anthropic官方公告（2026-05-06）· 《Higher usage limits for Claude and a compute deal with SpaceX》· “New compute partnership with SpaceX”小节，算力公告列表第2项",
+          "title": "Higher usage limits for Claude and a compute deal with SpaceX",
+          "passages": [
+            {
+              "label": "官方公告·算力公告列表第2项",
+              "url": "https://www.anthropic.com/news/higher-limits-spacex#:~:text=A%205%20GW%20agreement%20with%20Google%20and%20Broadcom%2C%20which%20will%20begin%20coming%20online%20in%202027",
+              "text": "A 5 GW agreement with Google and Broadcom, which will begin coming online in 2027"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "batch": "Azure GPU 批次",
+      "sources": [
+        "AZGB300",
+        "FOUNDRY"
+      ],
+      "panelHeading": {
+        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "subtitle": "推测数据"
+      },
+      "presentation": {
+        "caption": "Azure 年末{quantity} · GB300",
+        "announcement": "NVIDIA（2026.06）发布的官方公告",
+        "site": ""
+      },
+      "sourceOverrides": {}
+    },
+    {
+      "batch": "Colossus 1+2 早期合约",
+      "sources": [
+        "H03",
+        "JPM"
+      ],
+      "panelHeading": {
+        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "subtitle": "推测数据"
+      },
+      "presentation": {
+        "caption": "SpaceX 留用{quantity} · NVIDIA GPU",
+        "announcement": "SpaceX（2026.06）发布的招股书",
+        "site": ""
+      },
+      "sourceOverrides": {
+        "H03": {
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "displayLocation": "SpaceX招股书（2026-06-11）· 《Space Exploration Technologies Corp. Form 424B4》· 原文第146页，Compute Services Agreements with Third Parties的Anthropic段",
+          "passages": [
+            {
+              "label": "招股书·第146页（Anthropic协议）",
+              "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm#:~:text=Compute%20capacity%20provided%20includes%20approximately%20325%2C000%20NVIDIA%20GPUs",
+              "text": "Compute capacity provided includes approximately 325,000 NVIDIA GPUs"
+            },
+            {
+              "text": "with capacity ramping in May and June 2026 at a reduced fee"
+            }
+          ]
+        },
+        "JPM": {
+          "sourceLabel": "J.P. Morgan（2026.12）发布的投资策略",
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=75",
+          "titleUrl": "https://am.jpmorgan.com/us/en/asset-management/liq/insights/market-insights/eye-on-the-market/",
+          "date": "2026-12",
+          "displayLocation": "J.P. Morgan投资策略（2026.12）· 《J.P. Morgan Asset & Wealth Management AI Tracker》· PDF第75页，附录A[a]（型号配比假设）",
+          "passages": [
+            {
+              "label": "投资策略·第75页",
+              "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=75",
+              "text": "29.2% GB300 GPUs, 9.2% GB200 GPUs, 15.4% H200 GPUs and 46.2% H100 GPUs"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "batch": "Helios MI455X 首批",
+      "sources": [
+        "H01",
+        "H02"
+      ],
+      "panelHeading": {
+        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "subtitle": "推测数据"
+      },
+      "presentation": {
+        "caption": "AMD 新增{quantity} · MI455X",
+        "announcement": "AMD（2026.07）发布的官方公告",
+        "site": ""
+      },
+      "sourceOverrides": {
+        "H01": {
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "date": "2026-07-22",
+          "displayLocation": "AMD官方公告（2026-07-22）· 《AMD and Anthropic Announce Strategic Partnership to Deploy up to 2 Gigawatts of AMD Instinct MI450 Series GPUs》· 正文首段·第3段",
+          "title": "AMD and Anthropic Announce Strategic Partnership to Deploy up to 2 Gigawatts of AMD Instinct MI450 Series GPUs",
+          "passages": [
+            {
+              "label": "官方公告·首段",
+              "url": "https://newsroom.amd.com/news/amd-anthropic-strategic-partnership/#:~:text=with%20deployment%20of%20the%20first%20gigawatt%20beginning%20in%20the%20first%20half%20of%202027.",
+              "text": "with deployment of the first gigawatt beginning in the first half of 2027."
+            },
+            {
+              "label": "官方公告·第3段",
+              "url": "https://newsroom.amd.com/news/amd-anthropic-strategic-partnership/#:~:text=Helios%20rackscale%20solutions%20featuring%20AMD%20Instinct%E2%84%A2%20MI455X%20GPUs",
+              "text": "Helios rackscale solutions featuring AMD Instinct™ MI455X GPUs"
+            }
+          ]
+        },
+        "H02": {
+          "sourceLabel": "Anthropic（2026.11）发布的招股书",
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "date": "2026-11-18",
+          "displayLocation": "Anthropic招股书（2026-11-18）· 《Anthropic, PBC Form 424B4》· 原文第180页，Infrastructure Service Arrangements的AMD协议段",
+          "title": "Anthropic, PBC Form 424B4",
+          "passages": [
+            {
+              "label": "招股书·第180页（AMD协议）",
+              "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#:~:text=initial%20tranche%20of%20compute%20capacity%20in%20calendar%20year%202027",
+              "text": "initial tranche of compute capacity in calendar year 2027"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
