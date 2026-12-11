@@ -206,16 +206,16 @@
           ]
         },
         "JPM": {
-          "sourceLabel": "J.P. Morgan（2026.12）发布的投资策略",
+          "sourceLabel": "J.P. Morgan（2026.12）发布的研报",
           "hideTitleLink": true,
           "hideIndexedLink": true,
           "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=75",
           "titleUrl": "https://am.jpmorgan.com/us/en/asset-management/liq/insights/market-insights/eye-on-the-market/",
           "date": "2026-12",
-          "displayLocation": "J.P. Morgan投资策略（2026.12）· 《J.P. Morgan Asset & Wealth Management AI Tracker》· PDF第75页，附录A[a]（型号配比假设）",
+          "displayLocation": "J.P. Morgan研报（2026.12）· 《J.P. Morgan Asset & Wealth Management AI Tracker》· PDF第75页，附录A[a]（型号配比假设）",
           "passages": [
             {
-              "label": "投资策略·第75页",
+              "label": "研报·第75页",
               "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=75",
               "text": "29.2% GB300 GPUs, 9.2% GB200 GPUs, 15.4% H200 GPUs and 46.2% H100 GPUs"
             }
