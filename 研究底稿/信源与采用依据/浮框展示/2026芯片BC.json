@@ -57,8 +57,8 @@
         "JPM"
       ],
       "panelHeading": {
-        "title": "2026 年 · 合约算力芯片 · {quantity}",
-        "subtitle": "按早期合约估算"
+        "title": "2026 年 · 投产算力芯片 · {quantity}",
+        "subtitle": "确定数据"
       },
       "presentation": {
         "caption": "SpaceX 早期合约{quantity} · NVIDIA GPU",
