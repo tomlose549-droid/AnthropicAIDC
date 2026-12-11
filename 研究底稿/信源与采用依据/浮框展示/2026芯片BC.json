@@ -69,16 +69,14 @@
         "H03": {
           "hideTitleLink": true,
           "hideIndexedLink": true,
-          "displayLocation": "SpaceX招股书（2026-06-11）· 《Space Exploration Technologies Corp. Form 424B4》· 原文第147页，Compute Services Agreements with Third Parties的Anthropic段",
+          "displayLocation": "SpaceX招股书（2026-06-11）· 《Space Exploration Technologies Corp. Form 424B4》· 原文第146页，Compute Services Agreements with Third Parties的Anthropic段",
           "passages": [
             {
-              "label": "招股书·第147页（Anthropic协议）",
+              "label": "招股书·第146页（Anthropic协议）",
               "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm#:~:text=Compute%20capacity%20provided%20includes%20approximately%20325%2C000%20NVIDIA%20GPUs",
               "text": "Compute capacity provided includes approximately 325,000 NVIDIA GPUs"
             },
             {
-              "label": "招股书·第147页（交付节奏）",
-              "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm#:~:text=with%20capacity%20ramping%20in%20May%20and%20June%202026%20at%20a%20reduced%20fee",
               "text": "with capacity ramping in May and June 2026 at a reduced fee"
             }
           ]
