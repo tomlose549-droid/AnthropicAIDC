@@ -12,7 +12,7 @@ from urllib.parse import quote
 
 from cluster_parameters import (WORKBOOK_NAME, PARAMETER_SOURCE_IDS, chip_count, it_kw, load_aws_sensitivity, load_parameters,
                                 parameter_section, source_id, trainium_mix)
-from stock_report import CHIP_GRADES, DISPLAY_UNITS, GRADES, YearEndStock, display_value, report_number, stock_number
+from stock_report import CHIP_LEGEND, DISPLAY_UNITS, GRADES, YearEndStock, display_value, report_number, stock_number
 from h200_report import H200Report, MID_IRONWOOD_MW
 from popup_presentation import PopupPresentation, azure_2026_analysis, chip_batch_sources
 from source_library import Library
@@ -168,9 +168,9 @@ def report(image_dir):
         if metric == "芯片":
             img = f'<img src="{chart_asset_url(image_dir, "chips-plot.png", IMG)}" alt="{esc(alt)}" width="100%">'
             items = "".join(
-                f'<span class="chip-legend-item"><span class="chip-legend-swatch" style="background:{color}" aria-hidden="true"></span>{esc(grade)} {esc(label)}</span>'
-                for grade,(label,color) in CHIP_GRADES.items())
-            legend = '<div class="chip-legend" aria-label="证据等级图例"><span class="chip-legend-label">图例</span>' + items + '</div>'
+                f'<span class="chip-legend-item"><span class="chip-legend-swatch" style="background:{color}" aria-hidden="true"></span>{esc(label)}</span>'
+                for label,color in CHIP_LEGEND.values())
+            legend = '<div class="chip-legend" aria-label="芯片规模图例"><span class="chip-legend-label">图例</span>' + items + '</div>'
         buttons = []
         for year,grade,val,x,y,w,h in stock.segments[metric]:
             unit = DISPLAY_UNITS[metric]

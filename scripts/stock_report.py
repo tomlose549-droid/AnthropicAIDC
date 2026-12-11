@@ -8,6 +8,8 @@ from chip_chart_style import CHIP_PALETTE, paint_chip_segment
 GRADES = {"A": ("直接核实", CHIP_PALETTE["A"]), "B": ("较强依据", CHIP_PALETTE["B"]),
           "C": ("有据测算", CHIP_PALETTE["C"]), "D": ("情景推测", CHIP_PALETTE["D"])}
 CHIP_GRADES = {grade: (label, CHIP_PALETTE[grade]) for grade, (label, _) in GRADES.items()}
+CHIP_LEGEND = {"B": ("投产芯片规模", CHIP_PALETTE["B"]),
+               "D": ("新增芯片规模", CHIP_PALETTE["D"])}
 
 DISPLAY_UNITS = {"芯片": "万颗", "容量": "IT MW"}
 
@@ -64,9 +66,9 @@ class YearEndStock:
         if compact and include_legend:
             text(draw,(140,42),"图例",20,color="#667b85")
             x = 216
-            for grade,(label,color) in chart_grades.items():
+            for label,color in CHIP_LEGEND.values():
                 paint_chip_segment(image, (x,35,x+14,49), color)
-                caption = f"{grade} {label}"
+                caption = label
                 text(draw,(x+24,42),caption,20,color="#445b66")
                 x += 192
         elif not compact:
