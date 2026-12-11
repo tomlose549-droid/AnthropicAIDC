@@ -18,7 +18,7 @@
           "AWS05"
         ],
         "presentation": {
-          "caption": "AWS 投产{quantity} · Trainium2",
+          "caption": "AWS 在用{quantity} · Trainium2",
           "announcement": "Amazon（2025.10）发布的官方公告",
           "site": ""
         },
@@ -117,6 +117,11 @@
       "date": "2026-12-11",
       "base_commit": "ff2f8fbd504ef2b5a540fd055d9576398e717ae4",
       "scope": "用户要求2025柱状图由黄色改为绿色，仅更改展示分组；已确认的全部文字与数量保持不变。"
+    },
+    {
+      "date": "2026-12-11",
+      "base_commit": "55a691d14ccc1ada9595ef85dfa749f2b7eeace3",
+      "scope": "用户明确要求仅将2025年芯片浮框标题“AWS 投产50.0 万颗 · Trainium2”改为“AWS 在用50.0 万颗 · Trainium2”；已确认的其他文字及数量保持不变。"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "group": "芯片/2025/C",
   "batch": "Trainium2 基础批次",
   "presentation": {
-    "caption": "AWS 投产{quantity} · Trainium2",
+    "caption": "AWS 在用{quantity} · Trainium2",
     "announcement": "Amazon（2025.10）发布的官方公告",
     "site": ""
   },
