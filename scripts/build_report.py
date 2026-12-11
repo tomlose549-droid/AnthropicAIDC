@@ -380,6 +380,9 @@ assert_locked_popup(EVIDENCE / "浮框展示/2025芯片C已确认.json",
                     {"groups": groups, "sources": sources, "popupSources": popup.sources})
 assert_locked_popup(EVIDENCE / "浮框展示/2026芯片D已确认.json",
                     {"groups": groups, "sources": sources, "popupSources": popup.sources})
+# Display-only grouping approved by the user; source rows and model grades remain intact.
+groups["芯片/2025/B"] = groups.pop("芯片/2025/C")
+groups["芯片/2026/B"] += groups.pop("芯片/2026/C")
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,
                       "archiveLinks": archive_links},
                      ensure_ascii=False).replace("<", "\\u003c")

@@ -45,6 +45,13 @@ class YearEndStock:
     def split(self, metric, year):
         return [self.values[metric, year, grade] for grade in GRADES]
 
+    def display_split(self, metric, year):
+        values = self.split(metric, year)
+        if metric == "芯片" and year in (2025, 2026):
+            values[1] += values[2]
+            values[2] = Decimal(0)
+        return values
+
     def chart(self, metric, path, image_module, draw_module, text, include_legend=True):
         compact = metric == "芯片"
         chart_grades = CHIP_GRADES if compact else GRADES
@@ -81,7 +88,7 @@ class YearEndStock:
         for i,year in enumerate(self.years):
             x=left+(i+.5)*(right-left)/len(self.years)
             total=0
-            for val,(grade,(_,color)) in zip(self.split(metric,year),chart_grades.items()):
+            for val,(grade,(_,color)) in zip(self.display_split(metric,year),chart_grades.items()):
                 if val:
                     upper=total+float(display_value(metric,val))
                     box = (x-44,ypos(upper),x+44,ypos(total))
@@ -105,7 +112,7 @@ class YearEndStock:
         families=[]
         for y in self.years:
             anchor=f"{prefix}-{y}"
-            vals=self.split(metric,y)
+            vals=self.display_split(metric,y)
             summary.append([link(y,"#"+anchor),*[stock_number(metric,v,places=1) for v in [*vals,sum(vals[:2]),sum(vals)]]])
             rows=[r for r in self.rows if int(r["年末"])==y and r["指标"]==metric]
             body=[]

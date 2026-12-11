@@ -110,5 +110,13 @@
         "support": "支持集群规模"
       }
     }
-  }
+  },
+  "display_group": "芯片/2025/B",
+  "approved_changes": [
+    {
+      "date": "2026-12-11",
+      "base_commit": "ff2f8fbd504ef2b5a540fd055d9576398e717ae4",
+      "scope": "用户要求2025柱状图由黄色改为绿色，仅更改展示分组；已确认的全部文字与数量保持不变。"
+    }
+  ]
 }
