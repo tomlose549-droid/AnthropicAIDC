@@ -1698,7 +1698,7 @@
     ],
     "locations": [
       "J.P. Morgan Asset Management · Eye on the Market",
-      "2026年12月版，PDF第74页，附录A[a]，GPU mix assumptions"
+      "2026年12月版，PDF第75页，附录A[a]，GPU mix assumptions"
     ],
     "uses": [
       "H200 折算与远期试算",
@@ -1709,7 +1709,7 @@
       "2026年黄色芯片柱段：型号配比依据"
     ],
     "data": [
-      "当前12月版在第74页列示GB300 29.2%、GB200 9.2%、H200 15.4%、H100 46.2%。旧底稿第59页指向此前版本；本次仅更正2026年黄色浮框的当前版定位。"
+      "当前12月版在第75页列示GB300 29.2%、GB200 9.2%、H200 15.4%、H100 46.2%。旧底稿第59页指向此前版本；本次仅更正2026年黄色浮框的当前版定位。"
     ],
     "states": [
       "已进入模型或试算说明",
@@ -1721,7 +1721,7 @@
     ],
     "urls": [
       "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=59",
-      "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=74"
+      "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=75"
     ],
     "quotes": [
       "29.2% GB300 GPUs, 9.2% GB200 GPUs, 15.4% H200 GPUs and 46.2% H100 GPUs"

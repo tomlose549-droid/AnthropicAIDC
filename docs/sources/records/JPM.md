@@ -10,7 +10,7 @@
 
 ## 关键数据与口径
 
-- 当前12月版在第74页列示GB300 29.2%、GB200 9.2%、H200 15.4%、H100 46.2%。旧底稿第59页指向此前版本；本次仅更正2026年黄色浮框的当前版定位。
+- 当前12月版在第75页列示GB300 29.2%、GB200 9.2%、H200 15.4%、H100 46.2%。旧底稿第59页指向此前版本；本次仅更正2026年黄色浮框的当前版定位。
 
 ## 待补证据
 
@@ -19,7 +19,7 @@
 ## 原文与底稿定位
 
 - J.P. Morgan Asset Management · Eye on the Market
-- 2026年12月版，PDF第74页，附录A[a]，GPU mix assumptions
+- 2026年12月版，PDF第75页，附录A[a]，GPU mix assumptions
 
 ## 引用位置
 
@@ -32,7 +32,7 @@
 
 ## 其他入口
 
-- <https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=74>
+- <https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=75>
 
 ## 引用短摘
 
