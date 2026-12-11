@@ -82,16 +82,16 @@
           ]
         },
         "JPM": {
-          "sourceLabel": "J.P. Morgan（2026.12）发布的投资策略资料",
+          "sourceLabel": "J.P. Morgan（2026.12）发布的投资策略",
           "hideTitleLink": true,
           "hideIndexedLink": true,
           "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=75",
           "titleUrl": "https://am.jpmorgan.com/us/en/asset-management/liq/insights/market-insights/eye-on-the-market/",
           "date": "2026-12",
-          "displayLocation": "J.P. Morgan投资策略资料（2026.12）· 《J.P. Morgan Asset & Wealth Management AI Tracker》· PDF第75页，附录A[a]（型号配比假设）",
+          "displayLocation": "J.P. Morgan投资策略（2026.12）· 《J.P. Morgan Asset & Wealth Management AI Tracker》· PDF第75页，附录A[a]（型号配比假设）",
           "passages": [
             {
-              "label": "策略资料·第75页",
+              "label": "投资策略·第75页",
               "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=75",
               "text": "29.2% GB300 GPUs, 9.2% GB200 GPUs, 15.4% H200 GPUs and 46.2% H100 GPUs"
             }
@@ -99,8 +99,8 @@
         }
       },
       "analysis": {
-        "summary": "按SpaceX早期合约约{wan_count}万颗NVIDIA GPU计入2026年末规模，型号采用GB300、GB200、H200和H100配比。",
-        "formula": "依据SpaceX（2026-06-11）招股书披露的约325,000颗NVIDIA GPU，取{wan_count}万颗作为早期合约规模，假设2026年完成爬坡并留用至年末。按J.P. Morgan资料中的型号配比假设，GB300占29.2%、GB200占9.2%、H200占15.4%、H100占46.2%。这是按协议颗数采用的批次；后续扩约不据此追加数量。"
+        "summary": "按SpaceX合约{wan_count}万颗NVIDIA GPU，型号采用GB300、GB200、H200和H100各按比例。",
+        "formula": "依据SpaceX（2026-06-11）招股书披露的{wan_count}万颗NVIDIA GPU，假设2026年内交付使用。按J.P. Morgan资料中的型号与比例，GB300占29.2%、GB200占9.2%、H200占15.4%、H100占46.2%。"
       }
     }
   ]
