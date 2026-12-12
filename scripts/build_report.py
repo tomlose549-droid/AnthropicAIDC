@@ -294,11 +294,11 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}
 .cluster-table-scroll details[open]{min-width:14em}
 .cluster-table-scroll details p{font-size:.87rem;overflow-wrap:anywhere}
 
-.chip-legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;width:max-content;max-width:calc(100% - 8.1%);box-sizing:border-box;padding:10px 16px;margin:0 4.05% 0 auto;border:1px dashed #9ba5ad;border-radius:9px;font-size:14px;line-height:1.5;color:#445b66}
+.chip-legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;width:max-content;max-width:calc(100% - 8.1%);box-sizing:border-box;padding:6.99px 16px;margin:0 4.05% 0 auto;border:1px dashed #cbd0d5;border-radius:9px;font-size:14px;line-height:1.5;color:#445b66}
 .chip-legend-label{font-size:13px;color:#667b85}
 .chip-legend-item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .chip-legend-swatch{width:11px;height:11px;flex:none;border-radius:2px}
-@media(max-width:650px){.chip-legend{gap:10px 18px;padding:10px 12px;font-size:13px}}
+@media(max-width:650px){.chip-legend{gap:10px 18px;padding:7.095px 12px;font-size:13px}}
 @media(max-width:650px){table{display:block;overflow-x:auto}th,td{min-width:76px;padding:8px}nav a{font-size:.94rem}.cluster-table-scroll table{display:table}}
 """
 title="Anthropic 年末算力测算"

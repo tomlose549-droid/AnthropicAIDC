@@ -3,6 +3,7 @@ from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 from math import ceil, cos, sin, pi, hypot
+from PIL import Image, ImageDraw
 from chip_chart_style import CHIP_PALETTE, paint_chip_segment
 
 GRADES = {"A": ("直接核实", CHIP_PALETTE["A"]), "B": ("较强依据", CHIP_PALETTE["B"]),
@@ -14,16 +15,20 @@ CHIP_LEGEND = {"B": ("在用规模", CHIP_PALETTE["B"]),
 DISPLAY_UNITS = {"芯片": "万颗", "容量": "IT MW"}
 
 
-def legend_frame(draw, box, radius=9):
-    """One-pixel grey dashed rounded outline, matching the HTML legend."""
+def legend_frame(image, box, radius=9):
+    """E2's light grey one-pixel outline, smoothed like the approved preview."""
+    scale = 4
+    height = ceil(box[3]) + 3
+    layer = Image.new("RGBA", (image.width * scale, height * scale))
+    draw = ImageDraw.Draw(layer)
     left, top, right, bottom = box
     points = []
     for cx, cy, start in ((right-radius, top+radius, -90),
                            (right-radius, bottom-radius, 0),
                            (left+radius, bottom-radius, 90),
                            (left+radius, top+radius, 180)):
-        points.extend((cx+radius*cos((start+i*90/24)*pi/180),
-                       cy+radius*sin((start+i*90/24)*pi/180)) for i in range(25))
+        points.extend((cx+radius*cos((start+i*90/40)*pi/180),
+                       cy+radius*sin((start+i*90/40)*pi/180)) for i in range(41))
     points.append(points[0])
     distance = 0
     for (x0,y0),(x1,y1) in zip(points,points[1:]):
@@ -37,10 +42,13 @@ def legend_frame(draw, box, radius=9):
                 continue
             if phase < 8:
                 a, b = offset/length, (offset+step)/length
-                draw.line((x0+(x1-x0)*a,y0+(y1-y0)*a,
-                           x0+(x1-x0)*b,y0+(y1-y0)*b),fill="#9ba5ad",width=1)
+                draw.line(tuple(v * scale for v in (
+                    x0+(x1-x0)*a, y0+(y1-y0)*a,
+                    x0+(x1-x0)*b, y0+(y1-y0)*b)), fill="#cbd0d5", width=scale)
             offset += step
             distance += step
+    layer = layer.resize((image.width, height), Image.Resampling.LANCZOS)
+    image.paste(layer, (0, 0), layer)
 
 def display_value(metric, raw):
     value = Decimal(raw)
@@ -117,7 +125,8 @@ class YearEndStock:
         draw=draw_module.Draw(image)
         unit = DISPLAY_UNITS[metric]
         if compact and include_legend:
-            legend_frame(draw, (1016,18,1420,66))
+            half_height = 48 * .86 / 2
+            legend_frame(image, (1016,42-half_height,1420,42+half_height))
             text(draw,(1032,42),"图例",20,color="#667b85")
             x = 1108
             for label,color in CHIP_LEGEND.values():
