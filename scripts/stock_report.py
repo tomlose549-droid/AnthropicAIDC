@@ -47,11 +47,35 @@ class YearEndStock:
     def split(self, metric, year):
         return [self.values[metric, year, grade] for grade in GRADES]
 
+    def chip_2027_display_groups(self):
+        """按2026年的展示顺序归组留用批次，纯新增在前、含既有规模在后。"""
+        previous = [r for r in self.rows if (r["指标"], r["年末"]) == ("芯片", "2026")]
+        current = [r for r in self.rows if (r["指标"], r["年末"]) == ("芯片", "2027")]
+        identity = lambda r: (r["路线"], r["批次"])
+        previous_by_id = {identity(r): r for r in previous}
+        current_by_id = {identity(r): r for r in current}
+        # 2026年绿色(B+C)在前，紫色(D)在后；组内沿用原有项目顺序。
+        previous = sorted(previous, key=lambda r: 0 if r["等级"] in ("B", "C") else 1)
+        retained = [current_by_id[identity(r)] for r in previous
+                    if identity(r) in current_by_id
+                    and Decimal(r["采用值"]) == Decimal(current_by_id[identity(r)]["采用值"])]
+        retained_ids = {identity(r) for r in retained}
+        new = [r for r in current if identity(r) not in previous_by_id]
+        changed = [r for r in current if identity(r) in previous_by_id and identity(r) not in retained_ids]
+        assert len(retained) + len(new) + len(changed) == len(current)
+        return retained, new + changed
+
     def display_split(self, metric, year):
         values = self.split(metric, year)
         if metric == "芯片" and year in (2025, 2026):
             values[1] += values[2]
             values[2] = Decimal(0)
+        if metric == "芯片" and year == 2027:
+            retained, _ = self.chip_2027_display_groups()
+            retained_total = sum((Decimal(r["采用值"]) for r in retained), Decimal(0))
+            assert all(r["等级"] == "D" for r in retained)
+            values[1] += retained_total
+            values[3] -= retained_total
         return values
 
     def chart(self, metric, path, image_module, draw_module, text, include_legend=True):

@@ -394,6 +394,10 @@ assert_locked_popup(EVIDENCE / "浮框展示/2026芯片D已确认.json",
 # Display-only grouping approved by the user; source rows and model grades remain intact.
 groups["芯片/2025/B"] = groups.pop("芯片/2025/C")
 groups["芯片/2026/B"] += groups.pop("芯片/2026/C")
+retained_2027, other_2027 = stock.chip_2027_display_groups()
+entries_2027 = {entry["name"]: entry for entry in groups.pop("芯片/2027/D")}
+groups["芯片/2027/B"] = [entries_2027[row["批次"]] for row in retained_2027]
+groups["芯片/2027/D"] = [entries_2027[row["批次"]] for row in other_2027]
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,
                       "archiveLinks": archive_links},
                      ensure_ascii=False).replace("<", "\\u003c")
