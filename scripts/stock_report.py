@@ -8,8 +8,8 @@ from chip_chart_style import CHIP_PALETTE, paint_chip_segment
 GRADES = {"A": ("直接核实", CHIP_PALETTE["A"]), "B": ("较强依据", CHIP_PALETTE["B"]),
           "C": ("有据测算", CHIP_PALETTE["C"]), "D": ("情景推测", CHIP_PALETTE["D"])}
 CHIP_GRADES = {grade: (label, CHIP_PALETTE[grade]) for grade, (label, _) in GRADES.items()}
-CHIP_LEGEND = {"B": ("投产芯片规模", CHIP_PALETTE["B"]),
-               "D": ("新增芯片规模", CHIP_PALETTE["D"])}
+CHIP_LEGEND = {"B": ("在用规模", CHIP_PALETTE["B"]),
+               "D": ("新增规模", CHIP_PALETTE["D"])}
 
 DISPLAY_UNITS = {"芯片": "万颗", "容量": "IT MW"}
 
