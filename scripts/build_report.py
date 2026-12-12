@@ -183,7 +183,8 @@ def report(image_dir):
             + link("仓库原文摘录",url(excerpt_path)) + '</p>')
         return hint + legend + '<div class="stock-chart">'+img+''.join(buttons)+'</div>'
     def section(id,title,*blocks):
-        sections.append('<section id="'+id+'">\n<h2>'+title+'</h2>\n'+'\n'.join(blocks)+'\n</section>')
+        heading = '<h2 align="center">' if id == "chips" else "<h2>"
+        sections.append('<section id="'+id+'">\n'+heading+title+'</h2>\n'+'\n'.join(blocks)+'\n</section>')
     section('observed','年末可用存量 · 中档',
         '<p>年末存量按 12 月 31 日计。芯片为万颗，等效算力为万颗 H200 SXM，容量为额定 IT MW。2025 年为回溯估计，2026–2030 年包含分期投产与留用假设。芯片与容量分别按可归属客户的披露覆盖，个别批次的颗数和 IT MW 覆盖范围不同。</p>',
         table(["年末","物理芯片（万颗）","H200 SXM（万颗等效）","额定容量（IT MW）"],[
@@ -192,7 +193,7 @@ def report(image_dir):
             for y in years]),
         '<p>A 直接核实，需有对应年末、客户与单位的披露。B 较强依据，允许有限的年末延续推断。C 有据测算，依赖分期或换算。D 情景推测，含较强的兑现、分配或远期续用假设。某级合计为零表示该年没有采用该等级的记录。等级针对具体年份和指标，同一项目的颗数与 MW 可以不同级。</p>',
         '<p>年末测算按项目与批次汇总。各项采用值、证据等级、分期及去重依据见'+link('《逐年采用明细》',url(ledger_path))+'，待确认事项见'+link('《待核与排除》',url(excluded_path))+'。原文可按信源编号在'+link('信源资料索引','sources/index.html')+'中查阅。</p>')
-    section('chips','年末可用芯片 · 中档（万颗）',*stock.section("芯片",figure,table,link))
+    section('chips','Anthropic可用各类算力芯片规模（万颗）',*stock.section("芯片",figure,table,link))
     power_index = ("sources/index.html" if image_dir == "figures" else
                    "https://tomlose549-droid.github.io/AnthropicAIDC/sources/index.html")
     local_workbook = "../" + quote(power_workbook.relative_to(ROOT).as_posix()) if image_dir == "figures" else ""

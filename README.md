@@ -21,7 +21,7 @@
 <p>A 直接核实，需有对应年末、客户与单位的披露。B 较强依据，允许有限的年末延续推断。C 有据测算，依赖分期或换算。D 情景推测，含较强的兑现、分配或远期续用假设。某级合计为零表示该年没有采用该等级的记录。等级针对具体年份和指标，同一项目的颗数与 MW 可以不同级。</p>
 <p>年末测算按项目与批次汇总。各项采用值、证据等级、分期及去重依据见<a href="https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E9%80%90%E5%B9%B4%E9%87%87%E7%94%A8%E6%98%8E%E7%BB%86.csv">《逐年采用明细》</a>，待确认事项见<a href="https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E5%BE%85%E6%A0%B8%E4%B8%8E%E6%8E%92%E9%99%A4.csv">《待核与排除》</a>。原文可按信源编号在<a href="https://tomlose549-droid.github.io/AnthropicAIDC/sources/index.html">信源资料索引</a>中查阅。</p>
 
-<h2>年末可用芯片 · 中档（万颗）</h2>
+<h2 align="center">Anthropic可用各类算力芯片规模（万颗）</h2>
 <img src="docs/figures/chips.png?v=484b5c8154c3" alt="芯片年度四色堆叠柱图，数值见下表" width="100%">
 <table><thead><tr><th scope="col">年末</th><th scope="col">A 直接核实</th><th scope="col">B 较强依据</th><th scope="col">C 有据测算</th><th scope="col">D 情景推测</th><th scope="col">A+B</th><th scope="col">合计（万颗）</th></tr></thead><tbody>
 <tr><td><a href="#chips-2025">2025</a></td><td>0.0</td><td>50.0</td><td>0.0</td><td>0.0</td><td>50.0</td><td>50.0</td></tr>
