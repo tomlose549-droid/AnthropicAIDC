@@ -2,7 +2,7 @@
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 from html import escape
-from math import ceil
+from math import ceil, cos, sin, pi, hypot
 from chip_chart_style import CHIP_PALETTE, paint_chip_segment
 
 GRADES = {"A": ("直接核实", CHIP_PALETTE["A"]), "B": ("较强依据", CHIP_PALETTE["B"]),
@@ -12,6 +12,35 @@ CHIP_LEGEND = {"B": ("在用规模", CHIP_PALETTE["B"]),
                "D": ("新增规模", CHIP_PALETTE["D"])}
 
 DISPLAY_UNITS = {"芯片": "万颗", "容量": "IT MW"}
+
+
+def legend_frame(draw, box, radius=9):
+    """One-pixel grey dashed rounded outline, matching the HTML legend."""
+    left, top, right, bottom = box
+    points = []
+    for cx, cy, start in ((right-radius, top+radius, -90),
+                           (right-radius, bottom-radius, 0),
+                           (left+radius, bottom-radius, 90),
+                           (left+radius, top+radius, 180)):
+        points.extend((cx+radius*cos((start+i*90/24)*pi/180),
+                       cy+radius*sin((start+i*90/24)*pi/180)) for i in range(25))
+    points.append(points[0])
+    distance = 0
+    for (x0,y0),(x1,y1) in zip(points,points[1:]):
+        length = hypot(x1-x0,y1-y0)
+        offset = 0
+        while offset < length:
+            phase = distance % 13
+            step = min(length-offset, (8 if phase < 8 else 13)-phase)
+            if step < 1e-7:
+                distance += 1e-6
+                continue
+            if phase < 8:
+                a, b = offset/length, (offset+step)/length
+                draw.line((x0+(x1-x0)*a,y0+(y1-y0)*a,
+                           x0+(x1-x0)*b,y0+(y1-y0)*b),fill="#9ba5ad",width=1)
+            offset += step
+            distance += step
 
 def display_value(metric, raw):
     value = Decimal(raw)
@@ -88,8 +117,9 @@ class YearEndStock:
         draw=draw_module.Draw(image)
         unit = DISPLAY_UNITS[metric]
         if compact and include_legend:
-            text(draw,(140,42),"图例",20,color="#667b85")
-            x = 216
+            legend_frame(draw, (1016,18,1420,66))
+            text(draw,(1032,42),"图例",20,color="#667b85")
+            x = 1108
             for label,color in CHIP_LEGEND.values():
                 paint_chip_segment(image, (x,35,x+14,49), color)
                 caption = label
