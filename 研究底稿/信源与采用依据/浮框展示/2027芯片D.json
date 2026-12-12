@@ -55,7 +55,7 @@
         "subtitle": "推测数据"
       },
       "presentation": {
-        "caption": "AWS 新增批次{quantity} · Trainium2／3",
+        "caption": "AWS 扩容至{quantity} · Trainium2／3",
         "announcement": "Anthropic（2026.04）发布的官方公告",
         "site": ""
       },
@@ -168,7 +168,7 @@
         "subtitle": "推测数据"
       },
       "presentation": {
-        "caption": "Azure 年末{quantity} · GB300",
+        "caption": "Azure 扩容至{quantity} · GB300",
         "announcement": "NVIDIA（2026.06）发布的官方公告",
         "site": ""
       },
