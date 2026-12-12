@@ -399,6 +399,11 @@ retained_2027, other_2027 = stock.chip_2027_display_groups()
 entries_2027 = {entry["name"]: entry for entry in groups.pop("芯片/2027/D")}
 groups["芯片/2027/B"] = [entries_2027[row["批次"]] for row in retained_2027]
 groups["芯片/2027/D"] = [entries_2027[row["批次"]] for row in other_2027]
+# User-approved popup order; quantities and each entry remain unchanged.
+order_2026_d = ["新增 Trainium 混合批次", "Azure GPU 批次", "2026 TPU 扩容批次"]
+order_2027_b = ["2026 TPU 扩容批次", "Trainium2 基础批次", "Colossus 1+2 早期合约"]
+groups["芯片/2026/D"].sort(key=lambda entry: order_2026_d.index(entry["name"]))
+groups["芯片/2027/B"].sort(key=lambda entry: order_2027_b.index(entry["name"]))
 payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popup.sources,
                       "archiveLinks": archive_links},
                      ensure_ascii=False).replace("<", "\\u003c")
