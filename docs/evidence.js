@@ -81,7 +81,7 @@
     heading.textContent = key === "芯片/2026/D"
       ? year + " 年 · 新增算力芯片 · " + format.format(total) + " " + rows[0].unit
       : year + " 年 · " + metric + " · " + grade + " " + grades[grade] + " · " + format.format(total) + " " + rows[0].unit;
-    subheading.textContent = key === "芯片/2026/D" ? "推测数据" : "规模为项目中档估算";
+    subheading.textContent = key === "芯片/2026/D" ? "预测数据" : "规模为项目中档估算";
     const panelHeading = rows[0].panelHeading;
     if (panelHeading) {
       heading.textContent = panelHeading.title.replace("{quantity}", format.format(total) + " " + rows[0].unit);
