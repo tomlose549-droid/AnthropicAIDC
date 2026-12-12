@@ -15,7 +15,6 @@
   const pinnedPanels = new Map();
   let panelSequence = 0;
   let topLayer = 20;
-  let timer;
 
   function node(tag, content) {
     const el = document.createElement(tag);
@@ -150,7 +149,6 @@
     panel.style.top = Math.max(8, y) + "px";
   }
   function hide(restoreFocus = false) {
-    clearTimeout(timer);
     const previous = active;
     active = null;
     panel.hidden = true;
@@ -158,7 +156,6 @@
     if (restoreFocus && previous) previous.focus({preventScroll: true});
   }
   function show(trigger) {
-    clearTimeout(timer);
     if (active !== trigger) {
       const previous = active;
       active = trigger;
@@ -179,18 +176,43 @@
       }
       for (const article of body.querySelectorAll("article")) linkArchive(article);
     }
-    trigger.setAttribute("aria-expanded", "true");
     panel.hidden = false;
+    syncTrigger(trigger);
     panel.style.zIndex = ++topLayer;
     position();
   }
-  function leave() {
-    clearTimeout(timer);
-    timer = setTimeout(() => hide(), 400);
+  function triggerKey(trigger) {
+    return trigger.dataset.group ? "group:" + trigger.dataset.group : "proof:" + trigger.dataset.proof;
   }
   function syncTrigger(trigger) {
-    trigger.setAttribute("aria-expanded", String(active === trigger ||
-      [...pinnedPanels.values()].includes(trigger)));
+    const key = triggerKey(trigger);
+    const controls = [...pinnedPanels].filter(([, source]) => triggerKey(source) === key).map(([fixed]) => fixed.id);
+    if (active && triggerKey(active) === key) controls.push(panel.id);
+    for (const equivalent of document.querySelectorAll("[data-group],[data-proof]")) {
+      if (triggerKey(equivalent) !== key) continue;
+      equivalent.setAttribute("aria-expanded", String(controls.length > 0));
+      equivalent.setAttribute("aria-controls", controls.join(" ") || panel.id);
+    }
+  }
+  function removePinned(fixed) {
+    const trigger = pinnedPanels.get(fixed);
+    pinnedPanels.delete(fixed);
+    fixed.remove();
+    syncTrigger(trigger);
+  }
+  function toggle(trigger) {
+    const key = triggerKey(trigger);
+    if (active && triggerKey(active) === key) {
+      hide();
+      return false;
+    }
+    const matching = [...pinnedPanels].filter(([, source]) => triggerKey(source) === key);
+    if (matching.length) {
+      for (const [fixed] of matching) removePinned(fixed);
+      return false;
+    }
+    show(trigger);
+    return true;
   }
   function clampPanel(target, x, y) {
     target.style.left = Math.max(8, Math.min(x, document.documentElement.clientWidth - target.offsetWidth - 8)) + "px";
@@ -214,9 +236,7 @@
     fixed.style.zIndex = ++topLayer;
     fixed.addEventListener("pointerdown", () => { fixed.style.zIndex = ++topLayer; });
     button.addEventListener("click", () => {
-      pinnedPanels.delete(fixed);
-      fixed.remove();
-      syncTrigger(trigger);
+      removePinned(fixed);
       trigger.focus({preventScroll: true});
     });
     const handle = fixed.querySelector("h3");
@@ -262,16 +282,11 @@
     }
   }
   for (const trigger of document.querySelectorAll("[data-group],[data-proof]")) {
-    trigger.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(trigger); });
-    trigger.addEventListener("pointerleave", leave);
     trigger.addEventListener("click", e => {
-      show(trigger);
-      if (e.detail === 0) close.focus();
+      const opened = toggle(trigger);
+      if (opened && e.detail === 0) close.focus();
     });
   }
-  panel.addEventListener("pointerenter", () => clearTimeout(timer));
-  panel.addEventListener("pointerleave", leave);
-  panel.addEventListener("focusin", () => clearTimeout(timer));
   close.addEventListener("click", pinPanel);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && active) hide(true); });
   document.addEventListener("pointerdown", e => {
