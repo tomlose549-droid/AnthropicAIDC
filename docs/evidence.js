@@ -12,7 +12,9 @@
   const format = new Intl.NumberFormat("zh-CN", {minimumFractionDigits: 1, maximumFractionDigits: 1});
   const grades = {A: "直接核实", B: "较强依据", C: "有据测算", D: "情景推测"};
   let active = null;
-  let pinned = false;
+  const pinnedPanels = new Map();
+  let panelSequence = 0;
+  let topLayer = 20;
   let timer;
 
   function node(tag, content) {
@@ -149,19 +151,18 @@
   }
   function hide(restoreFocus = false) {
     clearTimeout(timer);
-    if (active) active.setAttribute("aria-expanded", "false");
     const previous = active;
     active = null;
-    pinned = false;
     panel.hidden = true;
+    if (previous) syncTrigger(previous);
     if (restoreFocus && previous) previous.focus({preventScroll: true});
   }
-  function show(trigger, pin) {
+  function show(trigger) {
     clearTimeout(timer);
-    if (!pin && pinned) return;
     if (active !== trigger) {
-      if (active) active.setAttribute("aria-expanded", "false");
+      const previous = active;
       active = trigger;
+      if (previous) syncTrigger(previous);
       if (trigger.dataset.proof) {
         heading.textContent = trigger.getAttribute("aria-label").replace(/，查看依据$/, "");
         body.replaceChildren(document.getElementById(trigger.dataset.proof).content.cloneNode(true));
@@ -178,14 +179,66 @@
       }
       for (const article of body.querySelectorAll("article")) linkArchive(article);
     }
-    pinned = pin || pinned;
     trigger.setAttribute("aria-expanded", "true");
     panel.hidden = false;
+    panel.style.zIndex = ++topLayer;
     position();
   }
   function leave() {
     clearTimeout(timer);
-    if (!pinned) timer = setTimeout(() => hide(), 400);
+    timer = setTimeout(() => hide(), 400);
+  }
+  function syncTrigger(trigger) {
+    trigger.setAttribute("aria-expanded", String(active === trigger ||
+      [...pinnedPanels.values()].includes(trigger)));
+  }
+  function clampPanel(target, x, y) {
+    target.style.left = Math.max(8, Math.min(x, document.documentElement.clientWidth - target.offsetWidth - 8)) + "px";
+    target.style.top = Math.max(8, Math.min(y, window.innerHeight - target.offsetHeight - 8)) + "px";
+  }
+  function pinPanel() {
+    if (!active) return;
+    const trigger = active;
+    const fixed = panel.cloneNode(true);
+    fixed.id = "source-panel-" + ++panelSequence;
+    fixed.classList.add("is-pinned");
+    fixed.querySelector("h3").id = fixed.id + "-heading";
+    fixed.querySelector("#source-subheading").removeAttribute("id");
+    fixed.setAttribute("aria-labelledby", fixed.id + "-heading");
+    const button = fixed.querySelector(".close-panel");
+    button.textContent = "关闭";
+    button.setAttribute("aria-label", "关闭证据浮框");
+    pinnedPanels.set(fixed, trigger);
+    document.body.append(fixed);
+    fixed.querySelector(".panel-body").scrollTop = body.scrollTop;
+    fixed.style.zIndex = ++topLayer;
+    fixed.addEventListener("pointerdown", () => { fixed.style.zIndex = ++topLayer; });
+    button.addEventListener("click", () => {
+      pinnedPanels.delete(fixed);
+      fixed.remove();
+      syncTrigger(trigger);
+      trigger.focus({preventScroll: true});
+    });
+    const handle = fixed.querySelector("h3");
+    handle.title = "按住标题拖动浮框";
+    let drag = null;
+    handle.addEventListener("pointerdown", e => {
+      if (e.button !== 0) return;
+      const rect = fixed.getBoundingClientRect();
+      drag = {id: e.pointerId, x: e.clientX - rect.left, y: e.clientY - rect.top};
+      handle.setPointerCapture(e.pointerId);
+      fixed.classList.add("is-dragging");
+      e.preventDefault();
+    });
+    handle.addEventListener("pointermove", e => {
+      if (drag?.id === e.pointerId) clampPanel(fixed, e.clientX - drag.x, e.clientY - drag.y);
+    });
+    const endDrag = () => { drag = null; fixed.classList.remove("is-dragging"); };
+    handle.addEventListener("pointerup", endDrag);
+    handle.addEventListener("pointercancel", endDrag);
+    handle.addEventListener("lostpointercapture", endDrag);
+    hide();
+    button.focus({preventScroll: true});
   }
 
   // The table provides larger tap targets for very thin chart segments.
@@ -209,23 +262,28 @@
     }
   }
   for (const trigger of document.querySelectorAll("[data-group],[data-proof]")) {
-    trigger.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(trigger, false); });
+    trigger.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") show(trigger); });
     trigger.addEventListener("pointerleave", leave);
     trigger.addEventListener("click", e => {
-      show(trigger, true);
+      show(trigger);
       if (e.detail === 0) close.focus();
     });
   }
   panel.addEventListener("pointerenter", () => clearTimeout(timer));
   panel.addEventListener("pointerleave", leave);
-  panel.addEventListener("pointerdown", () => { clearTimeout(timer); pinned = true; });
-  panel.addEventListener("focusin", () => { clearTimeout(timer); pinned = true; });
-  close.addEventListener("click", () => hide(true));
+  panel.addEventListener("focusin", () => clearTimeout(timer));
+  close.addEventListener("click", pinPanel);
   document.addEventListener("keydown", e => { if (e.key === "Escape" && active) hide(true); });
   document.addEventListener("pointerdown", e => {
-    if (active && !panel.contains(e.target) && !e.target.closest("[data-group],[data-proof]")) hide();
+    if (active && !e.target.closest(".source-panel,[data-group],[data-proof]")) hide();
   });
-  window.addEventListener("resize", position);
+  window.addEventListener("resize", () => {
+    position();
+    for (const fixed of pinnedPanels.keys()) {
+      const rect = fixed.getBoundingClientRect();
+      clampPanel(fixed, rect.left, rect.top);
+    }
+  });
   window.addEventListener("scroll", position, {passive: true});
   new ResizeObserver(position).observe(panel);
 })();

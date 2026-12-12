@@ -410,9 +410,9 @@ payload = json.dumps({"groups": groups, "sources": sources, "popupSources": popu
 evidence_version = hashlib.sha256((DOCS / "evidence.js").read_bytes()).hexdigest()[:12]
 evidence_style_version = hashlib.sha256((DOCS / "evidence.css").read_bytes()).hexdigest()[:12]
 upside_version = hashlib.sha256((DOCS / "upside.js").read_bytes()).hexdigest()[:12]
-panel = ('<aside hidden id="source-panel" role="dialog" aria-labelledby="source-heading">'
-         '<div class="panel-head"><div class="panel-heading"><h3 id="source-heading"></h3><div id="source-subheading"></div></div>'
-         '<button type="button" class="close-panel" aria-label="关闭证据浮框">关闭</button></div>'
+panel = ('<aside hidden id="source-panel" class="source-panel" role="dialog" aria-labelledby="source-heading">'
+         '<div class="panel-head"><div class="panel-heading"><h3 id="source-heading"></h3><div id="source-subheading" class="source-subheading"></div></div>'
+         '<button type="button" class="close-panel" aria-label="固定证据浮框">固定</button></div>'
          '<div class="panel-body"></div></aside>'
          f'<script id="stock-evidence" type="application/json">{payload}</script>'
          f'<script defer src="evidence.js?v={evidence_version}"></script><script defer src="upside.js?v={upside_version}"></script>')
