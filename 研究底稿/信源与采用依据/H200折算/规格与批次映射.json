@@ -51,13 +51,13 @@
     {
       "id": "T3",
       "name": "Trainium3",
-      "tflops": 671,
-      "precision": "FP16",
+      "tflops": 1258.5,
+      "precision": "FP8÷2 估算",
       "title": "AWS Neuron · Trainium3 Architecture",
-      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.28.1/about-neuron/arch/neuron-hardware/trainium3.html",
-      "quote": "671 BF16/FP16/TF32 TFLOPS",
-      "note": "AWS Neuron 直接列出芯片 8 核合计的稠密 FP16/BF16 峰值，稀疏峰值单列。",
-      "location": "NeuronCore-v4，Compute 行",
+      "url": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.34.0/about-neuron/arch/neuron-hardware/trainium3.html",
+      "quote": "2,517 MXFP8/MXFP4 TFLOPS",
+      "note": "按用户2026-12-14指定口径，采用原厂单颗FP8精确峰值2,517 TFLOPS÷2＝1,258.5 TFLOPS，作为FP16等效情景估算。此值不是原厂直接公布的FP16；原厂稠密BF16/FP16为671 TFLOPS，保留作对照。折合H200为1,258.5÷990＝1.271212颗。",
+      "location": "Trainium3 chip components 的 Compute 行；Trainium3 performance improvements → Compute 对照表",
       "process": {
         "label": "3nm",
         "note": "AWS 原厂明确说明 Trainium3 为其首款 3nm AI 芯片。",
@@ -79,7 +79,7 @@
       "title": "AWS · Trainium 产品比较",
       "url": "https://aws.amazon.com/ai/machine-learning/trainium/",
       "quote": "9x BF16 compute",
-      "note": "AWS 仅公布 BF16 算力相对 Trainium3 为 9 倍。项目按 671 × 9 = 6,039 TFLOPS/颗推导，假定比较基于可比单颗稠密吞吐，仅用于远期增量情景。",
+      "note": "AWS 仅公布 BF16 算力相对 Trainium3 为 9 倍。项目按 671 × 9 = 6,039 TFLOPS/颗推导，假定比较基于可比单颗稠密吞吐，仅用于远期增量情景。 本项沿用原厂BF16的671基数，不以Trainium3的FP8÷2情景值替换，因此仍为6,039 TFLOPS。",
       "location": "Training and Inference Chips → Trainium4",
       "process": {
         "label": "2nm·N2，预期",
@@ -179,10 +179,30 @@
         "title": "Tom’s Hardware · Nvidia’s Vera Rubin platform in depth",
         "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-vera-rubin-platform-in-depth-inside-nvidias-most-complex-ai-and-hpc-platform-to-date",
         "location": "Rubin GPU 计算芯粒架构段落",
-        "checked": "2026-12-13",
+        "checked": "2026-12-14",
         "source_kind": "third_party",
         "nodes_nm": [
           3
+        ],
+        "additional_evidence": [
+          {
+            "title": "SemiAnalysis · NVIDIA GTC 2025 - Built For Reasoning, Vera Rubin, Kyber, CPO, Dynamo Inference, Jensen Math, Feynman",
+            "url": "https://newsletter.semianalysis.com/p/nvidia-gtc-2025-built-for-reasoning-vera-rubin-kyber-cpo-dynamo-inference-jensen-math-feynman",
+            "location": "2025-03-19，Rubin Specifications 段",
+            "note": "独立第三方交叉依据：将Rubin计算芯粒列为TSMC 3nm；细分版本写为定制3NP或标准N3P，不能据此认定某一版本已获原厂确认。"
+          },
+          {
+            "title": "凯基证券 · 2027年AI晶片展望",
+            "url": "https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector-_20260915_en.pdf#page=4",
+            "location": "2026-09-15，PDF第4页（共8页），图7，Vera Rubin／VR200列",
+            "note": "第三方研报的Process node行列示N3P，与3nm计算芯粒报道交叉印证；已渲染核对原始表格，仅采用制程信息，其他架构和交付参数不移入模型。"
+          },
+          {
+            "title": "NVIDIA · NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout",
+            "url": "https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout",
+            "location": "2026-11-17，Next-Generation Technologies for Agentic AI 段",
+            "note": "原厂平台级旁证：Vera Rubin NVL72和Vera CPU产品涉及TSMC 5nm、3nm及CoWoS。公告没有逐项把节点映射到单颗GPU或各类芯粒，不将其冒充Rubin GPU完整制程规格。"
+          }
         ]
       }
     },
