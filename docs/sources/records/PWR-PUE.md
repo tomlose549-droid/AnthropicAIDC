@@ -1,8 +1,8 @@
-# AWS Cloud — Amazon Sustainability
+# 2025年全球及北美机群平均
 
 - 信源 ID PWR-PUE
-- 发布方 Amazon Sustainability
-- 日期 2025 报告值 · 2025 报告值；读取 2026-12-07 · 2025统计年度；页面发布日期未注明
+- 发布方 Amazon
+- 日期 2025 · 2025 报告值 · 2025 报告值；读取 2026-12-07 · 2025统计年度；页面发布日期未注明
 - 原文 <https://sustainability.aboutamazon.com/products-services/aws-cloud>
 - 归档状态 出处与短摘
 - 盘点登记日期 2026-12-07
@@ -16,9 +16,13 @@
 ## 待补证据
 
 - AWS 已用 Trainium2 与新增 Trainium2／3 · 12 月公告沿用超过 100 万颗的口径，缺年末分代清单、净增交付及替换量。900 MW 整站口径、实际 PUE 和等功率配比均待核。在原配比及交付假设下，仅 Trainium2 存在同型号重复的可能。 若该部分全部重叠且 Trainium3 如期交付，AWS 约 132.9 万颗，全平台约 256.0 万颗。这是重叠压力测试，实际交付仍可能低于该值。
+- 2026—2027全量功率边界与PUE核查 · Google自营和第三方托管比例、AMD及Colossus站点PUE、Barber Lake207最新一手页面及各园区客户份额仍待核。公司平均及设计PUE均须标代理。
+- 2026—2027 PUE参数及复算已采用 · PUE采用历史机群或工程代理；Google自营归属、实际站点PUE及交付仍待核。已明确IT与直接数量不重复折算；2028—2030保留原数值待后续复核。
 
 ## 原文与底稿定位
 
+- PUE参数表适用范围
+- PUE参数表所引数据及统计范围
 - Power usage effectiveness，2025 年 AWS 全球平均 PUE
 - Power usage effectiveness及区域表
 
@@ -27,6 +31,12 @@
 - 芯片与集群功耗折算
 - 2026 年 · 新增 Trainium 混合批次 · 中档采用 723684 颗。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。
 - 2026 年 · 新增 Trainium 混合批次 · 中档采用 789.474 IT MW。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。
+- 2027 年 · 新增 Trainium 混合批次 · 中档采用 1286550 颗。按园区整站情景采用1,600.0 MW，除以AWS PUE 1.14，得1,403.5 IT MW。PUE依据为Amazon的2025年全球及北美机群平均，非本批次园区实测。Trainium2 按 701.8 IT MW ÷ 1.000 kW/颗，约 701,754 颗。Trainium3 按 701.8 IT MW ÷ 1.200 kW/颗，约 584,795 颗。实际交付、客户归属和与基础百万颗的重叠待核。
+- 2027 年 · 新增 Trainium 混合批次 · 中档采用 1403.509 IT MW。按园区整站情景采用1,600.0 MW，除以AWS PUE 1.14，得1,403.5 IT MW。PUE依据为Amazon的2025年全球及北美机群平均，非本批次园区实测。Trainium2 按 701.8 IT MW ÷ 1.000 kW/颗，约 701,754 颗。Trainium3 按 701.8 IT MW ÷ 1.200 kW/颗，约 584,795 颗。实际交付、客户归属和与基础百万颗的重叠待核。
 - GitHub Pages 展示页
 - 芯片与集群功耗折算.xlsx · 信源表 PUE
 - 研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md
+
+## 引用短摘
+
+> In 2025, our data centers reported an average global PUE of 1.14

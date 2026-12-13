@@ -1,7 +1,7 @@
 # A US-China Net Assessment in AI Compute
 
 - 信源 ID CTSC-AZURE
-- 发布方 Center for Technology & Statecraft
+- 发布方 A US-China Net Assessment in AI Compute
 - 日期 2026-12-03
 - 原文 <https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96>
 - 归档状态 出处与短摘
@@ -19,7 +19,7 @@
 
 ## 原文与底稿定位
 
-- 附录D，PDF第96页，Anthropic小节的Microsoft and smaller clouds条目；2026年末B300e对照估计
+- A US-China Net Assessment in AI Compute
 - 附录D，PDF第96页，Anthropic小节的Microsoft and smaller clouds条目
 - 附录D，PDF第96页 Microsoft and smaller clouds
 

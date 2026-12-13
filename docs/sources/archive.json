@@ -47,6 +47,7 @@
     "https://datacenters.microsoft.com/sustainability/efficiency": "PUE-MS",
     "https://dep.wv.gov/daq/permitting/Pages/NSR-Permit-Applications.aspx": "SRC-58b3e6299187",
     "https://dep.wv.gov/news/SiteAssets/Pages/Public-Comment-Period-and-Public-Participation-Opportunities-for-Monarch-Cloud-Campus/Preliminary%20Determination%20R14-0042.pdf": "SRC-f6b2c176dffe",
+    "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era": "SRC-08701a90087c",
     "https://developer.nvidia.com/blog/structured-sparsity-in-the-nvidia-ampere-architecture-and-applications-in-search-engines": "SRC-a95c932a4772",
     "https://docs.cloud.google.com/compute/docs/gpus": "SRC-2f305a1cc154",
     "https://docs.cloud.google.com/compute/docs/tpus/tpu-machines": "SRC-7e14de729615",
@@ -57,6 +58,7 @@
     "https://docs.jax.dev/en/latest/_autosummary/jax.pallas.tpu.TpuInfo.html": "SRC-248a0fd96ee5",
     "https://docs.jax.dev/en/latest/pallas/tpu/hardware.html": "8T",
     "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html": "SRC-512cd5ef5461",
+    "https://docs.nvidia.com/multi-node-nvlink-systems/multi-node-tuning-guide/overview.html": "SRC-615a863e2044",
     "https://docs.nvidia.com/nemo/automodel/get-started/configuration": "H100NEMO",
     "https://docs.nvidia.com/reference-architectures/hgx-ai-factory-h100-h200-b200/components": "SRC-1ddaabf897f6",
     "https://docs.stacresearch.com/system/files/resource/files/STAC-summit-21-Oct-AMD1.pdf": "SRC-9f8c5c25e21a",
@@ -89,9 +91,13 @@
     "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E8%8A%AF%E7%89%87%E4%B8%8E%E9%9B%86%E7%BE%A4%E5%8A%9F%E8%80%97%E6%8A%98%E7%AE%97.xlsx": "SRC-0e68cb3c1796",
     "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/%E9%80%90%E5%B9%B4%E9%87%87%E7%94%A8%E6%98%8E%E7%BB%86.csv": "SRC-42ab127de84f",
     "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/H200%E6%8A%98%E7%AE%97/%E8%A7%84%E6%A0%BC%E4%B8%8E%E6%89%B9%E6%AC%A1%E6%98%A0%E5%B0%84.json": "SRC-17644bb2ad18",
+    "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/PUE%E5%8F%82%E6%95%B0.csv": "SRC-df9c12fdeced",
+    "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/PUE%E5%8F%82%E6%95%B0.json": "SRC-a0399c190f8b",
+    "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/PUE%E9%87%8D%E7%AE%97%E6%98%8E%E7%BB%86_2026-2027.csv": "SRC-bba164acb815",
     "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/05_%E5%B1%95%E7%A4%BA%E5%8E%9F%E5%9E%8B/dist/claims.csv": "SRC-98e7b34dd06b",
     "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/06_%E5%B9%B4%E5%BA%A6%E5%AE%9E%E7%BB%A9/%E7%AC%AC%E5%85%AD%E6%AD%A5%E6%A0%A1%E6%A0%B8%E6%84%8F%E8%A7%81.md": "SRC-a3d6407fccaa",
     "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md": "AUDIT-PUE2627",
+    "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/研究底稿/信源与采用依据/PUE重算结果_2026-2027.md": "PUE-RESULT2627",
     "https://inferencex.semianalysis.com/blog/amazons-trainium-takes-a-strike-at": "SEMI-TRN26",
     "https://inferencex.semianalysis.com/hardware/tpu-v7-ironwood-vs-gb300-nvl72-agentx-results": "SRC-c31d59af1f8e",
     "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call": "SRC-c25a1cf8083e",
@@ -186,6 +192,7 @@
     "https://www.in.gov/idem/files/notice_20260710_401_2025-78-71-enh-wqc-2.pdf": "SRC-6b29fbcd2d2c",
     "https://www.inkfreenews.com/2026/11/09/amazon-to-begin-construction-on-final-st-joseph-county-data-center-campus": "SRC-4e8fd6e95cd8",
     "https://www.jacobs.com/newsroom/press-release/jacobs-appointed-engineering-procurement-and-construction-management-lead": "SRC-91f225d7e61c",
+    "https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf": "SRC-b78d25418487",
     "https://www.laurenceo.com/intelligence/story/2026-10-17/digico-signs-15-year-71mw-sydney-data-centre-lease-with-unna": "园区27",
     "https://www.mmcginvest.com/post/regulatory-journey-of-frontier-ai-data-centers": "SRC-8520f4ba9f96",
     "https://www.nashville.gov/sites/default/files/2026-09/Demystifying_Data_Centers_Final.pdf?ct=1789486330": "SRC-16bca01fffd8",
@@ -197,6 +204,7 @@
     "https://www.nvidia.com/en-us/data-center/h100": "SRC-cd2d9aaccd4c",
     "https://www.nvidia.com/en-us/data-center/h200": "SRC-166291207adf",
     "https://www.nvidia.com/en-us/data-center/hgx": "SRC-8126f02e047a",
+    "https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture": "SRC-5632cdf99d00",
     "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72": "R",
     "https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2024/20240604/20240604-item-05---aep-supplemental-projects.ashx": "SRC-7d92921994e9",
     "https://www.publicpower.org/system/files/documents/Strategy-and-Planning_Public-Power-Magazine_November_December_2026.pdf": "SRC-3e59c0a20b1d",
@@ -249,6 +257,7 @@
     "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026023798": "SRC-1c56eff40c2e",
     "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2027006107": "SRC-a032e1df1d28",
     "https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026022673": "SRC-e5d3ca5f9e77",
+    "https://www.tomshardware.com/pc-components/gpus/nvidias-vera-rubin-platform-in-depth-inside-nvidias-most-complex-ai-and-hpc-platform-to-date": "SRC-54f9cc5b27bb",
     "https://www.tradingview.com/news/seekingalpha:e7f229d62094b:0-elon-musk-eyes-doubling-xai-s-colossus-2-nvidia-ai-chips-by-year-end": "SRC-48211f7e38da"
   },
   "additional": [
@@ -1247,6 +1256,21 @@
       "archive": {
         "kind": "项目原件",
         "path": "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
+      }
+    },
+    {
+      "id_": "PUE-RESULT2627",
+      "url": "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/研究底稿/信源与采用依据/PUE重算结果_2026-2027.md",
+      "title": "2026—2027年PUE重算结果",
+      "publisher": "本项目",
+      "dates": "2026-12-14",
+      "location": "年度总量及计算规则",
+      "use": "PUE复算后的芯片图、容量图和H200等效",
+      "datum": "用户批准两批Google TPU按自营PUE1.09情景。重算2026年287.4万颗、2027年474.1万颗；非官方实际交付清点。",
+      "state": "已引用",
+      "archive": {
+        "kind": "项目原件",
+        "path": "研究底稿/信源与采用依据/PUE重算结果_2026-2027.md"
       }
     }
   ],

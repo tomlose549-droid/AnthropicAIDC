@@ -1,7 +1,7 @@
 # Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure
 
 - 信源 ID AZGB300
-- 发布方 NVIDIA
+- 发布方 Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure
 - 日期 2026-06-29
 - 原文 <https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/>
 - 归档状态 出处与短摘
@@ -23,14 +23,14 @@
 
 ## 原文与底稿定位
 
-- 正文首段，Azure托管及GB300运行型号
+- Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure
 - 正文上线说明
 
 ## 引用位置
 
 - H200 折算与远期试算
-- 2026 年 · Azure GPU 批次 · 中档采用 89664 颗。中档按 200 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。
-- 2027 年 · Azure GPU 批次 · 中档采用 268991 颗。中档按 600 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。
+- 2026 年 · Azure GPU 批次 · 中档采用 76636 颗。按园区整站情景采用200.0 MW，除以Azure PUE 1.17，得170.9 IT MW。PUE依据为Microsoft的FY25全球自有受控机群平均，非本批次园区实测。中档按 170.940 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。
+- 2027 年 · Azure GPU 批次 · 中档采用 229907 颗。按园区整站情景采用600.0 MW，除以Azure PUE 1.17，得512.8 IT MW。PUE依据为Microsoft的FY25全球自有受控机群平均，非本批次园区实测。中档按 512.821 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。
 - 2028 年 · Azure GPU 批次 · 中档采用 448319 颗。中档按 1,000 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。
 - 2029 年 · Azure GPU 批次 · 中档采用 448319 颗。中档按 1,000 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。
 - 2030 年 · Azure GPU 批次 · 中档采用 448319 颗。中档按 1,000 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。

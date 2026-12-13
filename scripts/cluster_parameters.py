@@ -85,7 +85,8 @@ def load_aws_sensitivity(path):
         workbook.close()
     share = Decimal(str(inputs["Trainium2 功率份额"]))
     mw = Decimal(str(inputs["AWS 新增容量 MW"]))
-    pue = Decimal(str(inputs["示例 PUE"]))
+    from pue_parameters import PROFILES
+    pue = Decimal(PROFILES["aws"]["pue"])
     if not 0 < share < 1 or mw <= 0 or pue < 1:
         raise ValueError("AWS 集群功率、两代分配比例或 PUE 输入无效")
     return mw, share, pue

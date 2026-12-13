@@ -3,6 +3,7 @@ import json
 from html import escape
 
 from cluster_parameters import chip_count, it_kw
+from pue_parameters import power_analysis, source_id as pue_source_id
 from stock_report import report_number, stock_number
 
 
@@ -37,9 +38,9 @@ CAPACITY = {
 def chip_batch_sources(batch, refs, year=None):
     """只列当前批次的直接依据；长期框架和合同背景另列。"""
     if batch == "2026 TPU 扩容批次":
-        return ["AVGOQ3", "G01", "EPOCHIT"]
+        return ["AVGOQ3", "G01", pue_source_id(batch, year) or "EPOCHIT"]
     if batch == "Azure GPU 批次":
-        return ["AZGB300", "FOUNDRY", *(["CTSC-AZURE"] if str(year) == "2026" else [])]
+        return ["AZGB300", "FOUNDRY", *(["CTSC-AZURE"] if str(year) == "2026" else []), *([pue_source_id(batch, year)] if pue_source_id(batch, year) else [])]
     return list(refs)
 
 
@@ -47,20 +48,7 @@ def azure_2026_analysis(row, power_parameters, stock_rows):
     """物理芯片和H200浮框共用的2026年Azure数量摘要与折算公式。"""
     if (row["指标"], row["年末"], row["批次"]) != ("芯片", "2026", "Azure GPU 批次"):
         return None
-    phase_mw = {r["年末"]: r["采用值"] for r in stock_rows
-                if (r["指标"], r["批次"]) == ("容量", "NVIDIA 云合同")}
-    mw = phase_mw[row["年末"]]
-    kw = it_kw(power_parameters, "GB300")
-    count = chip_count(mw, kw)
-    assert count == int(row["采用值"])
-    return {
-        "summary": f"2026年投产{report_number(mw)} IT MW，按GB300 NVL72技术参数，折算GB300芯片约{stock_number('芯片', count)}万颗。",
-        "formula": f"按项目分期假设（2026年投产{report_number(mw, 0)}MW，"
-                   f"2027年{report_number(phase_mw['2027'], 0)}MW、2028年起{report_number(phase_mw['2028'], 0)}MW），"
-                   f"2026年采用{report_number(mw)} IT MW。"
-                   f"GB300按 {report_number(mw)} IT MW ÷ {report_number(kw, 3)} kW/颗，"
-                   f"约 {count:,} 颗，即{stock_number('芯片', count)}万颗。"
-    }
+    return power_analysis(row, power_parameters)
 
 
 class PopupPresentation:

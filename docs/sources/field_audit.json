@@ -245,6 +245,20 @@
         "PUE-HELIOS",
         "PUE-TERAWULF"
       ]
+    },
+    {
+      "name": "2026—2027 PUE参数及复算已采用",
+      "finding": "用户批准园区边界情景及AWS1.14、Azure1.17、Google自营1.09、第三方1.25、Helios1.12。两批Google TPU均按自营假设。2026年287.4万颗、2027年474.1万颗，整站转换和年度H200等效已联动。",
+      "gap": "PUE采用历史机群或工程代理；Google自营归属、实际站点PUE及交付仍待核。已明确IT与直接数量不重复折算；2028—2030保留原数值待后续复核。",
+      "trigger": "新增厂商或取得更适用PUE时先更新PUE参数.json的版本、来源与批次映射，再复算和核验年度总量。",
+      "sources": [
+        "PUE-RESULT2627",
+        "PWR-PUE",
+        "PUE-MS",
+        "PUE-GOOGLE",
+        "PUE-TERAWULF",
+        "PUE-HELIOS"
+      ]
     }
   ]
 }

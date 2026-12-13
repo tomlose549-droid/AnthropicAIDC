@@ -1,16 +1,18 @@
 ﻿信源ID,发布方,日期,标题,原文定位,URL
 AMD,AMD,,AMD · AMD and Anthropic Announce Strategic Partnership,AMD · AMD and Anthropic Announce Strategic Partnership,https://newsroom.amd.com/news/amd-anthropic-strategic-partnership/
 AVGO8I,Broadcom,,Broadcom · 2027 年 8i 与 2028 年新增路线图（管理层发言实录）,Broadcom · 2027 年 8i 与 2028 年新增路线图（管理层发言实录）,https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/
-AVGOQ3,Broadcom,,Broadcom · Q3 FY2026 Earnings Call（管理层发言实录）,Broadcom · Q3 FY2026 Earnings Call（管理层发言实录）,https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/
+AVGOQ3,Broadcom (AVGO) Q3 2026 Earnings Call Transcript,,Broadcom (AVGO) Q3 2026 Earnings Call Transcript,Broadcom (AVGO) Q3 2026 Earnings Call Transcript,https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/
 AWS01,Anthropic,2026-04-20,Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute,HTML无固定页码；正文首段、第2段；Infrastructure at scale；Meeting record demand末段,https://www.anthropic.com/news/anthropic-amazon-compute
 AWS03,Amazon IR,2025-10-30,Amazon.com Announces Third Quarter Results,HTML无固定页码；Some other highlights，第2个bullet,https://ir.aboutamazon.com/news-release/news-release-details/2025/Amazon-com-Announces-Third-Quarter-Results/
 AWS05,Amazon,2025-06-24; page shows updated2025-10-29; retrieved2026-12-01,AWS activates Project Rainier: One of the world’s largest AI compute clusters comes online,HTML无固定页码；开头bullet/正文；A mountain of compute；From traditional to ultra；Sustainability at scale,https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster
 AWSDEC,Amazon,2026-12-01,Trainium3SR and Trainium4,Trainium / Claude models,https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip
-AZGB300,NVIDIA,2026-06-29,Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure,正文首段，Azure托管及GB300运行型号,https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/
+AZGB300,Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure,,Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure,Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure,https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/
 CIPHER,Cipher / SEC,2026-09-25,Barber Lake Lease Amendment,分厅交付窗口,https://www.sec.gov/Archives/edgar/data/1819989/000181998926000043/cifr-20260924.htm
-EPOCHGW,Epoch AI,2026-05-12,Epoch AI · AI chip owners documentation – Methodology,Epoch AI · AI chip owners documentation – Methodology,https://epoch.ai/data/ai-chip-owners-documentation/methodology
+CTSC-AZURE,A US-China Net Assessment in AI Compute,,A US-China Net Assessment in AI Compute,A US-China Net Assessment in AI Compute,https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96
+EPOCHGW,Epoch AI,,Epoch AI · AI chip owners documentation – Methodology,Epoch AI · AI chip owners documentation – Methodology,https://epoch.ai/data/ai-chip-owners-documentation/methodology
+EPOCHIT,AI chip owners documentation – Methodology,,AI chip owners documentation – Methodology,AI chip owners documentation – Methodology,https://epoch.ai/data/ai-chip-owners-documentation/methodology
 EPOCHQ3,Epoch AI,,Epoch AI · Broadcom TPU compute shipments doubled from Q2 to Q3 2026,Epoch AI · Broadcom TPU compute shipments doubled from Q2 to Q3 2026,https://epoch.ai/data-insights/tpu-production-doubling
-FOUNDRY,Anthropic,2026-06-29,Claude in Microsoft Foundry is now generally available,NVIDIA代表Justin Boitano引语所在段落；仅支撑GB300型号和上线,https://claude.com/resources/articles/claude-in-microsoft-foundry
+FOUNDRY,Claude in Microsoft Foundry is now generally available,,Claude in Microsoft Foundry is now generally available,Claude in Microsoft Foundry is now generally available,https://claude.com/resources/articles/claude-in-microsoft-foundry
 G01,Anthropic,2025-10-23,Expanding our use of Google Cloud TPUs and Services,HTML正文首段，无固定页码,https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services
 G02,Anthropic,2026-04-06,Anthropic expands partnership with Google and Broadcom,HTML正文首段，无固定页码,https://www.anthropic.com/news/google-broadcom-partnership-compute
 G03,Anthropic,2026-05-06,Higher usage limits and a SpaceX compute deal,HTML 'This joins our other significant compute announcements' 第二项,https://www.anthropic.com/news/higher-limits-spacex
@@ -38,6 +40,10 @@ H38,Schneider Electric,Revision 0；PDF未明确发布日期；读取截至2026-
 IRON,Anthropic,,Anthropic · Expanding our use of Google Cloud TPUs and Services,Anthropic · Expanding our use of Google Cloud TPUs and Services,https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services
 IRONDEPLOY,Google Cloud,,Google Cloud · Ironwood TPUs and new Axion-based VMs for your AI workloads,Google Cloud · Ironwood TPUs and new Axion-based VMs for your AI workloads,https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads
 JPM,J.P. Morgan Asset Management,,J.P. Morgan Asset Management · Eye on the Market,J.P. Morgan Asset Management · Eye on the Market,https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/eye-on-the-market/ai-tracker-amv.pdf#page=59
+PUE-GOOGLE,Google,2025,2025年Google自营机群平均,PUE参数表适用范围,https://datacenters.google/efficiency/
+PUE-HELIOS,Schneider Electric / AMD,2026-07-24（地区页面）,AMD／Schneider Electric联合参考设计满载较优条件,PUE参数表适用范围,https://www.se.com/za/en/about-us/newsroom/news/press-releases/Schneider-Electric-and-AMD-Release-First-Helios-Platform-Reference-Design-to-Accelerate-AI-Factory-Deployment-6a636b7a454179ff340127d5/
+PUE-MS,Microsoft,FY25（2024-07-01至2025-06-30）,FY25全球自有受控机群平均,PUE参数表适用范围,https://datacenters.microsoft.com/sustainability/efficiency/
+PUE-TERAWULF,TeraWulf,2026-02-26投资者资料,TeraWulf公开平台PUE参考,PUE参数表适用范围,https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001083301-26-000026/terawulfq42025investorpr.htm
 PWR-AMDMI,AMD,2026-07-23 发布,AMDMI,MI455X 与 Helios。AMD 2026 Q3 材料称该季开始批量出货。,https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html
 PWR-AMDQ3,AMD,2026-11,AMDQ3,Q3 2026 准备发言提及 MI455X 出货与首批 Helios 机架。,https://newsroom.amd.com/documents/2026/11/84f4476b-f064-4f0f-957c-fe484853e178.pdf#page=3
 PWR-AWS01,Anthropic,2026-04-20,AWS01,新协议的两代 Trainium 年末上线计划接近 1 GW，功率边界未披露。,https://www.anthropic.com/news/anthropic-amazon-compute
@@ -61,7 +67,7 @@ PWR-HELIOS,Schneider Electric,RD120 / 访问于 2026-12-07,HELIOS,"绿地设计 
 PWR-IRONDEP,Broadcom 业绩会文字稿,2026-09,IRONDEP,2026 年部署约 1 GW Ironwood 的厂商口径，客户可用量待核。,https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/
 PWR-IRONPOD,Google,2025-04,IRONPOD,"Ironwood 9,216 颗液冷芯片、ICI 互联，规模接近 10 MW。边界未逐项拆分。",https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/
 PWR-MI355,AMD,2025-06 发布,MI355,MI355X 每 GPU 1.4 kW 液冷上限，8 GPU FP16 稠密 20.1328 PFLOPS。,https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-miI355x-platform-brochure.pdf#page=1
-PWR-PUE,Amazon Sustainability,2025 报告值,PUE,AWS 全球平均 PUE 1.14，仅用于整站功率的敏感性试算。,https://sustainability.aboutamazon.com/products-services/aws-cloud
+PWR-PUE,Amazon,2025,2025年全球及北美机群平均,PUE参数表适用范围,https://sustainability.aboutamazon.com/products-services/aws-cloud
 PWR-RAINIER,Epoch AI,访问于 2026-12-07,RAINIER,New Carlisle 2025 年 12 月站点估约 626 MW。用作量级校验。,https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle
 PWR-RAWS,AWS,2026-12-01,RAWS,P7-VeraRubin UltraServers 一般可用。,https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/
 PWR-RD112,Schneider Electric,RD112 / 访问于 2026-12-07,RD112,84 AI 架、14.424–17.210 MW IT。所列网络/共享机柜分摊可校验其量级。,https://download.se.com/files?p_Doc_Ref=RD112DS#page=6
@@ -98,5 +104,3 @@ TR4,Anthropic,,Anthropic · Anthropic and Amazon expand compute collaboration,An
 园区27,DigiCo SYD1,,项目或报道,候选园区公开披露,https://www.laurenceo.com/intelligence/story/2026-10-17/digico-signs-15-year-71mw-sydney-data-centre-lease-with-unna
 园区28,EverWind Tupper Campus,,项目或报道,候选园区公开披露,https://www.remio.ai/post/anthropic-canada-data-center-deal-puts-a-420mw-promise-against-grid-reality
 园区58,Zerra DC Western Downs,,项目或报道,候选园区公开披露,https://m.economictimes.com/tech/artificial-intelligence/australian-state-pauses-anthropics-big-data-centre-application-until-2027/amp_articleshow/136287716.cms
-EPOCHIT,Epoch AI,2026-05-12,AI chip owners documentation – Methodology,脚注18，1 GW按数据中心IT功率处理的研究假设,https://epoch.ai/data/ai-chip-owners-documentation/methodology
-CTSC-AZURE,Center for Technology & Statecraft,2026-12-03,A US-China Net Assessment in AI Compute,附录D，PDF第96页，Anthropic小节的Microsoft and smaller clouds条目；2026年末B300e对照估计,https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96

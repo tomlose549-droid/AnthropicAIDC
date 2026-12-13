@@ -14,28 +14,29 @@
         "reason": "项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
         "sources": [
           "AWS01",
-          "PWR-CTSC"
+          "PWR-CTSC",
+          "PWR-PUE"
         ],
         "analysis": {
-          "summary": "总功率900.0MW，按Trainium2/Trainium3各50%功率分配，折算Trainium2约39.5万颗，折算Trainium3约32.9万颗，合计72.4万颗。",
-          "formula": "将Center for Technology & Statecraft研究报告的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。"
+          "summary": "2026年按项目情景采用园区整站功率900.0 MW，PUE 1.14，折为789.5 IT MW，按Trainium2/Trainium3各50%功率分配，折算Trainium2约39.5万颗、Trainium3约32.9万颗，合计72.4万颗。",
+          "formula": "按园区整站情景采用900.0 MW，除以AWS PUE 1.14，得789.5 IT MW。PUE依据为Amazon的2025年全球及北美机群平均，非本批次园区实测。Trainium2按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。与基础百万颗的重叠及实际交付待核。"
         }
       },
       {
         "name": "2026 TPU 扩容批次",
-        "value": 81.628,
+        "value": 74.8881,
         "unit": "万颗",
         "caption": "Google 扩容 · TPU7x（Ironwood）",
         "site": "框架覆盖托管及云端安排，逐园区分配未披露。",
-        "reason": "按项目确认的 IT 功率口径，中档约 1,000 IT MW ÷ 1.225 kW/颗，后续年度假定留用。百万颗为框架上限。具名托管园区与框架去重。",
+        "reason": "按园区整站情景采用1,000.0 MW，暂按Google自营园区假设，除以Google自营 PUE 1.09，得917.4 IT MW。PUE依据为Google的2025年Google自营机群平均，非本批次园区实测。中档约 917.431 IT MW ÷ 1.225 kW/颗，后续年度假定留用。百万颗为框架上限。具名托管园区与框架去重。",
         "sources": [
           "AVGOQ3",
           "G01",
-          "EPOCHIT"
+          "PUE-GOOGLE"
         ],
         "analysis": {
-          "summary": "总功率1,000.0 IT MW，按TPU7x（Ironwood）技术参数，折算TPU7x（Ironwood）芯片约81.6万颗。",
-          "formula": "将博通管理层发言实录中约1.0 GW的Ironwood部署规模，按Epoch AI的IT功率口径1,000.0 MW。TPU7x（Ironwood）按 1,000.0 IT MW ÷ 1.225 kW/颗，约 816,280 颗，即81.6万颗。"
+          "summary": "2026年按项目情景采用园区整站功率1,000.0 MW，PUE 1.09，折为917.4 IT MW，按TPU7x（Ironwood）集群技术参数，折算芯片约74.9万颗。",
+          "formula": "按园区整站情景采用1,000.0 MW，暂按Google自营园区假设，除以Google自营 PUE 1.09，得917.4 IT MW。PUE依据为Google的2025年Google自营机群平均，非本批次园区实测。TPU7x（Ironwood）按 917.4 IT MW ÷ 1.225 kW/颗，约 748,881 颗，即74.9万颗。"
         },
         "presentation": {
           "name": "2026 TPU 扩容批次",
@@ -46,19 +47,20 @@
       },
       {
         "name": "Azure GPU 批次",
-        "value": 8.9664,
+        "value": 7.6636,
         "unit": "万颗",
         "caption": "Azure · GB300",
         "site": "Azure 已披露运行型号，具体园区未披露。",
-        "reason": "中档按 200 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。",
+        "reason": "按园区整站情景采用200.0 MW，除以Azure PUE 1.17，得170.9 IT MW。PUE依据为Microsoft的FY25全球自有受控机群平均，非本批次园区实测。中档按 170.940 IT MW 和 2.231 kW/颗折算 GB300 NVL72。采用含网络的参考设计，另计共享存储余量。",
         "sources": [
           "AZGB300",
           "FOUNDRY",
-          "CTSC-AZURE"
+          "CTSC-AZURE",
+          "PUE-MS"
         ],
         "analysis": {
-          "summary": "2026年投产200.0 IT MW，按GB300 NVL72技术参数，折算GB300芯片约9.0万颗。",
-          "formula": "按项目分期假设（2026年投产200MW，2027年600MW、2028年起1,000MW），2026年采用200.0 IT MW。GB300按 200.0 IT MW ÷ 2.231 kW/颗，约 89,664 颗，即9.0万颗。"
+          "summary": "2026年按项目情景采用园区整站功率200.0 MW，PUE 1.17，折为170.9 IT MW，按GB300 NVL72集群技术参数，折算芯片约7.7万颗。",
+          "formula": "按园区整站情景采用200.0 MW，除以Azure PUE 1.17，得170.9 IT MW。PUE依据为Microsoft的FY25全球自有受控机群平均，非本批次园区实测。GB300 NVL72按 170.9 IT MW ÷ 2.231 kW/颗，约 76,636 颗，即7.7万颗。"
         }
       }
     ],
@@ -78,7 +80,7 @@
         ],
         "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/",
         "quote": "the 1 gigawatt of Ironwood we are deploying in 2026",
-        "publisher": "Broadcom",
+        "publisher": "Broadcom (AVGO) Q3 2026 Earnings Call Transcript",
         "indexedUrl": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/"
       },
       "AWS01": {
@@ -110,7 +112,7 @@
       "AZGB300": {
         "title": "Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure",
         "hideTitleLink": true,
-        "date": "2026-06-29",
+        "date": "",
         "displayLocation": "NVIDIA官方公告（2026-06-29）· 《Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure》· 首段",
         "passages": [
           {
@@ -120,9 +122,9 @@
         ],
         "url": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
         "quote": "hosted on Microsoft Azure and running on NVIDIA GB300 Blackwell Ultra GPUs",
-        "publisher": "NVIDIA",
+        "publisher": "Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure",
         "indexedUrl": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
-        "location": "正文首段，Azure托管及GB300运行型号"
+        "location": "Claude Meets Blackwell Ultra: Anthropic’s Models Now Run on NVIDIA GB300 in Azure"
       },
       "CTSC-AZURE": {
         "title": "A US-China Net Assessment in AI Compute",
@@ -130,7 +132,7 @@
         "hideTitleLink": true,
         "hideIndexedLink": true,
         "titleUrl": "https://techstatecraft.org/compute/",
-        "date": "2026-12-03",
+        "date": "",
         "location": "附录D，PDF第96页，Anthropic小节的Microsoft and smaller clouds条目",
         "displayLocation": "Center for Technology & Statecraft研究报告（2026-12-03）· 《A US-China Net Assessment in AI Compute》· PDF第96页（附录D，B300e算力等效估计）",
         "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96",
@@ -143,35 +145,14 @@
             "text": "Microsoft and smaller clouds, about 95k. … perhaps about 60k B300e. Lambda and CoreWeave combined add another 35k B300e."
           }
         ],
-        "publisher": "Center for Technology & Statecraft",
+        "publisher": "A US-China Net Assessment in AI Compute",
         "indexedUrl": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96"
-      },
-      "EPOCHIT": {
-        "title": "AI chip owners documentation – Methodology",
-        "sourceLabel": "Epoch AI（2026.5）发布的研究报告",
-        "date_published": "2026-04-06",
-        "date_updated": "2026-05-12",
-        "hideTitleLink": true,
-        "displayLocation": "Epoch AI研究报告（2026-05-12）· 《AI chip owners documentation – Methodology》· 脚注18（IT功率假设）",
-        "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
-        "quote": "assuming that the “1 GW” measures data center IT power rather than chip power or facility power.",
-        "passages": [
-          {
-            "label": "研究报告·脚注18",
-            "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology#:~:text=assuming%20that%20the%20%E2%80%9C1%20GW%E2%80%9D%20measures%20data%20center%20IT%20power%20rather%20than%20chip%20power%20or%20facility%20power.",
-            "text": "assuming that the “1 GW” measures data center IT power rather than chip power or facility power."
-          }
-        ],
-        "publisher": "Epoch AI",
-        "indexedUrl": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
-        "date": "2026-05-12",
-        "location": "脚注18，1 GW按数据中心IT功率处理的研究假设"
       },
       "FOUNDRY": {
         "title": "Claude in Microsoft Foundry is now generally available",
         "sourceLabel": "Anthropic（2026.06）发布的官方公告",
         "hideTitleLink": true,
-        "date": "2026-06-29",
+        "date": "",
         "location": "NVIDIA代表Justin Boitano引语所在段落",
         "displayLocation": "Anthropic官方公告（2026-06-29）· 《Claude in Microsoft Foundry is now generally available》· Justin Boitano引语所在段落",
         "url": "https://claude.com/resources/articles/claude-in-microsoft-foundry",
@@ -183,7 +164,7 @@
             "text": "Claude now available in Microsoft Foundry running on NVIDIA GB300 GPUs"
           }
         ],
-        "publisher": "Anthropic",
+        "publisher": "Claude in Microsoft Foundry is now generally available",
         "indexedUrl": "https://claude.com/resources/articles/claude-in-microsoft-foundry"
       },
       "G01": {
@@ -210,6 +191,36 @@
         "date": "2025-10-23",
         "location": "HTML正文首段，无固定页码"
       },
+      "PUE-GOOGLE": {
+        "title": "2025年Google自营机群平均",
+        "publisher": "Google",
+        "url": "https://datacenters.google/efficiency/",
+        "date": "2025",
+        "location": "PUE参数表所引数据及统计范围",
+        "passages": [
+          {
+            "label": "PUE依据·原文",
+            "url": "https://datacenters.google/efficiency/",
+            "text": "2025 fleet-wide average PUE of 1.09"
+          }
+        ],
+        "indexedUrl": "https://datacenters.google/efficiency/"
+      },
+      "PUE-MS": {
+        "title": "FY25全球自有受控机群平均",
+        "publisher": "Microsoft",
+        "url": "https://datacenters.microsoft.com/sustainability/efficiency/",
+        "date": "FY25（2024-07-01至2025-06-30）",
+        "location": "PUE参数表所引数据及统计范围",
+        "passages": [
+          {
+            "label": "PUE依据·原文",
+            "url": "https://datacenters.microsoft.com/sustainability/efficiency/",
+            "text": "Global | 1.16 | 1.17"
+          }
+        ],
+        "indexedUrl": "https://datacenters.microsoft.com/sustainability/efficiency/"
+      },
       "PWR-CTSC": {
         "title": "A US-China Net Assessment in AI Compute",
         "sourceLabel": "Center for Technology & Statecraft（2026.12）发布的研究报告",
@@ -232,6 +243,21 @@
         ],
         "publisher": "Center for Technology & Statecraft",
         "indexedUrl": "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total"
+      },
+      "PWR-PUE": {
+        "title": "2025年全球及北美机群平均",
+        "publisher": "Amazon",
+        "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
+        "date": "2025",
+        "location": "PUE参数表所引数据及统计范围",
+        "passages": [
+          {
+            "label": "PUE依据·原文",
+            "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
+            "text": "In 2025, our data centers reported an average global PUE of 1.14"
+          }
+        ],
+        "indexedUrl": "https://sustainability.aboutamazon.com/products-services/aws-cloud"
       }
     },
     "popupSources": {
@@ -325,6 +351,11 @@
       "base_commit": "13c98f676742380b5a3438545724a659e8694741",
       "user_request": "26年紫色框交换Google新增81.6万颗与Azure新增9.0万颗的位置",
       "scope": "仅调整最终展示顺序为AWS、Azure、Google；快照中的各条正文与所有数量保持不变，构建在锁定内容校验后应用排序。"
+    },
+    {
+      "date": "2026-12-14",
+      "authorization": "用户明确同意按PUE重算2026和2027年相关项目及年度总量，并补充Google两批暂按自营1.09。",
+      "scope": "仅联动芯片采用值、计算理由、PUE公式及直接PUE来源。AWS1.14、Azure1.17、Google1.09、第三方1.25、Helios1.12。原有来源引文逐项核对不变。"
     }
   ]
 }

@@ -1,0 +1,6 @@
+﻿参数键,厂商或园区类型,PUE,统计期或版本,依据,发布方,原始网址,适用限制
+aws,AWS,1.14,2025,2025年全球及北美机群平均,Amazon,https://sustainability.aboutamazon.com/products-services/aws-cloud,历史机群代理，非本批次站点或2027实测。
+azure,Azure,1.17,FY25（2024-07-01至2025-06-30）,FY25全球自有受控机群平均,Microsoft,https://datacenters.microsoft.com/sustainability/efficiency/,采用FY25列1.17；站点未披露，第三方托管覆盖差异待核。
+google_owned,Google自营,1.09,2025,2025年Google自营机群平均,Google,https://datacenters.google/efficiency/,用户确认2026 Ironwood及2027 TPU 8i均暂按Google自营假设，归属未证实。
+third_party,第三方托管,1.25,2026-02-26投资者资料,TeraWulf公开平台PUE参考,TeraWulf,https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001083301-26-000026/terawulfq42025investorpr.htm,预留供第三方托管批次使用，不能自动套用于已明确的critical IT容量。
+helios,Helios,1.12,2026-07-24（地区页面）,AMD／Schneider Electric联合参考设计满载较优条件,Schneider Electric / AMD,https://www.se.com/za/en/about-us/newsroom/news/press-releases/Schneider-Electric-and-AMD-Release-First-Helios-Platform-Reference-Design-to-Accelerate-AI-Factory-Deployment-6a636b7a454179ff340127d5/,用户选定的工程情景参数，非全年或客户园区实测。

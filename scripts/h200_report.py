@@ -8,6 +8,7 @@ from urllib.parse import quote
 
 from cluster_parameters import chip_count, it_kw, parameter_evidence, trainium_mix
 from popup_presentation import azure_2026_analysis, chip_batch_sources
+from pue_parameters import budget, conversion, boundary_text, power_analysis
 from stock_report import GRADES, report_number as number, stock_number
 from chip_chart_style import CHIP_PALETTE, chart_asset_url, svg_c4_bar
 
@@ -65,19 +66,25 @@ class H200Report:
             year = int(r["年末"])
             physical = int(r["采用值"])
             rule["mid"] = rule["low"]
+            if row_boundary := boundary_text(r["批次"], r["年末"]):
+                rule["note"] = row_boundary + "年末实物数量按对应集群IT功耗折算，完整依据见年度采用明细。"
+
             rule["counts"] = dict.fromkeys(MODES, physical)
             if r["批次"] == "2026 TPU 扩容批次":
                 rule["counts"].update(IRONWOOD_COUNTS)
             elif r["批次"] == "新一代 TPU 框架":
                 for mode in ("low", "high"):
-                    rule["counts"][mode] = chip_count(tpu_framework_mw(year, mode), it_kw(power_parameters, "8I", mode))
+                    mode_mw = Decimal(tpu_framework_mw(year, mode))
+                    if power_conversion := conversion("新一代 TPU 框架", year):
+                        mode_mw /= power_conversion["pue"]
+                    rule["counts"][mode] = chip_count(mode_mw, it_kw(power_parameters, "8I", mode))
             elif r["批次"] == "Azure GPU 批次" and year >= 2027:
-                mw = power_budgets[r["年末"], "NVIDIA 云合同"]
+                mw = budget("Azure GPU 批次", year, power_budgets[r["年末"], "NVIDIA 云合同"])
                 rule["counts"]["high"] = chip_count(mw, it_kw(power_parameters, "R"))
             elif r["批次"] == "新增 Trainium 混合批次":
-                mw = power_budgets[r["年末"], r["批次"]]
+                mw = budget(r["批次"], year, power_budgets[r["年末"], r["批次"]])
                 if year == 2026:
-                    assert mw == round(aws_2026_it_mw, 3)
+                    assert power_budgets[r["年末"], r["批次"]] == round(aws_2026_it_mw, 3)
                     mw = aws_2026_it_mw
                 for mode in ("low", "mid", "high"):
                     rule["counts"][mode], rule[mode] = trainium_mix(power_parameters, mw, mode, aws_t2_share)
@@ -145,7 +152,7 @@ class H200Report:
             count = stock_number("芯片",rule["counts"][mode])
             model = self.mix_text(rule[mode])
             analysis.append(f'<p>{MODES[mode]} · {model} · {count} 万颗 → {number(values[mode])} 万颗 H200 等效</p>')
-        azure_analysis = azure_2026_analysis(row, self.power_parameters, self.stock.rows)
+        azure_analysis = power_analysis(row, self.power_parameters)
         if azure_analysis:
             formula = ''.join(f'<p>{escape(line)}</p>' for line in azure_analysis["formula"].split("\n"))
             analysis.append(f'<p>{escape(azure_analysis["summary"])}</p>'
@@ -225,7 +232,10 @@ class H200Report:
             marker = "（第三方）" if p["source_kind"] == "third_party" else ""
             return ('<h4>制程依据' + marker + '</h4><p>' + escape(p["note"]) + '</p><p>'
                     + link(p["title"] + " ↗", p["url"]) + '</p><small>'
-                    + escape(p["location"] + " · 制程核查日期：" + p["checked"]) + '</small>')
+                    + escape(p["location"] + " · 制程核查日期：" + p["checked"]) + '</small>'
+                    + ''.join('<p>' + link(extra["title"] + " ↗", extra["url"]) + '</p><small>'
+                              + escape(extra["location"]) + '</small><p>' + escape(extra["note"]) + '</p>'
+                              for extra in p.get("additional_evidence", [])))
 
         spec_table = [[process_name(s),s["precision"],number(s["tflops"], 2 if s["precision"] == "FP8÷2 估算" else 1),
                        number(Decimal(str(s["tflops"]))/self.base,3),
@@ -234,7 +244,7 @@ class H200Report:
                 '<p>单颗系数 = 每颗稠密矩阵峰值（TFLOPS）÷ 990。H200 SXM 取 1。优先采用厂商同型号、同精度的单颗技术规格。等效量比较理论算力，实际吞吐还取决于内存、互联、软件和负载。悬停或点击色条可查看规格原文。</p>',
                 '<p>型号括号内为逻辑芯片制程；不含 HBM 或配套 CPU。4N／4NP 保留厂商工艺名称；多制程组合仅标最先进节点（nm数值最小者），完整组合保留在制程依据中。非原厂制程统一加注“（第三方）”，预期值另保留“预期”。制程不参与 H200 系数计算。</p>',
                 '<h3>主图 · 有 FP16 规格的型号</h3>',spec_chart(True,"h200-factors","单颗 FP16 稠密折算系数"),
-                '<h3>情景图 · 代理和推导系数</h3><p>TPU7x 采用 Google Cloud 的 BF16 规格。TPU 8t、8i 按 JAX 单颗 FP8 峰值除以 2 作情景估算。Trainium4 使用 AWS 相对倍率推导。</p>',
+                '<h3>情景图 · 代理和推导系数</h3><p>TPU7x 采用 Google Cloud 的 BF16 规格。Trainium3按AWS单颗FP8精确峰值2,517÷2＝1,258.5 TFLOPS作情景估算，原厂直接FP16规格671另保留作对照。TPU 8t、8i 按 JAX 单颗 FP8 峰值除以 2 作情景估算。Trainium4 使用 AWS 原厂BF16相对倍率及原671基数推导。</p>',
                 spec_chart(False,"h200-proxy","单颗情景折算系数"),
                 table(["型号","精度或估算口径","TFLOPS/颗","H200 等效颗/颗","采用口径与规格出处"],spec_table),
                 f'<p>规格与批次映射复核于 {self.as_of}。'+link("查看研究底稿和原文摘录",source_url)+'</p>')

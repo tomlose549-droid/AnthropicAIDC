@@ -108,7 +108,9 @@
       {
         "paragraph": "第2段",
         "text": "including our seventh generation TPU, Ironwood.",
-        "batches": ["2026 TPU 扩容批次"]
+        "batches": [
+          "2026 TPU 扩容批次"
+        ]
       }
     ]
   },
@@ -354,6 +356,76 @@
     "passages": [
       {
         "text": "we just delivered the RFS notice to Barber Lake for the first 51 MW of critical IT."
+      }
+    ]
+  },
+  "PWR-PUE": {
+    "title": "2025年全球及北美机群平均",
+    "publisher": "Amazon",
+    "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
+    "date": "2025",
+    "location": "PUE参数表所引数据及统计范围",
+    "passages": [
+      {
+        "label": "PUE依据·原文",
+        "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
+        "text": "In 2025, our data centers reported an average global PUE of 1.14"
+      }
+    ]
+  },
+  "PUE-MS": {
+    "title": "FY25全球自有受控机群平均",
+    "publisher": "Microsoft",
+    "url": "https://datacenters.microsoft.com/sustainability/efficiency/",
+    "date": "FY25（2024-07-01至2025-06-30）",
+    "location": "PUE参数表所引数据及统计范围",
+    "passages": [
+      {
+        "label": "PUE依据·原文",
+        "url": "https://datacenters.microsoft.com/sustainability/efficiency/",
+        "text": "Global | 1.16 | 1.17"
+      }
+    ]
+  },
+  "PUE-GOOGLE": {
+    "title": "2025年Google自营机群平均",
+    "publisher": "Google",
+    "url": "https://datacenters.google/efficiency/",
+    "date": "2025",
+    "location": "PUE参数表所引数据及统计范围",
+    "passages": [
+      {
+        "label": "PUE依据·原文",
+        "url": "https://datacenters.google/efficiency/",
+        "text": "2025 fleet-wide average PUE of 1.09"
+      }
+    ]
+  },
+  "PUE-TERAWULF": {
+    "title": "TeraWulf公开平台PUE参考",
+    "publisher": "TeraWulf",
+    "url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001083301-26-000026/terawulfq42025investorpr.htm",
+    "date": "2026-02-26投资者资料",
+    "location": "PUE参数表所引数据及统计范围",
+    "passages": [
+      {
+        "label": "PUE依据·原文",
+        "url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001083301-26-000026/terawulfq42025investorpr.htm",
+        "text": "Industry-leading PUE of 1.25"
+      }
+    ]
+  },
+  "PUE-HELIOS": {
+    "title": "AMD／Schneider Electric联合参考设计满载较优条件",
+    "publisher": "Schneider Electric / AMD",
+    "url": "https://www.se.com/za/en/about-us/newsroom/news/press-releases/Schneider-Electric-and-AMD-Release-First-Helios-Platform-Reference-Design-to-Accelerate-AI-Factory-Deployment-6a636b7a454179ff340127d5/",
+    "date": "2026-07-24（地区页面）",
+    "location": "PUE参数表所引数据及统计范围",
+    "passages": [
+      {
+        "label": "PUE依据·原文",
+        "url": "https://www.se.com/za/en/about-us/newsroom/news/press-releases/Schneider-Electric-and-AMD-Release-First-Helios-Platform-Reference-Design-to-Accelerate-AI-Factory-Deployment-6a636b7a454179ff340127d5/",
+        "text": "PUE as low as ~1.12 at full load"
       }
     ]
   }

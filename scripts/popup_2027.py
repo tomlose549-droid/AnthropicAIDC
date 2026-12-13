@@ -1,5 +1,6 @@
 """2027年主芯片浮框：延续已确认的引用及计算格式，保留原模型数量。"""
 from decimal import Decimal
+from pue_parameters import power_analysis
 
 from cluster_parameters import chip_count, it_kw, trainium_mix
 from h200_report import MID_IRONWOOD_MW, tpu_framework_mw
@@ -8,6 +9,8 @@ from stock_report import report_number, stock_number
 
 def chip_2027_analysis(row, parameters, stock_rows, t2_share):
     assert (row["指标"], row["年末"]) == ("芯片", "2027")
+    if revised := power_analysis(row, parameters, t2_share):
+        return revised
     batch = row["批次"]
     count = int(row["采用值"])
     wan = stock_number("芯片", count)

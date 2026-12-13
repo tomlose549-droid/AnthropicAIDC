@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "updated": "2026-12-14",
+  "scope_years": [
+    2026,
+    2027
+  ],
+  "rule": "原文未明确IT边界时按园区整站情景处理；明确IT、直接颗数、由颗数反算IT不重复扣PUE。",
+  "profiles": [
+    {
+      "key": "aws",
+      "name": "AWS",
+      "pue": "1.14",
+      "basis": "2025年全球及北美机群平均",
+      "source_id": "PWR-PUE",
+      "publisher": "Amazon",
+      "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
+      "period": "2025",
+      "quote": "In 2025, our data centers reported an average global PUE of 1.14",
+      "note": "历史机群代理，非本批次站点或2027实测。"
+    },
+    {
+      "key": "azure",
+      "name": "Azure",
+      "pue": "1.17",
+      "basis": "FY25全球自有受控机群平均",
+      "source_id": "PUE-MS",
+      "publisher": "Microsoft",
+      "url": "https://datacenters.microsoft.com/sustainability/efficiency/",
+      "period": "FY25（2024-07-01至2025-06-30）",
+      "quote": "Global | 1.16 | 1.17",
+      "note": "采用FY25列1.17；站点未披露，第三方托管覆盖差异待核。"
+    },
+    {
+      "key": "google_owned",
+      "name": "Google自营",
+      "pue": "1.09",
+      "basis": "2025年Google自营机群平均",
+      "source_id": "PUE-GOOGLE",
+      "publisher": "Google",
+      "url": "https://datacenters.google/efficiency/",
+      "period": "2025",
+      "quote": "2025 fleet-wide average PUE of 1.09",
+      "note": "用户确认2026 Ironwood及2027 TPU 8i均暂按Google自营假设，归属未证实。"
+    },
+    {
+      "key": "third_party",
+      "name": "第三方托管",
+      "pue": "1.25",
+      "basis": "TeraWulf公开平台PUE参考",
+      "source_id": "PUE-TERAWULF",
+      "publisher": "TeraWulf",
+      "url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001083301-26-000026/terawulfq42025investorpr.htm",
+      "period": "2026-02-26投资者资料",
+      "quote": "Industry-leading PUE of 1.25",
+      "note": "预留供第三方托管批次使用，不能自动套用于已明确的critical IT容量。"
+    },
+    {
+      "key": "helios",
+      "name": "Helios",
+      "pue": "1.12",
+      "basis": "AMD／Schneider Electric联合参考设计满载较优条件",
+      "source_id": "PUE-HELIOS",
+      "publisher": "Schneider Electric / AMD",
+      "url": "https://www.se.com/za/en/about-us/newsroom/news/press-releases/Schneider-Electric-and-AMD-Release-First-Helios-Platform-Reference-Design-to-Accelerate-AI-Factory-Deployment-6a636b7a454179ff340127d5/",
+      "period": "2026-07-24（地区页面）",
+      "quote": "PUE as low as ~1.12 at full load",
+      "note": "用户选定的工程情景参数，非全年或客户园区实测。"
+    }
+  ],
+  "batches": [
+    {
+      "batch": "新增 Trainium 混合批次",
+      "profile": "aws",
+      "gross_mw": {
+        "2026": "900",
+        "2027": "1600"
+      }
+    },
+    {
+      "batch": "2026 TPU 扩容批次",
+      "profile": "google_owned",
+      "gross_mw": {
+        "2026": "1000",
+        "2027": "1000"
+      },
+      "note": "2027沿用2026批次"
+    },
+    {
+      "batch": "新一代 TPU 框架",
+      "profile": "google_owned",
+      "gross_mw": {
+        "2027": "2500"
+      }
+    },
+    {
+      "batch": "Azure GPU 批次",
+      "profile": "azure",
+      "gross_mw": {
+        "2026": "200",
+        "2027": "600"
+      }
+    },
+    {
+      "batch": "Helios MI455X 首批",
+      "profile": "helios",
+      "gross_mw": {
+        "2027": "500"
+      }
+    }
+  ]
+}

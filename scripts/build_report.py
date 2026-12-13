@@ -17,6 +17,7 @@ from h200_report import H200Report, MID_IRONWOOD_MW
 from popup_presentation import PopupPresentation, azure_2026_analysis, chip_batch_sources
 from popup_2027 import chip_2027_analysis
 from source_library import Library
+from pue_parameters import render_table as render_pue_table, power_analysis, budget, source_id as pue_source_id
 from popup_guard import assert_locked_popup
 from upside_report import upside_section
 from PIL import Image, ImageDraw, ImageFont
@@ -199,6 +200,8 @@ def report(image_dir):
     local_workbook = "../" + quote(power_workbook.relative_to(ROOT).as_posix()) if image_dir == "figures" else ""
     section('cluster-parameters','芯片与集群功耗参数',
             *parameter_section(power_chips, h200.specs, power_sources, excerpts, table, link, url(power_workbook), power_index, local_workbook))
+    section('pue-parameters','各厂商与园区PUE参数',
+            render_pue_table(table, link, url(EVIDENCE / "PUE参数.json"), power_index))
     aws_count, _ = trainium_mix(power_parameters, aws_2026_it_mw, t2_share=aws_t2_share)
     aws_counterfactual, _ = trainium_mix(power_parameters, aws_facility_mw, t2_share=aws_t2_share)
     section('aws-power-sensitivity','AWS 2026 年新增批次 · 整站功率折算',
@@ -214,8 +217,8 @@ def report(image_dir):
     h200.render(section,table,link,IMG,image_dir,url(h200_path),popup)
     upside_section(h200,section,link,image_dir,url(h200_path),popup)
     section('capacity','年末园区与云端可用容量 · 中档（IT MW）',
-        '<p>Google 既有 Ironwood 框架按约 1,000 IT MW 计。新增 8i 框架按 2027 年 2,500 IT MW、2028 年起 5,000 IT MW 计。相应的芯片估算采用分摊集群 IT 功率。</p>',
-        '<p>Google 两个 TPU 框架、Azure、AMD Helios 和 Colossus 1 沿用项目确认的 IT 功率建模口径。Monarch 合同约 460 MW 有公开 IT 负载依据，2028 年先计 230 IT MW 为项目分期。'+
+        '<p>2026、2027年Google Ironwood按1,000.0 MW园区整站情景、2027年TPU 8i按2,500.0 MW园区整站情景，均暂按Google自营假设PUE 1.09折为IT。具名园区的明确IT容量再从同口径框架预算中扣除。</p>',
+        '<p>2026、2027年的AWS扩容、Azure及Helios按PUE参数表由园区整站情景折为IT；Colossus 1保持Epoch的340.0 IT MW研究估计。明确IT容量不重复扣PUE。2028—2030年沿用原研究口径；Monarch合同约460 MW有IT负载依据，2028年先计230 IT MW为项目分期。'+
         link("查看功率口径核查","sources/index.html#field-audit")+'</p>',
         '<p>具名场址优先列示。为防止场地与设备合同重叠，六个可能承载框架设备的园区全额冲减未映射 TPU 容量，再计余额。这是最大重叠假设，各站的实际芯片归属仍待核实。AWS、Azure NVIDIA、SpaceX、Nscale 及 AMD 首批分别按所列客户批次估计。功率边界或排期依赖假设的行已降级。</p>',
         *stock.section("容量",figure,table,link))
@@ -303,7 +306,7 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600;color:var(--teal)}
 """
 title="Anthropic 年末算力测算"
 intro=f'2025–2030 年末存量 · 实绩资料截止 {cutoff} · 折算依据复核至 {h200.as_of}'
-nav=' '.join(f'<a href="#{k}">{v}</a>' for k,v in [('observed','年末总览'),('chips','芯片规模'),('cluster-parameters','芯片与功耗'),('h200-models','单颗 H200 折算'),('h200-annual','年度 H200 等效'),('h200-upside','远期增量试算'),('capacity','园区容量'),('allocation','专项核查'),('timeline','交付时间线'),('sources','证据表')]) + ' ' + link('信源资料索引','sources/index.html')
+nav=' '.join(f'<a href="#{k}">{v}</a>' for k,v in [('observed','年末总览'),('chips','芯片规模'),('cluster-parameters','芯片与功耗'),('pue-parameters','PUE参数'),('h200-models','单颗 H200 折算'),('h200-annual','年度 H200 等效'),('h200-upside','远期增量试算'),('capacity','园区容量'),('allocation','专项核查'),('timeline','交付时间线'),('sources','证据表')]) + ' ' + link('信源资料索引','sources/index.html')
 page=f'<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><style>{style}</style></head><body><header><div class="wrap"><span class="brand">AnthropicAIDC</span><h1>{title}</h1><p>{intro}</p></div></header><nav aria-label="图表导航"><div class="wrap">{nav}</div></nav><main>{report('figures')}</main></body></html>'
 source_library = Library(ROOT)
 source_library.build(page)
@@ -349,7 +352,7 @@ for row in stock.rows:
                        f"Trainium3 按 {report_number(t3_mw)} IT MW ÷ {report_number(t3_kw, 3)} kW/颗，约 {t3_count:,} 颗。"}
     elif row["指标"] == "芯片" and row["批次"] == "2026 TPU 扩容批次":
         ironwood_kw = it_kw(power_parameters, "I7")
-        ironwood_count = chip_count(MID_IRONWOOD_MW, ironwood_kw)
+        ironwood_count = chip_count(budget("2026 TPU 扩容批次", row["年末"], MID_IRONWOOD_MW), ironwood_kw)
         assert ironwood_count == int(row["采用值"])
         entry["analysis"] = {
             "summary": f"总功率{report_number(MID_IRONWOOD_MW)} IT MW，按TPU7x（Ironwood）技术参数，"
@@ -389,6 +392,16 @@ for row in stock.rows:
         entry["analysis"] = chip_2027_analysis(row, power_parameters, stock.rows, aws_t2_share)
         if "longTermAgreement" in config:
             entry["longTermAgreement"] = config["longTermAgreement"]
+    if revised := power_analysis(row, power_parameters, aws_t2_share):
+        entry["analysis"] = revised
+        pue_ref = pue_source_id(row["批次"], row["年末"])
+        entry["sources"] = [ref for ref in entry["sources"] if ref != "EPOCHIT"]
+        if pue_ref not in entry["sources"]:
+            entry["sources"].append(pue_ref)
+        if row["批次"] == "2026 TPU 扩容批次" and "longTermAgreement" in entry:
+            entry["longTermAgreement"] = dict(entry["longTermAgreement"])
+            entry["longTermAgreement"]["judgment"] = entry["longTermAgreement"]["judgment"].replace(
+                "81.6万颗", stock_number("芯片", row["采用值"]) + "万颗")
     groups.setdefault(key, []).append(entry)
 assert_locked_popup(EVIDENCE / "浮框展示/2025芯片C已确认.json",
                     {"groups": groups, "sources": sources, "popupSources": popup.sources})
