@@ -210,7 +210,7 @@ class H200Report:
             baseline = x0+scale
             shapes += [f'<path d="M{baseline},24 V{height-9}" stroke="#465b67" stroke-dasharray="3 4"/>',
                        label(baseline+5,16,"H200 SXM = 1")]
-            return chart(name,title,1040,height,shapes,targets)
+            return chart(name,title,1120,height,shapes,targets)
 
         def process_evidence(s):
             p = s["process"]

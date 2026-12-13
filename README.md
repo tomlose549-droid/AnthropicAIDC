@@ -122,9 +122,9 @@
 <p>单颗系数 = 每颗稠密矩阵峰值（TFLOPS）÷ 990。H200 SXM 取 1。优先采用厂商同型号、同精度的单颗技术规格。等效量比较理论算力，实际吞吐还取决于内存、互联、软件和负载。悬停或点击色条可查看规格原文。</p>
 <p>型号括号内为逻辑芯片制程；不含 HBM 或配套 CPU。4N／4NP 保留厂商工艺名称；多制程芯片标示组合。第三方资料、预期值及尚未查到原厂披露的制程在依据中分别说明，制程不参与 H200 系数计算。</p>
 <h3>主图 · 有 FP16 规格的型号</h3>
-<div class="stock-chart eq-chart"><img src="docs/figures/h200-factors.svg?v=07b4e034e938" alt="单颗 FP16 稠密折算系数，精确数值见表"></div>
+<div class="stock-chart eq-chart"><img src="docs/figures/h200-factors.svg?v=b5af5608e3fb" alt="单颗 FP16 稠密折算系数，精确数值见表"></div>
 <h3>情景图 · 代理和推导系数</h3><p>TPU7x 采用 Google Cloud 的 BF16 规格。TPU 8t、8i 按 JAX 单颗 FP8 峰值除以 2 作情景估算。Trainium4 使用 AWS 相对倍率推导。</p>
-<div class="stock-chart eq-chart"><img src="docs/figures/h200-proxy.svg?v=1301acb6291e" alt="单颗情景折算系数，精确数值见表"></div>
+<div class="stock-chart eq-chart"><img src="docs/figures/h200-proxy.svg?v=06cd7e69a96a" alt="单颗情景折算系数，精确数值见表"></div>
 <table><thead><tr><th scope="col">型号</th><th scope="col">精度或估算口径</th><th scope="col">TFLOPS/颗</th><th scope="col">H200 等效颗/颗</th><th scope="col">采用口径与规格出处</th></tr></thead><tbody>
 <tr><td>H200 SXM（4nm·4N）</td><td>FP16</td><td>990.0</td><td>1.000</td><td>NVIDIA 标明 1,979 TFLOPS 为稀疏峰值。按 Hopper 2:4 理论吞吐折半约 989.5，联想同款规格表列稠密 990。沿用项目分母 990 TFLOPS/颗。 <a href="https://dam-cdn.nvd.orangelogic.com/AssetLink/5o2qgy5d2835ve2pm11i62kv8mphqta8.pdf#page=4">NVIDIA · H200 Tensor Core GPU Datasheet</a><h4>制程依据</h4><p>Hopper 的 TSMC 定制工艺名为 4N，图中按 4nm 级标示；NVIDIA 原厂架构页同时列明 H200 与 H100。</p><p><a href="https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/">NVIDIA · Hopper GPU Architecture ↗</a></p><small>Explore the Technology Breakthroughs 首段 · 制程核查日期：2026-12-13</small></td></tr>
 <tr><td>Trainium2（5nm·N5，研报）</td><td>FP16</td><td>667.0</td><td>0.674</td><td>AWS Neuron 直接列出芯片 8 核合计的稠密 FP16/BF16 峰值，稀疏峰值单列。 <a href="https://awsdocs-neuron.readthedocs-hosted.com/en/v2.33.0/about-neuron/arch/neuron-hardware/trainium2.html">AWS Neuron · Trainium2 Architecture</a><h4>制程依据</h4><p>采用凯基证券研究报告列示的 TSMC N5（5nm），属于第三方资料，并非 AWS 原厂制程披露。</p><p><a href="https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf#page=12">凯基证券 · 設計服務產業：AI晶片走向分段委外，量產紅利可期 ↗</a></p><small>2026-11-10 报告第12页，图20，Trainium2（Cayman）行 · 制程核查日期：2026-12-13</small></td></tr>
