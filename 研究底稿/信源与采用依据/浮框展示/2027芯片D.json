@@ -43,6 +43,29 @@
             }
           ]
         }
+      },
+      "longTermAgreement": {
+        "summary": "长期协议依据：合作协议覆盖至2036年4月",
+        "sourceId": "H02",
+        "source": {
+          "title": "Anthropic, PBC Form 424B4",
+          "publisher": "Anthropic",
+          "date": "2026-11-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+          "indexedUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+          "sourceLabel": "Anthropic（2026.11）发布的招股书",
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "displayLocation": "Anthropic招股书（2026-11-18）· 《Anthropic, PBC Form 424B4》· 原文第180页，Infrastructure Service Arrangements的Amazon协议段",
+          "passages": [
+            {
+              "label": "招股书·第180页（Amazon协议）",
+              "text": "between May 2026 and April 2036",
+              "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#:~:text=between%20May%202026%20and%20April%202036"
+            }
+          ]
+        },
+        "judgment": "长期协议覆盖2027年。100.0万颗取自2026年披露下限，假设2027年继续留用；协议未单列这批Trainium2的留用数量。"
       }
     },
     {
@@ -92,7 +115,30 @@
         "announcement": "博通（2026.09）发布的财报会资料",
         "site": ""
       },
-      "sourceOverrides": {}
+      "sourceOverrides": {},
+      "longTermAgreement": {
+        "summary": "长期协议依据：五年TPU设备租赁",
+        "sourceId": "H02",
+        "source": {
+          "title": "Anthropic, PBC Form 424B4",
+          "publisher": "Anthropic",
+          "date": "2026-11-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+          "indexedUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+          "sourceLabel": "Anthropic（2026.11）发布的招股书",
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "displayLocation": "Anthropic招股书（2026-11-18）· 《Anthropic, PBC Form 424B4》· 原文第181页，Infrastructure Equipment Leases小节",
+          "passages": [
+            {
+              "label": "招股书·第181页（设备租赁）",
+              "text": "five-year master equipment leases",
+              "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#:~:text=five%2Dyear%20master%20equipment%20leases"
+            }
+          ]
+        },
+        "judgment": "五年租赁为跨年使用提供合同基础，但未逐一对应到这批Ironwood。81.6万颗为项目折算值，2027年同型号、同数量留用仍属假设。"
+      }
     },
     {
       "batch": "新一代 TPU 框架",
@@ -221,6 +267,34 @@
             }
           ]
         }
+      },
+      "longTermAgreement": {
+        "summary": "长期协议依据：协议延续至2029年，可提前终止",
+        "sourceId": "H02",
+        "source": {
+          "title": "Anthropic, PBC Form 424B4",
+          "publisher": "Anthropic",
+          "date": "2026-11-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+          "indexedUrl": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+          "sourceLabel": "Anthropic（2026.11）发布的招股书",
+          "hideTitleLink": true,
+          "hideIndexedLink": true,
+          "displayLocation": "Anthropic招股书（2026-11-18）· 《Anthropic, PBC Form 424B4》· 原文第180页，Infrastructure Service Arrangements的SpaceX协议段",
+          "passages": [
+            {
+              "label": "招股书·第180页（SpaceX协议）",
+              "text": "over terms extending into 2029",
+              "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#:~:text=over%20terms%20extending%20into%202029"
+            },
+            {
+              "label": "招股书·第180页（提前终止条款）",
+              "text": "90 days’ advance written notice",
+              "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#:~:text=90%20days%E2%80%99%20advance%20written%20notice"
+            }
+          ]
+        },
+        "judgment": "协议期限覆盖2027年，但可提前90天通知终止。32.5万颗按原协议规模采用，假设相关供给在2027年末继续可用。"
       }
     },
     {

@@ -51,3 +51,17 @@
 
 .source-panel.is-pinned h3 {cursor:grab;touch-action:none;user-select:none}
 .source-panel.is-dragging h3 {cursor:grabbing}
+
+/* B2: independently expandable long-term evidence, scoped to configured 2027 entries. */
+.panel-body .popup-retained-entry {padding:9px 0;border-bottom:1px solid #d8e4e0}
+.panel-body .popup-retained-entry > .popup-entry {padding:0;border:0}
+.panel-body .popup-contract {margin:8px 0 2px 1.2rem;padding:0;border:1px solid #e2b478;border-radius:7px;background:#fffdf9;overflow:hidden}
+.panel-body .popup-contract > summary {margin:0;padding:9px 11px;background:#fff0db;color:#b96913;font-size:.88rem;font-weight:600;list-style-position:inside;overflow-wrap:anywhere}
+.panel-body .popup-contract > summary::marker {color:#b96913}
+.panel-body .popup-contract[open] > summary {border-bottom:1px solid #e2b478}
+.panel-body .popup-contract > summary:focus-visible {outline:2px solid #b96913;outline-offset:-3px}
+.panel-body .popup-contract-content {padding:3px 12px 10px}
+.panel-body .popup-contract a {color:#b96913}
+.panel-body .popup-contract blockquote {border-left-color:#dca354}
+.panel-body .popup-contract .popup-contract-judgment {margin-top:12px;padding-top:10px;border-top:1px solid #e8cead;color:#4a6068}
+@media(max-width:600px) {.panel-body .popup-contract {margin-left:.8rem}.panel-body .popup-contract > summary {padding:9px}}

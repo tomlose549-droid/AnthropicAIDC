@@ -131,7 +131,24 @@
       } else {
         detail.append(node("p", "研究采用 · " + row.reason));
       }
-      body.append(detail);
+      if (row.longTermAgreement) {
+        const entry = node("section");
+        entry.className = "popup-retained-entry";
+        const agreement = node("details");
+        agreement.className = "popup-contract";
+        agreement.append(node("summary", row.longTermAgreement.summary));
+        const content = node("div");
+        content.className = "popup-contract-content";
+        content.append(sourceArticle(row.longTermAgreement.sourceId, row.name, undefined, row.longTermAgreement.source));
+        const judgment = node("p", "留用判断：" + row.longTermAgreement.judgment);
+        judgment.className = "popup-contract-judgment";
+        content.append(judgment);
+        agreement.append(content);
+        entry.append(detail, agreement);
+        body.append(entry);
+      } else {
+        body.append(detail);
+      }
     }
     body.scrollTop = 0;
   }

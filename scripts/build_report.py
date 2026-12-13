@@ -387,6 +387,8 @@ for row in stock.rows:
         entry["sourceOverrides"] = {ref: {**sources[ref], **override}
                                     for ref, override in config["sourceOverrides"].items()}
         entry["analysis"] = chip_2027_analysis(row, power_parameters, stock.rows, aws_t2_share)
+        if "longTermAgreement" in config:
+            entry["longTermAgreement"] = config["longTermAgreement"]
     groups.setdefault(key, []).append(entry)
 assert_locked_popup(EVIDENCE / "浮框展示/2025芯片C已确认.json",
                     {"groups": groups, "sources": sources, "popupSources": popup.sources})
