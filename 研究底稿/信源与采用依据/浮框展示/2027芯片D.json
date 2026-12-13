@@ -45,7 +45,7 @@
         }
       },
       "longTermAgreement": {
-        "summary": "长期协议依据：合作协议覆盖至2036年4月",
+        "summary": "算力租赁协议至2036年",
         "sourceId": "H02",
         "source": {
           "title": "Anthropic, PBC Form 424B4",
@@ -65,7 +65,8 @@
             }
           ]
         },
-        "judgment": "长期协议覆盖2027年。100.0万颗取自2026年披露下限，假设2027年继续留用；协议未单列这批Trainium2的留用数量。"
+        "judgment": "算力租赁协议至2036年4月。100.0万颗取自2026年采用数据，假设2027年继续留用。",
+        "judgmentLabel": ""
       }
     },
     {
@@ -117,7 +118,7 @@
       },
       "sourceOverrides": {},
       "longTermAgreement": {
-        "summary": "长期协议依据：五年TPU设备租赁",
+        "summary": "算力租赁协议至2031年",
         "sourceId": "H02",
         "source": {
           "title": "Anthropic, PBC Form 424B4",
@@ -137,7 +138,8 @@
             }
           ]
         },
-        "judgment": "五年租赁为跨年使用提供合同基础，但未逐一对应到这批Ironwood。81.6万颗为项目折算值，2027年同型号、同数量留用仍属假设。"
+        "judgment": "算力租赁协议提出五年租赁，推测至2031年3月。81.6万颗取自2026年采用数据，假设2027年继续留用。",
+        "judgmentLabel": ""
       }
     },
     {
@@ -269,7 +271,7 @@
         }
       },
       "longTermAgreement": {
-        "summary": "长期协议依据：协议延续至2029年，可提前终止",
+        "summary": "算力租赁协议至2029年",
         "sourceId": "H02",
         "source": {
           "title": "Anthropic, PBC Form 424B4",
@@ -286,15 +288,11 @@
               "label": "招股书·第180页（SpaceX协议）",
               "text": "over terms extending into 2029",
               "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#:~:text=over%20terms%20extending%20into%202029"
-            },
-            {
-              "label": "招股书·第180页（提前终止条款）",
-              "text": "90 days’ advance written notice",
-              "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm#:~:text=90%20days%E2%80%99%20advance%20written%20notice"
             }
           ]
         },
-        "judgment": "协议期限覆盖2027年，但可提前90天通知终止。32.5万颗按原协议规模采用，假设相关供给在2027年末继续可用。"
+        "judgment": "算力租赁协议至2029年5月。32.5万颗取自2026年采用数据，假设2027年继续留用。",
+        "judgmentLabel": "留用判断："
       }
     },
     {

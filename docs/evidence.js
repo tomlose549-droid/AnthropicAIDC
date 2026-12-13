@@ -140,7 +140,7 @@
         const content = node("div");
         content.className = "popup-contract-content";
         content.append(sourceArticle(row.longTermAgreement.sourceId, row.name, undefined, row.longTermAgreement.source));
-        const judgment = node("p", "留用判断：" + row.longTermAgreement.judgment);
+        const judgment = node("p", (row.longTermAgreement.judgmentLabel ?? "留用判断：") + row.longTermAgreement.judgment);
         judgment.className = "popup-contract-judgment";
         content.append(judgment);
         agreement.append(content);
