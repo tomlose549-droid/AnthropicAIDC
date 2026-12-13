@@ -26,6 +26,14 @@ IRONWOOD_LIMIT = IRONWOOD_COUNTS["high"]
 MODES = {"strict": "严格", "low": "低档", "mid": "中档", "high": "高档"}
 
 
+def process_name(spec):
+    process = spec["process"]
+    label = (f'{min(process["nodes_nm"]):g}nm'
+             if len(set(process["nodes_nm"])) > 1 else process["label"])
+    marker = "（第三方）" if process["source_kind"] == "third_party" else ""
+    return spec["name"] + "（" + label + "）" + marker
+
+
 def tpu_framework_mw(year, mode="mid"):
     if year < 2027:
         return 0
@@ -190,12 +198,12 @@ class H200Report:
             shapes, targets = [], []
             height = 40 + len(selected)*38
             scale = 113
-            x0 = 340
+            x0 = 390
             for i,s in enumerate(selected):
                 y = 34 + i*38
                 rate = Decimal(str(s["tflops"])) / self.base
                 width = float(rate)*scale
-                display_name = s["name"] + "（" + s["process"]["label"] + "）"
+                display_name = process_name(s)
                 shapes += [label(8,y+14,display_name),svg_c4_bar(x0,y,width,19,CHIP_PALETTE["B" if strict else "D"],f"{name}-{i}",horizontal=True),
                            label(x0+width+9,y+15,number(rate,3))]
                 targets.append((x0,y,width,19,f'{display_name} · {number(rate,3)} 颗 H200 等效',
@@ -210,20 +218,21 @@ class H200Report:
             baseline = x0+scale
             shapes += [f'<path d="M{baseline},24 V{height-9}" stroke="#465b67" stroke-dasharray="3 4"/>',
                        label(baseline+5,16,"H200 SXM = 1")]
-            return chart(name,title,1120,height,shapes,targets)
+            return chart(name,title,1170,height,shapes,targets)
 
         def process_evidence(s):
             p = s["process"]
-            return ('<h4>制程依据</h4><p>' + escape(p["note"]) + '</p><p>'
+            marker = "（第三方）" if p["source_kind"] == "third_party" else ""
+            return ('<h4>制程依据' + marker + '</h4><p>' + escape(p["note"]) + '</p><p>'
                     + link(p["title"] + " ↗", p["url"]) + '</p><small>'
                     + escape(p["location"] + " · 制程核查日期：" + p["checked"]) + '</small>')
 
-        spec_table = [[s["name"] + "（" + s["process"]["label"] + "）",s["precision"],number(s["tflops"], 2 if s["precision"] == "FP8÷2 估算" else 1),
+        spec_table = [[process_name(s),s["precision"],number(s["tflops"], 2 if s["precision"] == "FP8÷2 估算" else 1),
                        number(Decimal(str(s["tflops"]))/self.base,3),
                        s["note"]+" "+link(s["title"],s["url"]) + process_evidence(s)] for s in self.specs.values()]
         section("h200-models","每颗芯片折合多少颗 H200 SXM",
                 '<p>单颗系数 = 每颗稠密矩阵峰值（TFLOPS）÷ 990。H200 SXM 取 1。优先采用厂商同型号、同精度的单颗技术规格。等效量比较理论算力，实际吞吐还取决于内存、互联、软件和负载。悬停或点击色条可查看规格原文。</p>',
-                '<p>型号括号内为逻辑芯片制程；不含 HBM 或配套 CPU。4N／4NP 保留厂商工艺名称；多制程芯片标示组合。第三方资料、预期值及尚未查到原厂披露的制程在依据中分别说明，制程不参与 H200 系数计算。</p>',
+                '<p>型号括号内为逻辑芯片制程；不含 HBM 或配套 CPU。4N／4NP 保留厂商工艺名称；多制程组合仅标最先进节点（nm数值最小者），完整组合保留在制程依据中。非原厂制程统一加注“（第三方）”，预期值另保留“预期”。制程不参与 H200 系数计算。</p>',
                 '<h3>主图 · 有 FP16 规格的型号</h3>',spec_chart(True,"h200-factors","单颗 FP16 稠密折算系数"),
                 '<h3>情景图 · 代理和推导系数</h3><p>TPU7x 采用 Google Cloud 的 BF16 规格。TPU 8t、8i 按 JAX 单颗 FP8 峰值除以 2 作情景估算。Trainium4 使用 AWS 相对倍率推导。</p>',
                 spec_chart(False,"h200-proxy","单颗情景折算系数"),

@@ -18,7 +18,11 @@
         "title": "NVIDIA · Hopper GPU Architecture",
         "url": "https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/",
         "location": "Explore the Technology Breakthroughs 首段",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "manufacturer",
+        "nodes_nm": [
+          4
+        ]
       }
     },
     {
@@ -32,12 +36,16 @@
       "note": "AWS Neuron 直接列出芯片 8 核合计的稠密 FP16/BF16 峰值，稀疏峰值单列。",
       "location": "Trainium2 chip components，Compute 行",
       "process": {
-        "label": "5nm·N5，研报",
+        "label": "5nm·N5",
         "note": "采用凯基证券研究报告列示的 TSMC N5（5nm），属于第三方资料，并非 AWS 原厂制程披露。",
         "title": "凯基证券 · 設計服務產業：AI晶片走向分段委外，量產紅利可期",
         "url": "https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf#page=12",
         "location": "2026-11-10 报告第12页，图20，Trainium2（Cayman）行",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "third_party",
+        "nodes_nm": [
+          5
+        ]
       }
     },
     {
@@ -56,7 +64,11 @@
         "title": "AWS · Amazon EC2 Trn3 UltraServers",
         "url": "https://aws.amazon.com/ec2/instance-types/trn3/",
         "location": "Why Amazon EC2 Trn3 UltraServers?",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "manufacturer",
+        "nodes_nm": [
+          3
+        ]
       }
     },
     {
@@ -75,7 +87,11 @@
         "title": "凯基证券 · 設計服務產業：AI晶片走向分段委外，量產紅利可期",
         "url": "https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf#page=12",
         "location": "2026-11-10 研报第12页（PDF共28页），图20，Trainium4（Maverick）行",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "third_party",
+        "nodes_nm": [
+          2
+        ]
       }
     },
     {
@@ -94,7 +110,11 @@
         "title": "NVIDIA · Hopper GPU Architecture",
         "url": "https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/",
         "location": "Explore the Technology Breakthroughs 首段",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "manufacturer",
+        "nodes_nm": [
+          4
+        ]
       }
     },
     {
@@ -113,7 +133,11 @@
         "title": "NVIDIA · The NVIDIA Grace Blackwell Superchip",
         "url": "https://docs.nvidia.com/multi-node-nvlink-systems/multi-node-tuning-guide/overview.html",
         "location": "A New Class of AI Superchip；TSMC 4NP 段",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "manufacturer",
+        "nodes_nm": [
+          4
+        ]
       }
     },
     {
@@ -132,7 +156,11 @@
         "title": "NVIDIA · Inside NVIDIA Blackwell Ultra: The Chip Powering the AI Factory Era",
         "url": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
         "location": "2025-08-22 技术文章，Dual-reticle design 及 Table 2 的 Manufacturing process 行",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "manufacturer",
+        "nodes_nm": [
+          4
+        ]
       }
     },
     {
@@ -146,12 +174,16 @@
       "note": "NVIDIA 直接列出单 GPU 稠密 FP16/BF16 峰值 4 PFLOPS，即 4,000 TFLOPS。",
       "location": "NVIDIA Vera Rubin NVL72 Specs，NVIDIA Rubin GPU 列，FP16/BF16 行和脚注 3",
       "process": {
-        "label": "3nm，报道",
+        "label": "3nm",
         "note": "标示 Rubin GPU 计算芯粒的 3nm 级制程，依据第三方架构报道；不将配套 Vera CPU 或 I/O 芯粒视为同一制程。",
         "title": "Tom’s Hardware · Nvidia’s Vera Rubin platform in depth",
         "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-vera-rubin-platform-in-depth-inside-nvidias-most-complex-ai-and-hpc-platform-to-date",
         "location": "Rubin GPU 计算芯粒架构段落",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "third_party",
+        "nodes_nm": [
+          3
+        ]
       }
     },
     {
@@ -165,12 +197,17 @@
       "note": "官方技术规格表给出单颗稠密矩阵 FP16 5,033 TFLOPS，结构化稀疏 10,066。AMD 产品页简写为 5 PFLOPS，向量 FP16 另列 315 TFLOPS。",
       "location": "第 1 页 AI Peak Theoretical Performance，MATRIX FP16 行",
       "process": {
-        "label": "2nm＋3nm",
-        "note": "AMD 原厂 Lithography 列明 TSMC 2nm | 3nm FinFET，保留多芯粒组合制程，不简化为全部 2nm。",
+        "label": "2nm",
+        "note": "AMD 原厂 Lithography 列明 TSMC 2nm | 3nm FinFET。按项目展示规则，型号后仅标最先进的2nm；完整组合为2nm＋3nm，不能理解为全部芯粒均为2nm。",
         "title": "AMD · Instinct MI455X GPUs",
         "url": "https://www.amd.com/en/products/accelerators/instinct/mi400/mi455x.html",
         "location": "Specifications → GPU Specifications → Lithography",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "manufacturer",
+        "nodes_nm": [
+          2,
+          3
+        ]
       }
     },
     {
@@ -184,12 +221,16 @@
       "note": "Google Cloud 的 TPU7x 单颗 BF16 峰值为 2,307 TFLOPS，情景按 BF16 代理 FP16。",
       "location": "System architecture，TPU7x 列，Peak compute per chip (BF16) 行",
       "process": {
-        "label": "3nm·N3，研报",
+        "label": "3nm·N3",
         "note": "凯基证券图20列示该型号为 TSMC N3（3nm）。已核对原始PDF表格；此为第三方研报数据，本次未在 Google Cloud 原厂技术资料中查到明确制程节点。研报列的是N3，不进一步推定为N3E或N3P。",
         "title": "凯基证券 · 設計服務產業：AI晶片走向分段委外，量產紅利可期",
         "url": "https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf#page=12",
         "location": "2026-11-10 研报第12页（PDF共28页），图20，TPU v7 Ironwood（Ghostfish）行",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "third_party",
+        "nodes_nm": [
+          3
+        ]
       }
     },
     {
@@ -203,12 +244,16 @@
       "note": "JAX 源码的单颗 FP8 峰值为 5,976.9 TFLOPS，情景按其一半取 2,988.45。JAX 同时列出单颗 BF16 参考值 996.1 TFLOPS。",
       "location": "JAX 硬件规格表 8T 行的 FP8 Peak 列；精确值见 tpu_info.py 的 TPU_8T 分支",
       "process": {
-        "label": "3nm·N3，研报",
+        "label": "3nm·N3",
         "note": "凯基证券图20列示该型号为 TSMC N3（3nm）。已核对原始PDF表格；此为第三方研报数据，本次未在 Google Cloud 原厂技术资料中查到明确制程节点。研报列的是N3，不进一步推定为N3E或N3P。",
         "title": "凯基证券 · 設計服務產業：AI晶片走向分段委外，量產紅利可期",
         "url": "https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf#page=12",
         "location": "2026-11-10 研报第12页（PDF共28页），图20，TPU v8t（Zebrafish／A5921）行",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "third_party",
+        "nodes_nm": [
+          3
+        ]
       }
     },
     {
@@ -222,12 +267,16 @@
       "note": "JAX 单颗 FP8 峰值为 8,808 TFLOPS（每核 4,404 × 2 核），情景按其一半取 4,404。JAX 源码的单颗 BF16 参考值为 1,101 TFLOPS。",
       "location": "JAX 硬件规格表 8I 行的 FP8 Peak 和 TensorCores/Chip 列；精确值见 tpu_info.py 的 TPU_8I 分支",
       "process": {
-        "label": "3nm·N3，研报",
+        "label": "3nm·N3",
         "note": "凯基证券图20列示该型号为 TSMC N3（3nm）。已核对原始PDF表格；此为第三方研报数据，本次未在 Google Cloud 原厂技术资料中查到明确制程节点。研报列的是N3，不进一步推定为N3E或N3P。",
         "title": "凯基证券 · 設計服務產業：AI晶片走向分段委外，量產紅利可期",
         "url": "https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf#page=12",
         "location": "2026-11-10 研报第12页（PDF共28页），图20，TPU v8i（Sunfish）行",
-        "checked": "2026-12-13"
+        "checked": "2026-12-13",
+        "source_kind": "third_party",
+        "nodes_nm": [
+          3
+        ]
       }
     }
   ],
