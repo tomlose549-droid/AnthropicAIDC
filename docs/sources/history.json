@@ -140,7 +140,8 @@
       "Anthropic · Anthropic and Amazon expand compute collaboration",
       "正文首两段",
       "新协议公告正文第 2 段",
-      "正文首段、Infrastructure at scale、Meeting record demand 末段"
+      "正文首段、Infrastructure at scale、Meeting record demand 末段",
+      "第 2 段、Infrastructure at scale 第 2 段、Meeting record demand 末段"
     ],
     "uses": [
       "H200 折算与远期试算",
@@ -175,14 +176,16 @@
       "06_年度实绩/第六步校核意见.md",
       "05_展示原型/dist/index.html",
       "历史测算引用",
-      "芯片与集群功耗折算.xlsx · 信源表 AWS01"
+      "芯片与集群功耗折算.xlsx · 信源表 AWS01",
+      "2026 年 AWS 存量与扩容去重核查（2026-12-13）"
     ],
     "data": [
       "新协议的两代 Trainium 年末上线计划接近 1 GW，功率边界未披露。",
       "已在用 · 物理芯片数 大于 1000000 颗 · 公告当日 · 当日用于训练和服务 Claude 的 Trainium2 超过 100 万颗。不能将此值外推为年末存量或全年芯片小时。",
       "已签约 · 容量 至多 5 GW · 新协议，跨年；各年的分配未知 · 新协议最高 5 GW，云端算力口径未披露具体电力边界。T3 为协议内的时间节点。",
       "计划交付 · 容量 接近 1 GW · 截至 2026 年底 · 接近 1 GW 指 2026 年底前预计上线的两代 Trainium 合计容量；不可叠加至 T2。",
-      "已在用 · 客户在用芯片 大于 1000000 颗 · 2026-04-20 · 沿用第五步同一主张。与 Rainier 可能重叠；不是年末或全年平均值。"
+      "已在用 · 客户在用芯片 大于 1000000 颗 · 2026-04-20 · 沿用第五步同一主张。与 Rainier 可能重叠；不是年末或全年平均值。",
+      "公告当日已用超过 100 万颗 Trainium2。新协议预计随后三个月扩容，年底前两代共上线近 1 GW。按 4 月在用量和后续增量区分，未披露净增颗数。"
     ],
     "states": [
       "已进入模型或试算说明",
@@ -211,7 +214,7 @@
       "支持型号和扩容计划"
     ],
     "gaps": [
-      "AWS 已用 Trainium2 与新增 Trainium2／3 · 整站归类是项目采用口径。具体园区 PUE、实际交付、逐园区分配及与基础百万颗的重叠待核。"
+      "AWS 已用 Trainium2 与新增 Trainium2／3 · 12 月公告沿用超过 100 万颗的口径，缺年末分代清单、净增交付及替换量。900 MW 整站口径、实际 PUE 和等功率配比均待核。在原配比及交付假设下，仅 Trainium2 存在同型号重复的可能。 若该部分全部重叠且 Trainium3 如期交付，AWS 约 132.9 万颗，全平台约 256.0 万颗。这是重叠压力测试，实际交付仍可能低于该值。"
     ],
     "registered": "2026-12-06"
   },
@@ -316,7 +319,8 @@
     "locations": [
       "Trainium / Claude models",
       "Amazon · Trainium4 供货时间",
-      "Trainium4: ahead of early performance goals、From chatbots to robots"
+      "Trainium4: ahead of early performance goals、From chatbots to robots",
+      "From chatbots to robots 段，1 million Trainium2 chips 链接指向 2025 年 Rainier 文章"
     ],
     "uses": [
       "H200 折算与远期试算",
@@ -333,10 +337,12 @@
       "2030 年 · Trainium2 基础批次 · 中档采用 1000.000 IT MW。2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。",
       "GitHub Pages 展示页",
       "06_年度实绩/第六步校核意见.md",
-      "芯片与集群功耗折算.xlsx · 信源表 AWSDEC · 主页面「芯片与集群功耗参数」· Trainium4"
+      "芯片与集群功耗折算.xlsx · 信源表 AWSDEC · 主页面「芯片与集群功耗参数」· Trainium4",
+      "2026 年 AWS 存量与扩容去重核查（2026-12-13）"
     ],
     "data": [
-      "Claude 用逾 100 万颗 Trainium2。Trainium4 预计 2027 年下半年可用。"
+      "Claude 用逾 100 万颗 Trainium2。Trainium4 预计 2027 年下半年可用。",
+      "12 月仍采用超过 100 万颗的表述。链接回指旧文，不能当作独立年末清点，亦不能作为扣除新协议交付后的余额。"
     ],
     "states": [
       "已进入模型或试算说明",
@@ -361,7 +367,7 @@
       "支持使用规模下限"
     ],
     "gaps": [
-      "AWS 已用 Trainium2 与新增 Trainium2／3 · 整站归类是项目采用口径。具体园区 PUE、实际交付、逐园区分配及与基础百万颗的重叠待核。",
+      "AWS 已用 Trainium2 与新增 Trainium2／3 · 12 月公告沿用超过 100 万颗的口径，缺年末分代清单、净增交付及替换量。900 MW 整站口径、实际 PUE 和等功率配比均待核。在原配比及交付假设下，仅 Trainium2 存在同型号重复的可能。 若该部分全部重叠且 Trainium3 如期交付，AWS 约 132.9 万颗，全平台约 256.0 万颗。这是重叠压力测试，实际交付仍可能低于该值。",
       "Trainium4、TPU 与 H200 折算 · 仍缺 Trainium4 绝对单颗同口径稠密 FP16、客户分配与系统功率。TPU7x 以 BF16 代理，TPU 8t／8i 采用 FP8÷2 情景估算。",
       "集群 IT 功率与芯片数量换算 · 参考设计与客户实际部署仍有差异。AWS 900 MW 已按项目整站假设换算，具体园区 PUE、批次重叠及交付待核。Trainium4 缺同口径集群功耗，MW 换算待核。Colossus 早期案例与客户专属容量的覆盖范围不同。"
     ],
@@ -1236,7 +1242,8 @@
       "Anthropic 最终招股书 · SpaceXAI Arrangements",
       "MD&A / Compute and Infrastructure，2025 与 2024 年比较",
       "MD&A / Compute and Infrastructure，前九个月同比",
-      "Contractual Obligations / Infrastructure Equipment Leases"
+      "Contractual Obligations / Infrastructure Equipment Leases",
+      "招股书印刷第 180 页 Amazon 支出承诺段及第 213 页 Multi-Chip Compute Approach"
     ],
     "uses": [
       "H200 折算与远期试算",
@@ -1278,12 +1285,14 @@
       "EV6-08 · Broadcom 设备租赁",
       "GitHub Pages 展示页",
       "06_年度实绩/第六步校核意见.md",
-      "历史测算引用"
+      "历史测算引用",
+      "2026 年 AWS 存量与扩容去重核查（2026-12-13）"
     ],
     "data": [
       "年内分批交付 · 交付状态 未披露 · 2025-01-01 至 2025-12-31 · 最终招股书回溯 2025 年，未列各批芯片或 MW。该行可与供应商单项重叠。",
       "期内交付 · 交付状态 未披露 · 2026-01-01 至 2026-09-30 · 最终招股书用前九个月发生的交付解释费用变动；费用口径不可换算实装数量。",
-      "部分上线 · 上线状态 未披露 · 2026年内，至招股书披露时 · 未披露该部分颗数、功率或精确上线日；该租赁与 Google Cloud 扩容框架关系待证。"
+      "部分上线 · 上线状态 未披露 · 2026年内，至招股书披露时 · 未披露该部分颗数、功率或精确上线日；该租赁与 Google Cloud 扩容框架关系待证。",
+      "4 月协议最低支出承诺期自 2026 年 5 月至 2036 年 4 月，与实际使用量无关。不能据此确认芯片交付日、分代数量或旧设备留用。"
     ],
     "states": [
       "已进入模型或试算说明",
@@ -1744,7 +1753,8 @@
       "2026-12"
     ],
     "locations": [
-      "PDF 第 95 页底部，附录 D 的 Anthropic 小节，Amazon Trainium 条目"
+      "PDF 第 95 页底部，附录 D 的 Anthropic 小节，Amazon Trainium 条目",
+      "附录 D 开头及 PDF 第 95–96 页 Anthropic / Amazon Trainium"
     ],
     "uses": [
       "浮框主来源，关联 CTSC-AZURE",
@@ -1760,11 +1770,13 @@
       "2030 年 · 新增 Trainium 混合批次 · 中档采用 4216667 颗。沿用该年研究分期的 4,600.0 IT MW。Trainium2 按 2,300.0 IT MW ÷ 1.000 kW/颗，约 2,300,000 颗。Trainium3 按 2,300.0 IT MW ÷ 1.200 kW/颗，约 1,916,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
       "2030 年 · 新增 Trainium 混合批次 · 中档采用 4600 IT MW。沿用该年研究分期的 4,600.0 IT MW。Trainium2 按 2,300.0 IT MW ÷ 1.000 kW/颗，约 2,300,000 颗。Trainium3 按 2,300.0 IT MW ÷ 1.200 kW/颗，约 1,916,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
       "GitHub Pages 展示页",
-      "芯片与集群功耗折算.xlsx · 信源表 CTSC"
+      "芯片与集群功耗折算.xlsx · 信源表 CTSC",
+      "2026 年 AWS 存量与扩容去重核查（2026-12-13）"
     ],
     "data": [
       "原始会议或公告入口。数字与摘录参见关联信源条目。",
-      "新增 Trainium 中档估 900 MW，两代各半功率。B300e 是算力当量。"
+      "新增 Trainium 中档估 900 MW，两代各半功率。B300e 是算力当量。",
+      "报告以 2025 年末为基期，明确将近 1 GW 理解为新增，估计两代合计 900 MW。两代各半是功率假设。31.5 万 B300e 为等效算力，不能作为实物颗数。该估计源自 4 月公告，不能独立证实交付。"
     ],
     "states": [
       "已引用",
@@ -1780,12 +1792,13 @@
     ],
     "quotes": [
       "We estimate 900 MW total, split equally between the two chips.",
-      "We estimate 900 MW total, split equally between the two chips."
+      "We estimate 900 MW total, split equally between the two chips.",
+      "1 GW of additional Trainium2 and Trainium3 by end-2026"
     ],
     "archive": {},
     "support": [],
     "gaps": [
-      "AWS 已用 Trainium2 与新增 Trainium2／3 · 整站归类是项目采用口径。具体园区 PUE、实际交付、逐园区分配及与基础百万颗的重叠待核。",
+      "AWS 已用 Trainium2 与新增 Trainium2／3 · 12 月公告沿用超过 100 万颗的口径，缺年末分代清单、净增交付及替换量。900 MW 整站口径、实际 PUE 和等功率配比均待核。在原配比及交付假设下，仅 Trainium2 存在同型号重复的可能。 若该部分全部重叠且 Trainium3 如期交付，AWS 约 132.9 万颗，全平台约 256.0 万颗。这是重叠压力测试，实际交付仍可能低于该值。",
       "集群 IT 功率与芯片数量换算 · 参考设计与客户实际部署仍有差异。AWS 900 MW 已按项目整站假设换算，具体园区 PUE、批次重叠及交付待核。Trainium4 缺同口径集群功耗，MW 换算待核。Colossus 早期案例与客户专属容量的覆盖范围不同。"
     ],
     "registered": "2026-12-07"
@@ -3794,7 +3807,7 @@
     "archive": {},
     "support": [],
     "gaps": [
-      "AWS 已用 Trainium2 与新增 Trainium2／3 · 整站归类是项目采用口径。具体园区 PUE、实际交付、逐园区分配及与基础百万颗的重叠待核。"
+      "AWS 已用 Trainium2 与新增 Trainium2／3 · 12 月公告沿用超过 100 万颗的口径，缺年末分代清单、净增交付及替换量。900 MW 整站口径、实际 PUE 和等功率配比均待核。在原配比及交付假设下，仅 Trainium2 存在同型号重复的可能。 若该部分全部重叠且 Trainium3 如期交付，AWS 约 132.9 万颗，全平台约 256.0 万颗。这是重叠压力测试，实际交付仍可能低于该值。"
     ],
     "registered": "2026-12-07"
   },
@@ -4407,23 +4420,34 @@
   },
   "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai": {
     "id": "SRC-614beb0f361a",
-    "title": "原标题待核 · amazon-invests-additional-5-billion-anthropic-ai",
-    "publisher": "",
+    "title": "Amazon and Anthropic expand strategic collaboration",
+    "publisher": "Amazon",
     "url": "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "2026-04-20"
+    ],
+    "locations": [
+      "正文第 2 段及 Project Rainier 条目"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "2026 年 AWS 存量与扩容去重核查（2026-12-13）"
     ],
-    "data": [],
+    "data": [
+      "4 月扩展协议涵盖最高 5 GW 和当年预计上线的 Trainium3。既有 Rainier 另列，未披露新协议当年实际分代交付量。"
+    ],
     "states": [
-      "历史引用待核"
+      "已引用"
     ],
-    "aliases": [],
+    "aliases": [
+      "SRC-614beb0f361a"
+    ],
     "urls": [
       "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai"
     ],
-    "quotes": [],
+    "quotes": [
+      "including significant Trainium3 capacity expected to come online this year"
+    ],
     "archive": {},
     "support": [],
     "gaps": [],
@@ -5809,23 +5833,34 @@
   },
   "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-project-rainier-online-amazon-nova-amazon-bedrock-and-more-november-3-2025": {
     "id": "SRC-902736f8a1f6",
-    "title": "原标题待核 · aws-weekly-roundup-project-rainier-online-amazon-nova-amazon-bedrock-and-more-november-3-2025",
-    "publisher": "",
+    "title": "AWS Weekly Roundup: Project Rainier online, Amazon Nova Web Grounding, MCP Proxy for AWS, and more (November 3, 2025)",
+    "publisher": "AWS News Blog · Betty Zheng",
     "url": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-project-rainier-online-amazon-nova-amazon-bedrock-and-more-november-3-2025/",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "2025-11-03"
+    ],
+    "locations": [
+      "Project Rainier 段，介绍上线规模后关于 Anthropic 的一句"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "2026 年 AWS 存量与扩容去重核查（2026-12-13）"
     ],
-    "data": [],
+    "data": [
+      "Rainier 近 50 万颗是集群口径。AWS 当时预计 2025 年末 Anthropic 直接使用和通过 Bedrock 使用的 Trainium2 合计将超过 100 万颗。预期不能代替实际交付。"
+    ],
     "states": [
-      "历史引用待核"
+      "已引用"
     ],
-    "aliases": [],
+    "aliases": [
+      "SRC-902736f8a1f6"
+    ],
     "urls": [
       "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-project-rainier-online-amazon-nova-amazon-bedrock-and-more-november-3-2025/"
     ],
-    "quotes": [],
+    "quotes": [
+      "across direct usage and Amazon Bedrock by the end of 2025"
+    ],
     "archive": {},
     "support": [],
     "gaps": [],
@@ -7743,6 +7778,40 @@
     "support": [],
     "gaps": [],
     "registered": "2026-12-06"
+  },
+  "https://inferencex.semianalysis.com/blog/amazons-trainium-takes-a-strike-at": {
+    "id": "SEMI-TRN26",
+    "title": "Amazon’s Trainium Takes a Strike at the Training King",
+    "publisher": "SemiAnalysis · Kimbo Chen、Dylan Patel",
+    "url": "https://inferencex.semianalysis.com/blog/amazons-trainium-takes-a-strike-at",
+    "dates": [
+      "2026-10-23"
+    ],
+    "locations": [
+      "正文开头，Trainium has already proven itself 段"
+    ],
+    "uses": [
+      "2026 年 AWS 存量与扩容去重核查（2026-12-13）"
+    ],
+    "data": [
+      "SemiAnalysis 报道两代芯片都在运行 Anthropic 的生产推理和强化学习任务。只支持已使用两代，不支持具体数量、分配比例或净增量。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "SEMI-TRN26"
+    ],
+    "urls": [
+      "https://inferencex.semianalysis.com/blog/amazons-trainium-takes-a-strike-at"
+    ],
+    "quotes": [
+      "Anthropic is running production inference and RL rollouts on Trainium2 and Trainium3."
+    ],
+    "archive": {},
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-13"
   },
   "https://www.se.com/us/en/work/solutions/ai-factory/reference-designs": {
     "id": "SRC-32702c40a578",

@@ -88,6 +88,7 @@
     "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/%E4%BF%A1%E6%BA%90%E4%B8%8E%E9%87%87%E7%94%A8%E4%BE%9D%E6%8D%AE/H200%E6%8A%98%E7%AE%97/%E8%A7%84%E6%A0%BC%E4%B8%8E%E6%89%B9%E6%AC%A1%E6%98%A0%E5%B0%84.json": "SRC-17644bb2ad18",
     "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/05_%E5%B1%95%E7%A4%BA%E5%8E%9F%E5%9E%8B/dist/claims.csv": "SRC-98e7b34dd06b",
     "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/%E7%A0%94%E7%A9%B6%E5%BA%95%E7%A8%BF/06_%E5%B9%B4%E5%BA%A6%E5%AE%9E%E7%BB%A9/%E7%AC%AC%E5%85%AD%E6%AD%A5%E6%A0%A1%E6%A0%B8%E6%84%8F%E8%A7%81.md": "SRC-a3d6407fccaa",
+    "https://inferencex.semianalysis.com/blog/amazons-trainium-takes-a-strike-at": "SEMI-TRN26",
     "https://inferencex.semianalysis.com/hardware/tpu-v7-ironwood-vs-gb300-nvl72-agentx-results": "SRC-c31d59af1f8e",
     "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call": "SRC-c25a1cf8083e",
     "https://investors.broadcom.com/financial-information/financial-news-releases": "SRC-5d43008f45ad",
@@ -959,6 +960,78 @@
       "use": "2026年黄色芯片柱段：型号配比依据",
       "datum": "当前12月版在第75页列示GB300 29.2%、GB200 9.2%、H200 15.4%、H100 46.2%。旧底稿第59页指向此前版本；本次仅更正2026年黄色浮框的当前版定位。",
       "state": "已引用"
+    },
+    {
+      "id_": "SRC-902736f8a1f6",
+      "location": "Project Rainier 段，介绍上线规模后关于 Anthropic 的一句",
+      "datum": "Rainier 近 50 万颗是集群口径。AWS 当时预计 2025 年末 Anthropic 直接使用和通过 Bedrock 使用的 Trainium2 合计将超过 100 万颗。预期不能代替实际交付。",
+      "use": "2026 年 AWS 存量与扩容去重核查（2026-12-13）",
+      "state": "已引用",
+      "quote": "across direct usage and Amazon Bedrock by the end of 2025",
+      "publisher": "AWS News Blog · Betty Zheng",
+      "title": "AWS Weekly Roundup: Project Rainier online, Amazon Nova Web Grounding, MCP Proxy for AWS, and more (November 3, 2025)",
+      "dates": "2025-11-03",
+      "url": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-project-rainier-online-amazon-nova-amazon-bedrock-and-more-november-3-2025/"
+    },
+    {
+      "id_": "SRC-614beb0f361a",
+      "location": "正文第 2 段及 Project Rainier 条目",
+      "datum": "4 月扩展协议涵盖最高 5 GW 和当年预计上线的 Trainium3。既有 Rainier 另列，未披露新协议当年实际分代交付量。",
+      "use": "2026 年 AWS 存量与扩容去重核查（2026-12-13）",
+      "state": "已引用",
+      "quote": "including significant Trainium3 capacity expected to come online this year",
+      "publisher": "Amazon",
+      "title": "Amazon and Anthropic expand strategic collaboration",
+      "dates": "2026-04-20",
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-invests-additional-5-billion-anthropic-ai"
+    },
+    {
+      "id_": "AWS01",
+      "location": "第 2 段、Infrastructure at scale 第 2 段、Meeting record demand 末段",
+      "datum": "公告当日已用超过 100 万颗 Trainium2。新协议预计随后三个月扩容，年底前两代共上线近 1 GW。按 4 月在用量和后续增量区分，未披露净增颗数。",
+      "use": "2026 年 AWS 存量与扩容去重核查（2026-12-13）",
+      "state": "已引用",
+      "quote": "",
+      "url": "https://www.anthropic.com/news/anthropic-amazon-compute"
+    },
+    {
+      "id_": "H02",
+      "location": "招股书印刷第 180 页 Amazon 支出承诺段及第 213 页 Multi-Chip Compute Approach",
+      "datum": "4 月协议最低支出承诺期自 2026 年 5 月至 2036 年 4 月，与实际使用量无关。不能据此确认芯片交付日、分代数量或旧设备留用。",
+      "use": "2026 年 AWS 存量与扩容去重核查（2026-12-13）",
+      "state": "已引用",
+      "quote": "",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+    },
+    {
+      "id_": "PWR-CTSC",
+      "location": "附录 D 开头及 PDF 第 95–96 页 Anthropic / Amazon Trainium",
+      "datum": "报告以 2025 年末为基期，明确将近 1 GW 理解为新增，估计两代合计 900 MW。两代各半是功率假设。31.5 万 B300e 为等效算力，不能作为实物颗数。该估计源自 4 月公告，不能独立证实交付。",
+      "use": "2026 年 AWS 存量与扩容去重核查（2026-12-13）",
+      "state": "已引用",
+      "quote": "1 GW of additional Trainium2 and Trainium3 by end-2026",
+      "url": "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total"
+    },
+    {
+      "id_": "AWSDEC",
+      "location": "From chatbots to robots 段，1 million Trainium2 chips 链接指向 2025 年 Rainier 文章",
+      "datum": "12 月仍采用超过 100 万颗的表述。链接回指旧文，不能当作独立年末清点，亦不能作为扣除新协议交付后的余额。",
+      "use": "2026 年 AWS 存量与扩容去重核查（2026-12-13）",
+      "state": "已引用",
+      "quote": "",
+      "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip"
+    },
+    {
+      "id_": "SEMI-TRN26",
+      "location": "正文开头，Trainium has already proven itself 段",
+      "datum": "SemiAnalysis 报道两代芯片都在运行 Anthropic 的生产推理和强化学习任务。只支持已使用两代，不支持具体数量、分配比例或净增量。",
+      "use": "2026 年 AWS 存量与扩容去重核查（2026-12-13）",
+      "state": "已引用",
+      "quote": "Anthropic is running production inference and RL rollouts on Trainium2 and Trainium3.",
+      "url": "https://inferencex.semianalysis.com/blog/amazons-trainium-takes-a-strike-at",
+      "title": "Amazon’s Trainium Takes a Strike at the Training King",
+      "publisher": "SemiAnalysis · Kimbo Chen、Dylan Patel",
+      "dates": "2026-10-23"
     }
   ],
   "copies": {

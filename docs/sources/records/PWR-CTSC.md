@@ -12,15 +12,17 @@
 
 - 原始会议或公告入口。数字与摘录参见关联信源条目。
 - 新增 Trainium 中档估 900 MW，两代各半功率。B300e 是算力当量。
+- 报告以 2025 年末为基期，明确将近 1 GW 理解为新增，估计两代合计 900 MW。两代各半是功率假设。31.5 万 B300e 为等效算力，不能作为实物颗数。该估计源自 4 月公告，不能独立证实交付。
 
 ## 待补证据
 
-- AWS 已用 Trainium2 与新增 Trainium2／3 · 整站归类是项目采用口径。具体园区 PUE、实际交付、逐园区分配及与基础百万颗的重叠待核。
+- AWS 已用 Trainium2 与新增 Trainium2／3 · 12 月公告沿用超过 100 万颗的口径，缺年末分代清单、净增交付及替换量。900 MW 整站口径、实际 PUE 和等功率配比均待核。在原配比及交付假设下，仅 Trainium2 存在同型号重复的可能。 若该部分全部重叠且 Trainium3 如期交付，AWS 约 132.9 万颗，全平台约 256.0 万颗。这是重叠压力测试，实际交付仍可能低于该值。
 - 集群 IT 功率与芯片数量换算 · 参考设计与客户实际部署仍有差异。AWS 900 MW 已按项目整站假设换算，具体园区 PUE、批次重叠及交付待核。Trainium4 缺同口径集群功耗，MW 换算待核。Colossus 早期案例与客户专属容量的覆盖范围不同。
 
 ## 原文与底稿定位
 
 - PDF 第 95 页底部，附录 D 的 Anthropic 小节，Amazon Trainium 条目
+- 附录 D 开头及 PDF 第 95–96 页 Anthropic / Amazon Trainium
 
 ## 引用位置
 
@@ -38,6 +40,7 @@
 - 2030 年 · 新增 Trainium 混合批次 · 中档采用 4600 IT MW。沿用该年研究分期的 4,600.0 IT MW。Trainium2 按 2,300.0 IT MW ÷ 1.000 kW/颗，约 2,300,000 颗。Trainium3 按 2,300.0 IT MW ÷ 1.200 kW/颗，约 1,916,667 颗。实际交付、客户归属和与基础百万颗的重叠待核。
 - GitHub Pages 展示页
 - 芯片与集群功耗折算.xlsx · 信源表 CTSC
+- 2026 年 AWS 存量与扩容去重核查（2026-12-13）
 
 ## 其他入口
 
@@ -47,3 +50,4 @@
 ## 引用短摘
 
 > We estimate 900 MW total, split equally between the two chips.
+> 1 GW of additional Trainium2 and Trainium3 by end-2026
