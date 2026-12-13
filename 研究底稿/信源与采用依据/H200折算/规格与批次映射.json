@@ -13,7 +13,7 @@
       "note": "NVIDIA 标明 1,979 TFLOPS 为稀疏峰值。按 Hopper 2:4 理论吞吐折半约 989.5，联想同款规格表列稠密 990。沿用项目分母 990 TFLOPS/颗。",
       "location": "第 4 页 Technical Specifications，H200 SXM 列，脚注 2",
       "process": {
-        "label": "4nm",
+        "label": "4nm·4N",
         "note": "Hopper 的 TSMC 定制工艺名为 4N，图中按 4nm 级标示；NVIDIA 原厂架构页同时列明 H200 与 H100。",
         "title": "NVIDIA · Hopper GPU Architecture",
         "url": "https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/",
@@ -32,9 +32,9 @@
       "note": "AWS Neuron 直接列出芯片 8 核合计的稠密 FP16/BF16 峰值，稀疏峰值单列。",
       "location": "Trainium2 chip components，Compute 行",
       "process": {
-        "label": "5nm",
+        "label": "5nm·N5，研报",
         "note": "采用凯基证券研究报告列示的 TSMC N5（5nm），属于第三方资料，并非 AWS 原厂制程披露。",
-        "title": "凯基证券 · 半导体行业研究报告",
+        "title": "凯基证券 · 設計服務產業：AI晶片走向分段委外，量產紅利可期",
         "url": "https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf#page=12",
         "location": "2026-11-10 报告第12页，图20，Trainium2（Cayman）行",
         "checked": "2026-12-13"
@@ -70,11 +70,11 @@
       "note": "AWS 仅公布 BF16 算力相对 Trainium3 为 9 倍。项目按 671 × 9 = 6,039 TFLOPS/颗推导，假定比较基于可比单颗稠密吞吐，仅用于远期增量情景。",
       "location": "Training and Inference Chips → Trainium4",
       "process": {
-        "label": "2nm，预期",
-        "note": "2nm 来自第三方路线图报道，为预期制程；本次未在 AWS 产品比较页查到明确原厂节点披露。算力的原厂相对倍率推导不等于制程已获原厂确认。",
-        "title": "Tom’s Hardware · Inside the AI accelerator arms race",
-        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/inside-the-ai-accelerator-arms-race-amd-nvidia-and-hyperscalers-commit-to-annual-releases-through-the-decade",
-        "location": "Amazon Trainium 路线图段落，Trainium4 预期 2nm",
+        "label": "2nm·N2，预期",
+        "note": "凯基证券路线图将 Trainium4 列为 TSMC N2（2nm），属于第三方预期；本次未在 AWS 产品页及2026-12-01官方公告中查到原厂明确节点披露。算力的原厂相对倍率不构成制程确认。",
+        "title": "凯基证券 · 設計服務產業：AI晶片走向分段委外，量產紅利可期",
+        "url": "https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf#page=12",
+        "location": "2026-11-10 研报第12页（PDF共28页），图20，Trainium4（Maverick）行",
         "checked": "2026-12-13"
       }
     },
@@ -89,7 +89,7 @@
       "note": "NVIDIA 架构白皮书采用单颗稠密 989.4 TFLOPS，结构化稀疏为 1,978.9。旧版 NeMo 的 989 为整数参考。",
       "location": "第 20 页表 1，或第 26 页表 2，H100 SXM5 列",
       "process": {
-        "label": "4nm",
+        "label": "4nm·4N",
         "note": "Hopper 的 TSMC 定制工艺名为 4N，图中按 4nm 级标示；NVIDIA 原厂架构页同时列明 H200 与 H100。",
         "title": "NVIDIA · Hopper GPU Architecture",
         "url": "https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/",
@@ -108,11 +108,11 @@
       "note": "单 GPU 稀疏 FP16/BF16 为 5 PFLOPS，按 NVIDIA 脚注除以 2，得稠密 2,500 TFLOPS。产品页整架 360 PFLOPS 稀疏值与 72 GPU 可交叉核对。",
       "location": "第 8 页 Individual Blackwell GPU Specifications，GB200 NVL72 列，脚注 2",
       "process": {
-        "label": "4nm",
+        "label": "4nm·4NP",
         "note": "GPU 逻辑芯粒采用 TSMC 定制 4NP 工艺，图中按 4nm 级标示；不包括 Grace CPU 与 HBM。",
-        "title": "NVIDIA · Blackwell Architecture",
-        "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
-        "location": "A New Class of AI Superchip",
+        "title": "NVIDIA · The NVIDIA Grace Blackwell Superchip",
+        "url": "https://docs.nvidia.com/multi-node-nvlink-systems/multi-node-tuning-guide/overview.html",
+        "location": "A New Class of AI Superchip；TSMC 4NP 段",
         "checked": "2026-12-13"
       }
     },
@@ -127,11 +127,11 @@
       "note": "GB300 NVL72 单 GPU 稀疏 FP16/BF16 为 5 PFLOPS，按 NVIDIA 脚注除以 2，得稠密 2,500 TFLOPS。HGX B300 另有独立规格。",
       "location": "第 5 页 Individual Blackwell Ultra GPU Specifications，GB300 NVL72 列，脚注 2",
       "process": {
-        "label": "4nm",
+        "label": "4nm·4NP",
         "note": "GPU 逻辑芯粒采用 TSMC 定制 4NP 工艺，图中按 4nm 级标示；不包括 Grace CPU 与 HBM。",
-        "title": "NVIDIA · Blackwell Architecture",
-        "url": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
-        "location": "A New Class of AI Superchip",
+        "title": "NVIDIA · Inside NVIDIA Blackwell Ultra: The Chip Powering the AI Factory Era",
+        "url": "https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era/",
+        "location": "2025-08-22 技术文章，Dual-reticle design 及 Table 2 的 Manufacturing process 行",
         "checked": "2026-12-13"
       }
     },
@@ -146,7 +146,7 @@
       "note": "NVIDIA 直接列出单 GPU 稠密 FP16/BF16 峰值 4 PFLOPS，即 4,000 TFLOPS。",
       "location": "NVIDIA Vera Rubin NVL72 Specs，NVIDIA Rubin GPU 列，FP16/BF16 行和脚注 3",
       "process": {
-        "label": "3nm",
+        "label": "3nm，报道",
         "note": "标示 Rubin GPU 计算芯粒的 3nm 级制程，依据第三方架构报道；不将配套 Vera CPU 或 I/O 芯粒视为同一制程。",
         "title": "Tom’s Hardware · Nvidia’s Vera Rubin platform in depth",
         "url": "https://www.tomshardware.com/pc-components/gpus/nvidias-vera-rubin-platform-in-depth-inside-nvidias-most-complex-ai-and-hpc-platform-to-date",
@@ -184,11 +184,11 @@
       "note": "Google Cloud 的 TPU7x 单颗 BF16 峰值为 2,307 TFLOPS，情景按 BF16 代理 FP16。",
       "location": "System architecture，TPU7x 列，Peak compute per chip (BF16) 行",
       "process": {
-        "label": "3nm",
-        "note": "采用斯坦福 CS149 教学资料所列 Ironwood 的 3nm，属于第三方资料；并非 Google Cloud 产品规格页直接披露。",
-        "title": "Stanford CS149 · Specialized Hardware Programming",
-        "url": "https://gfxcourses.stanford.edu/cs149/fall25content/media/proghardware/11_SpecializedHardwareProgramming.pdf#page=24",
-        "location": "第24页 Evolution of Google TPUs 表，Ironwood 的 Chip Process 行",
+        "label": "3nm·N3，研报",
+        "note": "凯基证券图20列示该型号为 TSMC N3（3nm）。已核对原始PDF表格；此为第三方研报数据，本次未在 Google Cloud 原厂技术资料中查到明确制程节点。研报列的是N3，不进一步推定为N3E或N3P。",
+        "title": "凯基证券 · 設計服務產業：AI晶片走向分段委外，量產紅利可期",
+        "url": "https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf#page=12",
+        "location": "2026-11-10 研报第12页（PDF共28页），图20，TPU v7 Ironwood（Ghostfish）行",
         "checked": "2026-12-13"
       }
     },
@@ -203,11 +203,11 @@
       "note": "JAX 源码的单颗 FP8 峰值为 5,976.9 TFLOPS，情景按其一半取 2,988.45。JAX 同时列出单颗 BF16 参考值 996.1 TFLOPS。",
       "location": "JAX 硬件规格表 8T 行的 FP8 Peak 列；精确值见 tpu_info.py 的 TPU_8T 分支",
       "process": {
-        "label": "制程未披露",
-        "note": "本次未在 Google 原厂 TPU 8t／8i 技术深解中查到明确制程节点；不将路线图传闻写为已确认规格。",
-        "title": "Google Cloud · TPU 8t and TPU 8i technical deep dive",
-        "url": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
-        "location": "2026-04-22 技术深解及规格说明；未给出制程节点",
+        "label": "3nm·N3，研报",
+        "note": "凯基证券图20列示该型号为 TSMC N3（3nm）。已核对原始PDF表格；此为第三方研报数据，本次未在 Google Cloud 原厂技术资料中查到明确制程节点。研报列的是N3，不进一步推定为N3E或N3P。",
+        "title": "凯基证券 · 設計服務產業：AI晶片走向分段委外，量產紅利可期",
+        "url": "https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf#page=12",
+        "location": "2026-11-10 研报第12页（PDF共28页），图20，TPU v8t（Zebrafish／A5921）行",
         "checked": "2026-12-13"
       }
     },
@@ -222,11 +222,11 @@
       "note": "JAX 单颗 FP8 峰值为 8,808 TFLOPS（每核 4,404 × 2 核），情景按其一半取 4,404。JAX 源码的单颗 BF16 参考值为 1,101 TFLOPS。",
       "location": "JAX 硬件规格表 8I 行的 FP8 Peak 和 TensorCores/Chip 列；精确值见 tpu_info.py 的 TPU_8I 分支",
       "process": {
-        "label": "制程未披露",
-        "note": "本次未在 Google 原厂 TPU 8t／8i 技术深解中查到明确制程节点；不将路线图传闻写为已确认规格。",
-        "title": "Google Cloud · TPU 8t and TPU 8i technical deep dive",
-        "url": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
-        "location": "2026-04-22 技术深解及规格说明；未给出制程节点",
+        "label": "3nm·N3，研报",
+        "note": "凯基证券图20列示该型号为 TSMC N3（3nm）。已核对原始PDF表格；此为第三方研报数据，本次未在 Google Cloud 原厂技术资料中查到明确制程节点。研报列的是N3，不进一步推定为N3E或N3P。",
+        "title": "凯基证券 · 設計服務產業：AI晶片走向分段委外，量產紅利可期",
+        "url": "https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/semiconductor-sector_20261110_tc.pdf#page=12",
+        "location": "2026-11-10 研报第12页（PDF共28页），图20，TPU v8i（Sunfish）行",
         "checked": "2026-12-13"
       }
     }
