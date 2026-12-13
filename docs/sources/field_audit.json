@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-13",
+  "as_of": "2026-12-14",
   "topics": [
     {
       "name": "AWS 架构文档日期",
@@ -230,6 +230,20 @@
         "H05",
         "AZGB300",
         "CTSC-AZURE"
+      ]
+    },
+    {
+      "name": "2026—2027全量功率边界与PUE核查",
+      "finding": "覆盖31条记录；建议AWS 2027、Google两代、Azure及Helios按边界未证实整站情景处理；2026 AWS已扣PUE。直接颗数、反算IT、明确critical IT园区不再次扣除。",
+      "gap": "Google自营和第三方托管比例、AMD及Colossus站点PUE、Barber Lake207最新一手页面及各园区客户份额仍待核。公司平均及设计PUE均须标代理。",
+      "trigger": "取得站点同批次IT负载、整站负载、交付及PUE设计或运行依据后，再讨论实施与年度总量。",
+      "sources": [
+        "AUDIT-PUE2627",
+        "PWR-PUE",
+        "PUE-GOOGLE",
+        "PUE-MS",
+        "PUE-HELIOS",
+        "PUE-TERAWULF"
       ]
     }
   ]

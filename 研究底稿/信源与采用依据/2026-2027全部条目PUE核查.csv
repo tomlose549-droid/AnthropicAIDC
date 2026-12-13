@@ -1,0 +1,32 @@
+﻿年份,指标,批次,原采用值,原单位,核查建议,原信源ID
+2026,芯片,Trainium2 基础批次,1000000,颗,直接数量或数量反算IT，不除PUE,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2
+2026,容量,Trainium2 基础批次,1000.000,IT MW,直接数量或数量反算IT，不除PUE,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2
+2026,芯片,新增 Trainium 混合批次,723684,颗,已扣PUE1.14，不重复扣,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W PWR-PUE
+2026,容量,新增 Trainium 混合批次,789.474,IT MW,已扣PUE1.14，不重复扣,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W PWR-PUE
+2026,芯片,2026 TPU 扩容批次,816280,颗,建议整站情景；PUE按自营1.09／托管参考1.25分别展示；2027留用批次承接2026修订量,G01 H02 SEMI PWR-IRONPOD AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY
+2026,容量,Barber Lake,51,IT MW,51有critical IT管理层依据；207有可靠研究标IT但待补最新一手原件；先不重复除,CIPHER G19 G24 SR2_05 SR2_06
+2026,容量,Abernathy,168,IT MW,官方明确critical IT或IT，不除PUE,G19 G20
+2026,容量,TPU 容量扣除具名园区后的余额,781,IT MW,派生余额；框架换算IT后重算，不独立除PUE,CIPHER G01 G03 G19 G20 G24 SEMI SR2_05 SR2_06 AVGOQ3 EPOCHGW
+2026,容量,NVIDIA 云合同,200,IT MW,年度MW是项目分期假设；建议整站情景，PUE1.17历史代理,H05 H02
+2026,芯片,Azure GPU 批次,89664,颗,年度MW是项目分期假设；建议整站情景，PUE1.17历史代理,H05 H02 PWR-GB300D AZGB300 FOUNDRY
+2026,芯片,Colossus 1+2 早期合约,325000,颗,直接数量或数量反算IT，不除PUE,H03 H02 JPM
+2026,容量,Colossus 1 客户份额,340,IT MW,340为Epoch研究估计IT，不再次除；若只接受官方明确IT则列待核,H04 H02 H28
+2027,芯片,Trainium2 基础批次,1000000,颗,直接数量或数量反算IT，不除PUE,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2
+2027,容量,Trainium2 基础批次,1000.000,IT MW,直接数量或数量反算IT，不除PUE,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2
+2027,芯片,新增 Trainium 混合批次,1466667,颗,建议整站情景输入，再按PUE1.14折为IT,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W
+2027,容量,新增 Trainium 混合批次,1600,IT MW,建议整站情景输入，再按PUE1.14折为IT,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W
+2027,芯片,2026 TPU 扩容批次,816280,颗,建议整站情景；PUE按自营1.09／托管参考1.25分别展示；2027留用批次承接2026修订量,G01 H02 SEMI PWR-IRONPOD AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY
+2027,容量,Corsicana,400,IT MW,官方明确critical IT或IT，不除PUE,G08
+2027,容量,Rockdale,96,IT MW,官方明确critical IT或IT，不除PUE,G08
+2027,容量,Justified Data Campus,137.6,IT MW,官方明确critical IT或IT，不除PUE,G12 G13
+2027,容量,River Bend 首批,245,IT MW,官方明确critical IT或IT，不除PUE,G15
+2027,容量,Barber Lake,207,IT MW,51有critical IT管理层依据；207有可靠研究标IT但待补最新一手原件；先不重复除,CIPHER G19 G24 SR2_05
+2027,容量,Abernathy,168,IT MW,官方明确critical IT或IT，不除PUE,G19 G20
+2027,芯片,新一代 TPU 框架,1119821,颗,建议整站情景；PUE按自营1.09／托管参考1.25分别展示；2027留用批次承接2026修订量,G02 G03 G04 PWR-TOALPHA AVGO8I TPU8IPOWER
+2027,容量,TPU 容量扣除具名园区后的余额,2246.4,IT MW,派生余额；框架换算IT后重算，不独立除PUE,CIPHER G01 G03 G08 G12 G13 G15 G19 G20 G24 SEMI SR2_05 AVGOQ3 EPOCHGW AVGO8I
+2027,容量,NVIDIA 云合同,600,IT MW,年度MW是项目分期假设；建议整站情景，PUE1.17历史代理,H05 H02
+2027,芯片,Azure GPU 批次,268991,颗,年度MW是项目分期假设；建议整站情景，PUE1.17历史代理,H05 H02 PWR-GB300D AZGB300 FOUNDRY
+2027,芯片,Colossus 1+2 早期合约,325000,颗,直接数量或数量反算IT，不除PUE,H03 H02 JPM
+2027,容量,Colossus 1 客户份额,340,IT MW,340为Epoch研究估计IT，不再次除；若只接受官方明确IT则列待核,H04 H02 H28
+2027,容量,Helios 首批,500,IT MW,建议整站情景；PUE1.12为满载工程参考，1.25为托管参考；定值待站点佐证,H01 H02
+2027,芯片,Helios MI455X 首批,137880,颗,建议整站情景；PUE1.12为满载工程参考，1.25为托管参考；定值待站点佐证,H01 H02 H38 PWR-HELIOS AMD

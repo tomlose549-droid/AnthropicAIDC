@@ -838,11 +838,13 @@
     "publisher": "Riot / SEC",
     "url": "https://www.sec.gov/Archives/edgar/data/1167419/000110465926122417/riot-20260930x10q.htm",
     "dates": [
-      "2026-11-04"
+      "2026-11-04",
+      "2026年Q3报告"
     ],
     "locations": [
       "Note 3 Data Center Operations：Rockdale Lease印刷p10；Subsequent Data Center Lease印刷p11及Item5 pp62–63；Anthropic身份Note1",
-      "Item 5，Corsicana Lease 与三期清单"
+      "Item 5，Corsicana Lease 与三期清单",
+      "Note 3 Rockdale Lease；Corsicana Lease Phase 1"
     ],
     "uses": [
       "2027 年 · Corsicana · 中档采用 400 IT MW。按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。",
@@ -864,13 +866,15 @@
       "GitHub Pages 展示页",
       "05_展示原型/第五步校核记录.md",
       "05_展示原型/dist/index.html",
-      "历史测算引用"
+      "历史测算引用",
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
     ],
     "data": [
       "已签约 · 容量 精确 910 MW · 三期目标合计 · 10月28日签署、11月4日生效。910 MW 是预计合同总规模；400＋200＋310 校验等于 910。文件以 Frontier AI Lab 指称客户。",
       "计划交付 · 容量 精确 400 MW · 2027-06-28 至 2027-09-11 · 第 1–16 块。起止分别为首块和整期的目标起始日。",
       "计划交付 · 容量 精确 200 MW · 2027-12-24 至 2028-01-28 · 第 17–24 块。首块与整期目标跨年；缺逐块容量分配，保留整个跨年区间。",
-      "计划交付 · 容量 精确 310 MW · 2028-07-30 至 2028-07-30 · 第 25–40 块。首块与整期的目标起始日同为 2028-07-30。"
+      "计划交付 · 容量 精确 310 MW · 2028-07-30 至 2028-07-30 · 第 25–40 块。首块与整期的目标起始日同为 2028-07-30。",
+      "Rockdale首批96 MW和Corsicana一期400 MW均明确critical IT，不应再次除PUE。"
     ],
     "states": [
       "已进入年度模型",
@@ -949,7 +953,8 @@
       "2026-11-06"
     ],
     "locations": [
-      "印刷p8（Justified，已PDF截图验证）；pp7,10,11（Lake Mariner）；p12（Abernathy出售）"
+      "印刷p8（Justified，已PDF截图验证）；pp7,10,11（Lake Mariner）；p12（Abernathy出售）",
+      "Justified，Building Delivery and Construction Schedule，CB-1"
     ],
     "uses": [
       "2027 年 · Justified Data Campus · 中档采用 137.6 IT MW。按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。",
@@ -963,9 +968,12 @@
       "Lake Mariner、Barber Lake、Abernathy TPU",
       "Lake Mariner 客户 MW",
       "GitHub Pages 展示页",
-      "历史测算引用"
+      "历史测算引用",
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
     ],
-    "data": [],
+    "data": [
+      "CB-1为137.6 MW Critical IT，计划Q4 2027交付。保持IT边界。"
+    ],
     "states": [
       "已进入年度模型",
       "待核或排除",
@@ -1579,19 +1587,24 @@
     "publisher": "Epoch AI",
     "url": "https://epoch.ai/data/ai-data-centers/directory/colossus-1",
     "dates": [
-      "Updated Jun.16,2026; accessed2026-12-01"
+      "Updated Jun.16,2026; accessed2026-12-01",
+      "动态页面；核查日2026-12-14不是发布日期"
     ],
     "locations": [
-      "Scale & specifications; Buildout Feb17,2025 / Jul22,2025 / May6,2026 / Jun1,2026；无固定页码"
+      "Scale & specifications; Buildout Feb17,2025 / Jul22,2025 / May6,2026 / Jun1,2026；无固定页码",
+      "Current IT Power及Anthropic agreement事件"
     ],
     "uses": [
       "2026 年 · Colossus 1 客户份额 · 中档采用 340 IT MW。继续采用项目确认的一号园区 340 IT MW 估算。官方披露超过 300 MW，公告的功率边界和二号园区客户份额待核。",
       "2027 年 · Colossus 1 客户份额 · 中档采用 340 IT MW。继续采用项目确认的一号园区 340 IT MW 估算。官方披露超过 300 MW，公告的功率边界和二号园区客户份额待核。",
       "2028 年 · Colossus 1 客户份额 · 中档采用 340 IT MW。继续采用项目确认的一号园区 340 IT MW 估算。官方披露超过 300 MW，公告的功率边界和二号园区客户份额待核。",
       "GitHub Pages 展示页",
-      "历史测算引用"
+      "历史测算引用",
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
     ],
-    "data": [],
+    "data": [
+      "340 MW明确标IT但属研究估计，公告超过300 MW被解释为presumably IT power；不宜将现有340再除PUE。"
+    ],
     "states": [
       "已进入年度模型",
       "已引用"
@@ -3811,20 +3824,24 @@
     "url": "https://sustainability.aboutamazon.com/products-services/aws-cloud",
     "dates": [
       "2025 报告值",
-      "2025 报告值；读取 2026-12-07"
+      "2025 报告值；读取 2026-12-07",
+      "2025统计年度；页面发布日期未注明"
     ],
     "locations": [
-      "Power usage effectiveness，2025 年 AWS 全球平均 PUE"
+      "Power usage effectiveness，2025 年 AWS 全球平均 PUE",
+      "Power usage effectiveness及区域表"
     ],
     "uses": [
       "芯片与集群功耗折算",
       "2026 年 · 新增 Trainium 混合批次 · 中档采用 723684 颗。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
       "2026 年 · 新增 Trainium 混合批次 · 中档采用 789.474 IT MW。项目将 CTSC 的 900.0 MW 估计按整站功率处理，除以 AWS 2025 年平均 PUE 1.14，得 789.5 IT MW。Trainium2 按 394.7 IT MW ÷ 1.000 kW/颗，约 394,737 颗。Trainium3 按 394.7 IT MW ÷ 1.200 kW/颗，约 328,947 颗。实际交付、客户归属和与基础百万颗的重叠待核。",
       "GitHub Pages 展示页",
-      "芯片与集群功耗折算.xlsx · 信源表 PUE"
+      "芯片与集群功耗折算.xlsx · 信源表 PUE",
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
     ],
     "data": [
-      "AWS 全球平均 PUE 1.14，仅用于整站功率的敏感性试算。"
+      "AWS 全球平均 PUE 1.14，仅用于整站功率的敏感性试算。",
+      "AWS全球和北美2025平均PUE均1.14；供2026—2027历史代理，不是站点或2027实测。"
     ],
     "states": [
       "已引用",
@@ -6070,18 +6087,28 @@
   "https://www.fool.com/earnings/call-transcripts/2026/11/02/cipher-digital-cifr-q3-2026-earnings-call-transcript": {
     "id": "SRC-e6182df06b39",
     "title": "原标题待核 · cipher-digital-cifr-q3-2026-earnings-call-transcript",
-    "publisher": "",
+    "publisher": "Cipher管理层 / The Motley Fool实录",
     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/02/cipher-digital-cifr-q3-2026-earnings-call-transcript/",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "2026-11-02"
+    ],
+    "locations": [
+      "管理层I found out this morning所在段"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
     ],
-    "data": [],
+    "data": [
+      "首51 MW明确称critical IT并提及ready-for-service通知，机型和最终客户验收仍另核。"
+    ],
     "states": [
-      "历史引用待核"
+      "历史引用待核",
+      "已引用"
     ],
-    "aliases": [],
+    "aliases": [
+      "CIFR51IT"
+    ],
     "urls": [
       "https://www.fool.com/earnings/call-transcripts/2026/11/02/cipher-digital-cifr-q3-2026-earnings-call-transcript/"
     ],
@@ -6989,18 +7016,28 @@
   "https://www.hut8.com/data-centers/river-bend": {
     "id": "SRC-c12bb4439642",
     "title": "原标题待核 · river-bend",
-    "publisher": "",
+    "publisher": "Hut 8",
     "url": "https://www.hut8.com/data-centers/river-bend",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "页面发布日期未注明"
+    ],
+    "locations": [
+      "Project Overview"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
     ],
-    "data": [],
+    "data": [
+      "245 MW IT Capacity Commercialized，330 MW Utility Capacity。容量比不可直接当作实测PUE。"
+    ],
     "states": [
-      "历史引用待核"
+      "历史引用待核",
+      "已引用"
     ],
-    "aliases": [],
+    "aliases": [
+      "PUE-RIVER"
+    ],
     "urls": [
       "https://www.hut8.com/data-centers/river-bend"
     ],
@@ -7157,18 +7194,28 @@
   "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001104659-26-080583/tm2619468d1_ex99-1.htm": {
     "id": "SRC-34cb4a5c890e",
     "title": "原标题待核 · tm2619468d1_ex99-1.htm",
-    "publisher": "",
+    "publisher": "TeraWulf",
     "url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001104659-26-080583/tm2619468d1_ex99-1.htm",
-    "dates": [],
-    "locations": [],
+    "dates": [
+      "2026-07-06"
+    ],
+    "locations": [
+      "Abernathy Joint Venture介绍段"
+    ],
     "uses": [
-      "历史测算引用"
+      "历史测算引用",
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
     ],
-    "data": [],
+    "data": [
+      "Abernathy完整园区168 MW critical IT；权益与客户份额另核。"
+    ],
     "states": [
-      "历史引用待核"
+      "历史引用待核",
+      "已引用"
     ],
-    "aliases": [],
+    "aliases": [
+      "TWF-AB-IT"
+    ],
     "urls": [
       "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001104659-26-080583/tm2619468d1_ex99-1.htm"
     ],
@@ -7869,5 +7916,210 @@
     "support": [],
     "gaps": [],
     "registered": "2026-12-06"
+  },
+  "https://datacenters.google/efficiency": {
+    "id": "PUE-GOOGLE",
+    "title": "Power usage effectiveness — Google Data Centers",
+    "publisher": "Google",
+    "url": "https://datacenters.google/efficiency/",
+    "dates": [
+      "2025统计年度；页面发布日期未注明"
+    ],
+    "locations": [
+      "2025 fleet-wide average PUE"
+    ],
+    "uses": [
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
+    ],
+    "data": [
+      "Google自营全球平均PUE1.09；不得自动套用到Fluidstack等第三方托管。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PUE-GOOGLE"
+    ],
+    "urls": [
+      "https://datacenters.google/efficiency/"
+    ],
+    "quotes": [],
+    "archive": {
+      "kind": "出处与短摘"
+    },
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-14"
+  },
+  "https://datacenters.microsoft.com/sustainability/efficiency": {
+    "id": "PUE-MS",
+    "title": "Measuring energy and water efficiency for Microsoft datacenters",
+    "publisher": "Microsoft",
+    "url": "https://datacenters.microsoft.com/sustainability/efficiency/",
+    "dates": [
+      "FY25统计期间2024-07-01至2025-06-30；页面日期未注明"
+    ],
+    "locations": [
+      "FY24/FY25 PUE表和范围脚注"
+    ],
+    "uses": [
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
+    ],
+    "data": [
+      "FY25全球1.17、美洲1.16，仅微软完全拥有和控制且运行满12个月的机群。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PUE-MS"
+    ],
+    "urls": [
+      "https://datacenters.microsoft.com/sustainability/efficiency/"
+    ],
+    "quotes": [],
+    "archive": {
+      "kind": "出处与短摘"
+    },
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-14"
+  },
+  "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001083301-26-000026/terawulfq42025investorpr.htm": {
+    "id": "PUE-TERAWULF",
+    "title": "TeraWulf Q4 2025 Investor Presentation",
+    "publisher": "TeraWulf",
+    "url": "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001083301-26-000026/terawulfq42025investorpr.htm",
+    "dates": [
+      "2026-02-26"
+    ],
+    "locations": [
+      "Critical IT Capacity: The Metric That Matters，幻灯片6"
+    ],
+    "uses": [
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
+    ],
+    "data": [
+      "列平台PUE1.25，属托管类参考，不能直接作为所有Fluidstack园区实测。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PUE-TERAWULF"
+    ],
+    "urls": [
+      "https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001083301-26-000026/terawulfq42025investorpr.htm"
+    ],
+    "quotes": [],
+    "archive": {
+      "kind": "出处与短摘"
+    },
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-14"
+  },
+  "https://www.se.com/za/en/about-us/newsroom/news/press-releases/Schneider-Electric-and-AMD-Release-First-Helios-Platform-Reference-Design-to-Accelerate-AI-Factory-Deployment-6a636b7a454179ff340127d5": {
+    "id": "PUE-HELIOS",
+    "title": "Schneider Electric and AMD Release First Helios Platform Reference Design to Accelerate AI Factory Deployment",
+    "publisher": "Schneider Electric / AMD",
+    "url": "https://www.se.com/za/en/about-us/newsroom/news/press-releases/Schneider-Electric-and-AMD-Release-First-Helios-Platform-Reference-Design-to-Accelerate-AI-Factory-Deployment-6a636b7a454179ff340127d5/",
+    "dates": [
+      "2026-07-24（南非页面）"
+    ],
+    "locations": [
+      "参考设计能力列表，PUE条目"
+    ],
+    "uses": [
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
+    ],
+    "data": [
+      "Helios参考设计满载PUE最低约1.12，为工程条件，不能当成客户站点全年实测或中档默认。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "PUE-HELIOS"
+    ],
+    "urls": [
+      "https://www.se.com/za/en/about-us/newsroom/news/press-releases/Schneider-Electric-and-AMD-Release-First-Helios-Platform-Reference-Design-to-Accelerate-AI-Factory-Deployment-6a636b7a454179ff340127d5/"
+    ],
+    "quotes": [],
+    "archive": {
+      "kind": "出处与短摘"
+    },
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-14"
+  },
+  "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-keeps-cipher-overweight-175950691.html": {
+    "id": "CIFR207IT",
+    "title": "Wells Fargo keeps Cipher at Overweight, says zero-coupon convert is not zero cost",
+    "publisher": "Yahoo Finance转述Wells Fargo",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-keeps-cipher-overweight-175950691.html",
+    "dates": [
+      "2026-10-15"
+    ],
+    "locations": [
+      "Barber Lake costs"
+    ],
+    "uses": [
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
+    ],
+    "data": [
+      "报道把207 MW称为critical IT site，保留为待补最新一手原件证据的可靠分析，防止混用Odessa207 MW。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "CIFR207IT"
+    ],
+    "urls": [
+      "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-keeps-cipher-overweight-175950691.html"
+    ],
+    "quotes": [],
+    "archive": {
+      "kind": "出处与短摘"
+    },
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-14"
+  },
+  "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md": {
+    "id": "AUDIT-PUE2627",
+    "title": "2026—2027年全部条目功率边界与PUE核查",
+    "publisher": "本项目",
+    "url": "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md",
+    "dates": [
+      "2026-12-14"
+    ],
+    "locations": [
+      "全文及同目录逐行CSV"
+    ],
+    "uses": [
+      "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
+    ],
+    "data": [
+      "全量覆盖31条年度芯片及容量记录。只建议，不改模型，标明PUE代理的适用范围。"
+    ],
+    "states": [
+      "已引用"
+    ],
+    "aliases": [
+      "AUDIT-PUE2627"
+    ],
+    "urls": [
+      "https://github.com/tomlose549-droid/AnthropicAIDC/blob/main/研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
+    ],
+    "quotes": [],
+    "archive": {
+      "kind": "项目原件",
+      "path": "研究底稿/信源与采用依据/2026-2027功率边界与PUE核查.md"
+    },
+    "support": [],
+    "gaps": [],
+    "registered": "2026-12-14"
   }
 }
