@@ -18,19 +18,21 @@
 
   // U2: compare only the approved 2026/2027 chip batches, without changing content.
   const comparisonPairs = new Map([
-    ["2026 TPU 扩容批次", {ink: "#233f7b", number: 1}],
-    ["Trainium2 基础批次", {ink: "#146a59", number: 2}],
-    ["Colossus 1+2 早期合约", {ink: "#865025", number: 3}],
-    ["新增 Trainium 混合批次", {ink: "#67328f", number: 1}],
-    ["Azure GPU 批次", {ink: "#963c58", number: 2}]
+    ["2026 TPU 扩容批次", {ink: "#233f7b"}],
+    ["Trainium2 基础批次", {ink: "#146a59"}],
+    ["Colossus 1+2 早期合约", {ink: "#865025"}],
+    ["新增 Trainium 混合批次", {ink: "#67328f"}],
+    ["Azure GPU 批次", {ink: "#963c58"}]
   ]);
   function refreshComparisons() {
     const panels = [...document.querySelectorAll(".source-panel")];
     for (const target of panels) {
+      for (const agreement of target.querySelectorAll(".popup-retained-entry > .popup-contract")) {
+        agreement.hidden = true;
+      }
       for (const entry of target.querySelectorAll("[data-compare-batch]")) {
         delete entry.dataset.matchKind;
         entry.style.removeProperty("--match-ink");
-        entry.querySelector(".popup-match-badge")?.remove();
       }
     }
     const visible = panels.filter(target => !target.hidden);
@@ -47,9 +49,9 @@
       const exact = peers.some(other => other.entry.dataset.compareValue === entry.dataset.compareValue);
       entry.dataset.matchKind = exact ? "exact" : "partial";
       entry.style.setProperty("--match-ink", pair.ink);
-      const badge = node("span", (exact ? "同量 " : "规模不同 ") + pair.number);
-      badge.className = "popup-match-badge";
-      entry.querySelector(".popup-lines").append(badge);
+      const agreement = entry.parentElement.classList.contains("popup-retained-entry")
+        ? entry.parentElement.querySelector(":scope > .popup-contract") : null;
+      if (agreement) agreement.hidden = false;
     }
   }
 
@@ -176,6 +178,7 @@
         entry.className = "popup-retained-entry";
         const agreement = node("details");
         agreement.className = "popup-contract";
+        agreement.hidden = true;
         agreement.append(node("summary", row.longTermAgreement.summary));
         const content = node("div");
         content.className = "popup-contract-content";

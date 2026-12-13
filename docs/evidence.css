@@ -38,19 +38,12 @@
 /* U2: fixed blue/purple S4 bands, independent text colors for matching pairs. */
 .popup-entry[data-match-kind="exact"] {--match-base:#315f99}
 .popup-entry[data-match-kind="partial"] {--match-base:#7b5599}
-.popup-entry[data-match-kind] > summary .popup-lines {position:relative;padding-top:1.1rem}
 .popup-entry[data-match-kind] > summary .popup-name {
   align-self:flex-start;display:inline-block;max-width:100%;box-sizing:border-box;
   padding:2px 7px;border:1px solid color-mix(in srgb,var(--match-base) 15%,white);
   border-radius:10px;color:var(--match-ink);
   background:linear-gradient(180deg,color-mix(in srgb,var(--match-base) 5%,white),color-mix(in srgb,var(--match-base) 13%,white));
   box-shadow:inset 0 1px 0 #ffffffeb,0 2px 5px color-mix(in srgb,var(--match-base) 13%,transparent)
-}
-.popup-match-badge {
-  position:absolute;top:0;right:0;font-size:.7rem;line-height:1.4;font-weight:600;
-  padding:0 6px;border-radius:7px;color:var(--match-ink);
-  border:1px solid color-mix(in srgb,var(--match-base) 18%,white);
-  background:color-mix(in srgb,var(--match-base) 5%,white)
 }
 .popup-source a {font-weight:500;overflow-wrap:anywhere}
 .close-panel {font:inherit; color:#225853; background:transparent; border:1px solid #b9cccc; border-radius:5px; padding:3px 8px; cursor:pointer; flex:none}
@@ -70,6 +63,7 @@
 .source-panel.is-dragging h3 {cursor:grabbing}
 
 /* B2: independently expandable long-term evidence, scoped to configured 2027 entries. */
+.panel-body .popup-contract[hidden] {display:none}
 .panel-body .popup-retained-entry {margin:0;padding:9px 0;border:0;border-bottom:1px solid #d8e4e0;border-radius:0;background:transparent;box-shadow:none}
 .panel-body .popup-retained-entry > .popup-entry {padding:0;border:0}
 .panel-body .popup-contract {margin:8px 0 2px 1.2rem;padding:0;border:1px solid #e2b478;border-radius:7px;background:#fffdf9;overflow:hidden}
