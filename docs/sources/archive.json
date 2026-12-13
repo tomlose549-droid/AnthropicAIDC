@@ -1032,6 +1032,69 @@
       "title": "Amazon’s Trainium Takes a Strike at the Training King",
       "publisher": "SemiAnalysis · Kimbo Chen、Dylan Patel",
       "dates": "2026-10-23"
+    },
+    {
+      "id_": "AWS01",
+      "url": "https://www.anthropic.com/news/anthropic-amazon-compute",
+      "location": "首段，nearly 1GW total of Trainium2 and Trainium3 capacity",
+      "datum": "官方披露两代年底前近 1 GW 算力容量，未标明 IT、芯片或整站电力边界。",
+      "use": "2026 年紫色芯片三项目功率边界核查（2026-12-13）",
+      "state": "已引用",
+      "quote": ""
+    },
+    {
+      "id_": "PWR-CTSC",
+      "url": "https://techstatecraft.org/compute/#:~:text=We%20estimate%20900%20MW%20total",
+      "location": "附录 D Amazon Trainium 条目，第 95–96 页；另对照附录 A Estimate for remaining regions",
+      "datum": "900 MW 是报告估计，附录 D 原句未明示整站口径。附录 A 的区域分配方法采用 IT MW，并在输入为 facility power 时除以 PUE，但不能将附录 A 的方法直接当作附录 D 的口径声明。项目目前按整站处理是既有情景假设。",
+      "use": "2026 年紫色芯片三项目功率边界核查（2026-12-13）",
+      "state": "已引用",
+      "quote": ""
+    },
+    {
+      "id_": "AVGOQ3",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/09/09/broadcom-avgo-q3-2026-earnings-call-transcript/",
+      "location": "Hock Tan发言中 Moving on to Anthropic 段",
+      "datum": "披露 2026 年部署 1 GW Ironwood。该段未界定 IT power、facility power 或单芯片功率。",
+      "use": "2026 年紫色芯片三项目功率边界核查（2026-12-13）",
+      "state": "已引用",
+      "quote": ""
+    },
+    {
+      "id_": "EPOCHIT",
+      "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
+      "location": "Google TPU 小节及脚注18",
+      "datum": "脚注明确把 1 GW 按数据中心 IT 功率理解，使用 assuming，属于研究假设。可支持项目采用 IT 口径，不能写成厂商确认。",
+      "use": "2026 年紫色芯片三项目功率边界核查（2026-12-13）",
+      "state": "已引用",
+      "quote": "assuming that the “1 GW” measures data center IT power rather than chip power or facility power."
+    },
+    {
+      "id_": "H05",
+      "url": "https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships",
+      "location": "正文前两段，up to one gigawatt of compute capacity",
+      "datum": "最高 1 GW 为合作框架，公告未明确 IT/整站边界，未披露 2026 年投产 200 MW。200 IT MW 来自 Gemini 原表第3工作表第18行的分期推测。",
+      "use": "2026 年紫色芯片三项目功率边界核查（2026-12-13）",
+      "state": "已引用",
+      "quote": ""
+    },
+    {
+      "id_": "AZGB300",
+      "url": "https://blogs.nvidia.com/blog/anthropic-nvidia-gb300-blackwell-ultra-microsoft-azure/",
+      "location": "正文上线说明",
+      "datum": "支持 Azure 上运行 GB300 型号，不支持 200 MW 功率或该批数量。",
+      "use": "2026 年紫色芯片三项目功率边界核查（2026-12-13）",
+      "state": "已引用",
+      "quote": ""
+    },
+    {
+      "id_": "CTSC-AZURE",
+      "url": "https://techstatecraft.org/wp-content/uploads/2026/12/A-US-China-Net-Assessment-in-AI-Compute_Pilz-and-Khan_December-2026_2026-12-04_1348-ET.pdf#page=96",
+      "location": "附录D，PDF第96页 Microsoft and smaller clouds",
+      "datum": "报告从合同金额和租价估算微软约 6.0 万 B300e，未给出 200 IT MW，不能用 B300e 直接当作 GB300 实物颗数。",
+      "use": "2026 年紫色芯片三项目功率边界核查（2026-12-13）",
+      "state": "已引用",
+      "quote": ""
     }
   ],
   "copies": {

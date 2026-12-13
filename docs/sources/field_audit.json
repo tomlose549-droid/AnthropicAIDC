@@ -216,6 +216,21 @@
         "H01",
         "H04"
       ]
+    },
+    {
+      "name": "2026 年紫色芯片三项目功率边界复核",
+      "finding": "2026-12-13 核查。实际计算分子分别为 AWS 789.5 IT MW（900.0 MW按整站假设除以PUE 1.14）、Google 1,000.0 IT MW（采用Epoch脚注18的IT功率假设）、Azure 200.0 IT MW（Gemini原表分期假设）。三项均除以对应集群每颗分摊IT功耗，现行模型数值不改。",
+      "gap": "AWS没有原始资料确认900 MW为整站功率。Google官方1 GW也未定义电力边界，Epoch只是研究假设。Azure官方未披露200 MW，Gemini工作表自述推测。不能将这三项表述为官方已确认的年末IT容量。",
+      "trigger": "取得同批次可归属Anthropic的IT MW、整站MW及PUE边界与交付日期。若AWS 900 MW改按IT，保持其余参数则为82.5万颗而非72.4万颗，此处仅作口径敏感性对照，未获准修改模型。",
+      "sources": [
+        "AWS01",
+        "PWR-CTSC",
+        "AVGOQ3",
+        "EPOCHIT",
+        "H05",
+        "AZGB300",
+        "CTSC-AZURE"
+      ]
     }
   ]
 }

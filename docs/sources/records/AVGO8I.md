@@ -16,12 +16,14 @@
 ## 关键数据与口径
 
 - 2026 年部署约 1 GW Ironwood 的厂商口径，客户可用量待核。
+- 披露 2026 年部署 1 GW Ironwood。该段未界定 IT power、facility power 或单芯片功率。
 
 ## 待补证据
 
 - Google Ironwood 百万颗框架 · 缺 Anthropic 年末验收颗数、客户 IT MW 和园区分配。季度供应链出货估算仍需与可用日期核对。
 - Google TPU 8i 新框架 · 缺逐年客户验收 IT MW、场址和系统功率。首个 5 GW 之外的路线图也缺逐批确认。
 - 其他项目已确认的 IT 功率建模口径 · Google、Azure、Helios 和 Colossus 1 的 IT 边界为研究采用口径。公开资料中的项目功率边界、逐年客户验收 MW 及站点分配仍待核实。
+- 2026 年紫色芯片三项目功率边界复核 · AWS没有原始资料确认900 MW为整站功率。Google官方1 GW也未定义电力边界，Epoch只是研究假设。Azure官方未披露200 MW，Gemini工作表自述推测。不能将这三项表述为官方已确认的年末IT容量。
 
 ## 原文与底稿定位
 
@@ -29,6 +31,7 @@
 - Broadcom · Q3 FY2026 Earnings Call（管理层发言实录）
 - Hock Tan发言中“Moving on to Anthropic”所在段落；2026-09-09为实录页面发布日期，会议日期页面另列为2026-09-02
 - 管理层 AWS 之外的 Anthropic TPU 路线说明，Ironwood 部署与后续 TPU 8i
+- Hock Tan发言中 Moving on to Anthropic 段
 
 ## 引用位置
 
@@ -51,6 +54,7 @@
 - GitHub Pages 展示页
 - 历史测算引用
 - 芯片与集群功耗折算.xlsx · 信源表 IRONDEP
+- 2026 年紫色芯片三项目功率边界核查（2026-12-13）
 
 ## 其他入口
 
