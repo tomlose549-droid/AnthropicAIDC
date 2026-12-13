@@ -16,7 +16,23 @@
   let panelSequence = 0;
   let topLayer = 20;
 
-  // U2: compare only the approved 2026/2027 chip batches, without changing content.
+  // Share an agreement only across the same batch and exact adopted quantity.
+  const chipHistory = new Map();
+  for (const [key, rows] of Object.entries(groups)) {
+    const [metric, year] = key.split("/");
+    if (metric !== "芯片") continue;
+    for (const row of rows) {
+      const identity = JSON.stringify([row.name, row.value]);
+      const history = chipHistory.get(identity) ?? {firstYear: Number(year), agreementYear: Infinity};
+      history.firstYear = Math.min(history.firstYear, Number(year));
+      if (row.longTermAgreement && Number(year) < history.agreementYear) {
+        history.agreement = row.longTermAgreement;
+        history.agreementYear = Number(year);
+      }
+      chipHistory.set(identity, history);
+    }
+  }
+  // U2 retains the chosen pair colors and supports later-year comparisons.
   const comparisonPairs = new Map([
     ["2026 TPU 扩容批次", {ink: "#233f7b"}],
     ["Trainium2 基础批次", {ink: "#146a59"}],
@@ -37,18 +53,20 @@
     }
     const visible = panels.filter(target => !target.hidden);
     if (visible.length < 2) return;
-    const entries = visible.flatMap(target => /^芯片\/202[67]\//.test(target.dataset.compareGroup ?? "")
+    const entries = visible.flatMap(target => target.dataset.compareGroup?.startsWith("芯片/") &&
+      Number(target.dataset.compareGroup.split("/")[1]) >= 2026
       ? [...target.querySelectorAll("[data-compare-batch]")].map(entry => ({entry, target})) : []);
     for (const {entry, target} of entries) {
       const pair = comparisonPairs.get(entry.dataset.compareBatch);
-      if (!pair) continue;
       const peers = entries.filter(other => other.target !== target &&
         other.target.dataset.compareGroup.split("/")[1] !== target.dataset.compareGroup.split("/")[1] &&
         other.entry.dataset.compareBatch === entry.dataset.compareBatch);
       if (!peers.length) continue;
       const exact = peers.some(other => other.entry.dataset.compareValue === entry.dataset.compareValue);
+      const fallbackColors = exact ? ["#233f7b", "#146a59", "#865025"] : ["#67328f", "#963c58"];
+      const colorIndex = [...entry.dataset.compareBatch].reduce((hash, char) => (hash * 31 + char.codePointAt(0)) >>> 0, 0);
       entry.dataset.matchKind = exact ? "exact" : "partial";
-      entry.style.setProperty("--match-ink", pair.ink);
+      entry.style.setProperty("--match-ink", pair?.ink ?? fallbackColors[colorIndex % fallbackColors.length]);
       const agreement = entry.parentElement.classList.contains("popup-retained-entry")
         ? entry.parentElement.querySelector(":scope > .popup-contract") : null;
       if (agreement) agreement.hidden = false;
@@ -173,19 +191,26 @@
       } else {
         detail.append(node("p", "研究采用 · " + row.reason));
       }
-      if (row.longTermAgreement) {
+      const history = chipHistory.get(JSON.stringify([row.name, row.value]));
+      const agreementData = metric === "芯片" && Number(year) >= 2026 ? history?.agreement : row.longTermAgreement;
+      if (agreementData) {
         const entry = node("div");
         entry.className = "popup-retained-entry";
         const agreement = node("details");
         agreement.className = "popup-contract";
         agreement.hidden = true;
-        agreement.append(node("summary", row.longTermAgreement.summary));
+        agreement.append(node("summary", agreementData.summary));
         const content = node("div");
         content.className = "popup-contract-content";
-        content.append(sourceArticle(row.longTermAgreement.sourceId, row.name, undefined, row.longTermAgreement.source));
-        const judgment = node("p", (row.longTermAgreement.judgmentLabel ?? "留用判断：") + row.longTermAgreement.judgment);
-        judgment.className = "popup-contract-judgment";
-        content.append(judgment);
+        content.append(sourceArticle(agreementData.sourceId, row.name, undefined, agreementData.source));
+        if (agreementData.judgment && (!history || Number(year) > history.firstYear)) {
+          const wording = agreementData.judgment
+            .replace(/假设\d{4}年继续留用/g, "假设" + year + "年继续留用")
+            .replace(/\d{4}年采用数据/g, (history?.firstYear ?? year) + "年采用数据");
+          const judgment = node("p", (agreementData.judgmentLabel ?? "留用判断：") + wording);
+          judgment.className = "popup-contract-judgment";
+          content.append(judgment);
+        }
         agreement.append(content);
         entry.append(detail, agreement);
         body.append(entry);
