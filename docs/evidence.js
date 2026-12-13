@@ -132,7 +132,7 @@
         detail.append(node("p", "研究采用 · " + row.reason));
       }
       if (row.longTermAgreement) {
-        const entry = node("section");
+        const entry = node("div");
         entry.className = "popup-retained-entry";
         const agreement = node("details");
         agreement.className = "popup-contract";
