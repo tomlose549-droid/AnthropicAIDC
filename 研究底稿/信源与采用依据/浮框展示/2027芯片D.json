@@ -8,7 +8,7 @@
         "AWSDEC"
       ],
       "panelHeading": {
-        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "title": "2027 年 · 在用算力芯片 · {quantity}",
         "subtitle": "推测数据"
       },
       "presentation": {
@@ -75,7 +75,7 @@
         "AWS01"
       ],
       "panelHeading": {
-        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "title": "2027 年 · 新增算力芯片 · {quantity}",
         "subtitle": "预测数据"
       },
       "presentation": {
@@ -108,7 +108,7 @@
         "EPOCHIT"
       ],
       "panelHeading": {
-        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "title": "2027 年 · 在用算力芯片 · {quantity}",
         "subtitle": "推测数据"
       },
       "presentation": {
@@ -150,7 +150,7 @@
         "G03"
       ],
       "panelHeading": {
-        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "title": "2027 年 · 新增算力芯片 · {quantity}",
         "subtitle": "预测数据"
       },
       "presentation": {
@@ -212,7 +212,7 @@
         "FOUNDRY"
       ],
       "panelHeading": {
-        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "title": "2027 年 · 新增算力芯片 · {quantity}",
         "subtitle": "预测数据"
       },
       "presentation": {
@@ -229,7 +229,7 @@
         "JPM"
       ],
       "panelHeading": {
-        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "title": "2027 年 · 在用算力芯片 · {quantity}",
         "subtitle": "推测数据"
       },
       "presentation": {
@@ -302,7 +302,7 @@
         "H02"
       ],
       "panelHeading": {
-        "title": "2027 年 · 年末算力芯片 · {quantity}",
+        "title": "2027 年 · 新增算力芯片 · {quantity}",
         "subtitle": "预测数据"
       },
       "presentation": {

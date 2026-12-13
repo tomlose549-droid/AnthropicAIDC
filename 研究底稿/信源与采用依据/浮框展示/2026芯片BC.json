@@ -8,7 +8,7 @@
         "AWSDEC"
       ],
       "panelHeading": {
-        "title": "2026 年 · 投产算力芯片 · {quantity}",
+        "title": "2026 年 · 在用算力芯片 · {quantity}",
         "subtitle": "确定数据"
       },
       "presentation": {
@@ -57,7 +57,7 @@
         "JPM"
       ],
       "panelHeading": {
-        "title": "2026 年 · 投产算力芯片 · {quantity}",
+        "title": "2026 年 · 在用算力芯片 · {quantity}",
         "subtitle": "确定数据"
       },
       "presentation": {

@@ -23,7 +23,7 @@
           "site": ""
         },
         "panelHeading": {
-          "title": "2025 年 · 投产算力芯片 · {quantity}",
+          "title": "2025 年 · 在用算力芯片 · {quantity}",
           "subtitle": "确定数据"
         },
         "sourceOverrides": {
@@ -122,6 +122,11 @@
       "date": "2026-12-11",
       "base_commit": "55a691d14ccc1ada9595ef85dfa749f2b7eeace3",
       "scope": "用户明确要求仅将2025年芯片浮框标题“AWS 投产50.0 万颗 · Trainium2”改为“AWS 在用50.0 万颗 · Trainium2”；已确认的其他文字及数量保持不变。"
+    },
+    {
+      "date": "2026-12-13",
+      "base_commit": "98e159989517c572404162aeb975cf21d092647f",
+      "scope": "用户明确要求2025年绿色浮框主标题“投产算力芯片”改为“在用算力芯片”；仅更新该标题，其他锁定内容不变。"
     }
   ]
 }
