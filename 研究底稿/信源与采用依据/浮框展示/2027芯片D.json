@@ -76,7 +76,7 @@
       ],
       "panelHeading": {
         "title": "2027 年 · 年末算力芯片 · {quantity}",
-        "subtitle": "推测数据"
+        "subtitle": "预测数据"
       },
       "presentation": {
         "caption": "AWS 扩容至{quantity} · Trainium2／3",
@@ -151,7 +151,7 @@
       ],
       "panelHeading": {
         "title": "2027 年 · 年末算力芯片 · {quantity}",
-        "subtitle": "推测数据"
+        "subtitle": "预测数据"
       },
       "presentation": {
         "caption": "Google 新增{quantity} · TPU 8i",
@@ -213,7 +213,7 @@
       ],
       "panelHeading": {
         "title": "2027 年 · 年末算力芯片 · {quantity}",
-        "subtitle": "推测数据"
+        "subtitle": "预测数据"
       },
       "presentation": {
         "caption": "Azure 扩容至{quantity} · GB300",
@@ -303,7 +303,7 @@
       ],
       "panelHeading": {
         "title": "2027 年 · 年末算力芯片 · {quantity}",
-        "subtitle": "推测数据"
+        "subtitle": "预测数据"
       },
       "presentation": {
         "caption": "AMD 新增{quantity} · MI455X",

@@ -31,7 +31,7 @@ def chip_2027_analysis(row, parameters, stock_rows, t2_share):
                  if t2_share == 1 - t2_share else
                  f"Trainium2 {report_number(t2_share * 100)}%、Trainium3 {report_number((1-t2_share) * 100)}%功率分配")
         return {
-            "summary": f"总功率{report_number(mw)} IT MW，按{split}，"
+            "summary": f"2027年按项目分期假设采用{report_number(mw)} MW，按{split}，"
                        f"折算Trainium2约{stock_number('芯片', t2_count)}万颗，"
                        f"折算Trainium3约{stock_number('芯片', t3_count)}万颗，合计{wan}万颗。",
             "formula": f"按项目2027年分期假设，采用{report_number(mw)} IT MW。"
