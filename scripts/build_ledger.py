@@ -7,7 +7,7 @@ from openpyxl import load_workbook
 
 from cluster_parameters import WORKBOOK_NAME, chip_count, it_kw, it_mw, load_aws_sensitivity, load_parameters, source_id, trainium_mix
 from h200_report import IRONWOOD_LIMIT, MID_IRONWOOD_MW, tpu_framework_mw
-from pue_parameters import PROFILES, budget, conversion, boundary_text, export_tables, source_id as pue_source_id
+from pue_parameters import PROFILES, budget, conversion, boundary_text, export_tables, rounding_note, source_id as pue_source_id
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "研究底稿" / "01_历史测算"
@@ -110,6 +110,8 @@ for y in years:
         + f"Trainium3 按 {t3_mw:,.1f} IT MW ÷ {t3_kw:.3f} kW/颗，约 {chip_count(t3_mw, t3_kw):,} 颗。"
         + "实际交付、客户归属和与基础百万颗的重叠待核。"
     )
+    if y in (2026, 2027):
+        aws_note += rounding_note(aws_count, chip_count(t2_mw, t2_kw), chip_count(t3_mw, t3_kw))
     both("AWS", "新增 Trainium 混合批次", aws_count, aws_mw, "D", "D", aws_refs, aws_note)
     ironwood_kw = it_kw(parameters, "I7")
     ironwood_mw = budget("2026 TPU 扩容批次", y, MID_IRONWOOD_MW)

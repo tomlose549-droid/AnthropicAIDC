@@ -34,6 +34,13 @@ def source_id(batch, year):
     return item['profile']['source_id'] if item else None
 
 
+def rounding_note(total, *parts):
+    difference = abs(int(total) - sum(int(part) for part in parts))
+    if not difference:
+        return ''
+    return (f'合计由未取整的分代数量相加后四舍五入，分代整数分别四舍五入，存在{difference}颗尾差。')
+
+
 def boundary_text(batch, year):
     from stock_report import report_number
     item = conversion(batch, year)
@@ -53,6 +60,7 @@ def render_table(table, link, registry_url, index_url):
     return (f'<p>PUE参数更新于{DATA["updated"]}。2026、2027年功率边界未明确的批次先按园区整站情景计入，再除以本表PUE换算IT功率。'
             '明确IT功率、直接披露颗数及由颗数反算的IT容量不重复扣除。PUE是参数，保留两位小数。</p>'
             + table(['厂商／园区类型', '采用PUE', '统计期／版本', '依据类型', '来源', '适用范围与限制'], rows)
+            + '<p>规模显示保留小数点后1位，合计按底稿完整精度计算。分项显示值相加可能与显示合计存在舍入差异。</p>'
             + '<p>' + link('下载PUE参数登记表（JSON）', registry_url)
             + ' · ' + link('下载PUE参数表（CSV）', registry_url.rsplit("/", 1)[0] + "/" + quote("PUE参数.csv"))
             + ' · ' + link('2026—2027年整站转IT及芯片重算明细（CSV）', registry_url.rsplit("/", 1)[0] + "/" + quote("PUE重算明细_2026-2027.csv"))
@@ -81,6 +89,7 @@ def power_analysis(row, parameters, t2_share=Decimal('0.5')):
         summary = prefix + f"按Trainium2/Trainium3各{fmt(t2_share * 100, 0)}%功率分配，折算Trainium2约{stock_number('芯片', na)}万颗、Trainium3约{stock_number('芯片', nb)}万颗，合计{wan}万颗。"
         formula += (f"Trainium2按 {fmt(a)} IT MW ÷ {fmt(ka, 3)} kW/颗，约 {na:,} 颗。"
                     f"Trainium3按 {fmt(b)} IT MW ÷ {fmt(kb, 3)} kW/颗，约 {nb:,} 颗。与基础百万颗的重叠及实际交付待核。")
+        formula += rounding_note(count, na, nb)
     else:
         model, label, places = {
             '2026 TPU 扩容批次': ('I7', 'TPU7x（Ironwood）', 3),

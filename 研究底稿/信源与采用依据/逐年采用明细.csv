@@ -15,8 +15,8 @@
 2026,容量,IT MW,SpaceX,Colossus 1 客户份额,340,C,H04 H02 H28,继续采用项目确认的一号园区 340 IT MW 估算。官方披露超过 300 MW，公告的功率边界和二号园区客户份额待核。
 2027,芯片,颗,AWS,Trainium2 基础批次,1000000,D,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
 2027,容量,IT MW,AWS,Trainium2 基础批次,1000.000,D,AWS01 AWSDEC PWR-EPOCH2 PWR-SEMI2,2026年客户使用超过 100 万颗，取披露阈值，后续年假定留用。按每颗分摊 1.000 kW 集群 IT 负载估算，覆盖 Rainier。
-2027,芯片,颗,AWS,新增 Trainium 混合批次,1286550,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W PWR-PUE,"按园区整站情景采用1,600.0 MW，除以AWS PUE 1.14，得1,403.5 IT MW。PUE依据为Amazon的2025年全球及北美机群平均，非本批次园区实测。Trainium2 按 701.8 IT MW ÷ 1.000 kW/颗，约 701,754 颗。Trainium3 按 701.8 IT MW ÷ 1.200 kW/颗，约 584,795 颗。实际交付、客户归属和与基础百万颗的重叠待核。"
-2027,容量,IT MW,AWS,新增 Trainium 混合批次,1403.509,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W PWR-PUE,"按园区整站情景采用1,600.0 MW，除以AWS PUE 1.14，得1,403.5 IT MW。PUE依据为Amazon的2025年全球及北美机群平均，非本批次园区实测。Trainium2 按 701.8 IT MW ÷ 1.000 kW/颗，约 701,754 颗。Trainium3 按 701.8 IT MW ÷ 1.200 kW/颗，约 584,795 颗。实际交付、客户归属和与基础百万颗的重叠待核。"
+2027,芯片,颗,AWS,新增 Trainium 混合批次,1286550,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W PWR-PUE,"按园区整站情景采用1,600.0 MW，除以AWS PUE 1.14，得1,403.5 IT MW。PUE依据为Amazon的2025年全球及北美机群平均，非本批次园区实测。Trainium2 按 701.8 IT MW ÷ 1.000 kW/颗，约 701,754 颗。Trainium3 按 701.8 IT MW ÷ 1.200 kW/颗，约 584,795 颗。实际交付、客户归属和与基础百万颗的重叠待核。合计由未取整的分代数量相加后四舍五入，分代整数分别四舍五入，存在1颗尾差。"
+2027,容量,IT MW,AWS,新增 Trainium 混合批次,1403.509,D,AWS01 PWR-CTSC PWR-EPOCH2 PWR-SEMI3 PWR-T3W PWR-PUE,"按园区整站情景采用1,600.0 MW，除以AWS PUE 1.14，得1,403.5 IT MW。PUE依据为Amazon的2025年全球及北美机群平均，非本批次园区实测。Trainium2 按 701.8 IT MW ÷ 1.000 kW/颗，约 701,754 颗。Trainium3 按 701.8 IT MW ÷ 1.200 kW/颗，约 584,795 颗。实际交付、客户归属和与基础百万颗的重叠待核。合计由未取整的分代数量相加后四舍五入，分代整数分别四舍五入，存在1颗尾差。"
 2027,芯片,颗,Google,2026 TPU 扩容批次,748881,D,G01 H02 SEMI PWR-IRONPOD PUE-GOOGLE AVGOQ3 EPOCHGW EPOCHQ3 IRON IRONDEPLOY,"按园区整站情景采用1,000.0 MW，暂按Google自营园区假设，除以Google自营 PUE 1.09，得917.4 IT MW。PUE依据为Google的2025年Google自营机群平均，非本批次园区实测。中档约 917.431 IT MW ÷ 1.225 kW/颗，后续年度假定留用。百万颗为框架上限。具名托管园区与框架去重。"
 2027,容量,IT MW,具名园区,Corsicana,400,C,G08,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
 2027,容量,IT MW,具名园区,Rockdale,96,C,G08,按具名合同和参考排期延续，假定交付后全年末可用。优先计场地，同时从未定位框架扣减同额。
