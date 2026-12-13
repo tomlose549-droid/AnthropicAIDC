@@ -16,6 +16,43 @@
   let panelSequence = 0;
   let topLayer = 20;
 
+  // U2: compare only the approved 2026/2027 chip batches, without changing content.
+  const comparisonPairs = new Map([
+    ["2026 TPU 扩容批次", {ink: "#233f7b", number: 1}],
+    ["Trainium2 基础批次", {ink: "#146a59", number: 2}],
+    ["Colossus 1+2 早期合约", {ink: "#865025", number: 3}],
+    ["新增 Trainium 混合批次", {ink: "#67328f", number: 1}],
+    ["Azure GPU 批次", {ink: "#963c58", number: 2}]
+  ]);
+  function refreshComparisons() {
+    const panels = [...document.querySelectorAll(".source-panel")];
+    for (const target of panels) {
+      for (const entry of target.querySelectorAll("[data-compare-batch]")) {
+        delete entry.dataset.matchKind;
+        entry.style.removeProperty("--match-ink");
+        entry.querySelector(".popup-match-badge")?.remove();
+      }
+    }
+    const visible = panels.filter(target => !target.hidden);
+    if (visible.length < 2) return;
+    const entries = visible.flatMap(target => /^芯片\/202[67]\//.test(target.dataset.compareGroup ?? "")
+      ? [...target.querySelectorAll("[data-compare-batch]")].map(entry => ({entry, target})) : []);
+    for (const {entry, target} of entries) {
+      const pair = comparisonPairs.get(entry.dataset.compareBatch);
+      if (!pair) continue;
+      const peers = entries.filter(other => other.target !== target &&
+        other.target.dataset.compareGroup.split("/")[1] !== target.dataset.compareGroup.split("/")[1] &&
+        other.entry.dataset.compareBatch === entry.dataset.compareBatch);
+      if (!peers.length) continue;
+      const exact = peers.some(other => other.entry.dataset.compareValue === entry.dataset.compareValue);
+      entry.dataset.matchKind = exact ? "exact" : "partial";
+      entry.style.setProperty("--match-ink", pair.ink);
+      const badge = node("span", (exact ? "同量 " : "规模不同 ") + pair.number);
+      badge.className = "popup-match-badge";
+      entry.querySelector(".popup-lines").append(badge);
+    }
+  }
+
   function node(tag, content) {
     const el = document.createElement(tag);
     if (content !== undefined) el.textContent = content;
@@ -76,6 +113,7 @@
     return line;
   }
   function render(key) {
+    panel.dataset.compareGroup = key;
     const [metric, year, grade] = key.split("/");
     const rows = groups[key];
     const total = rows.reduce((n, row) => n + row.value, 0);
@@ -92,6 +130,8 @@
     for (const row of rows) {
       const detail = node("details");
       detail.className = "popup-entry";
+      detail.dataset.compareBatch = row.name;
+      detail.dataset.compareValue = String(row.value);
       const summary = node("summary");
       const lines = node("span");
       lines.className = "popup-lines";
@@ -169,6 +209,7 @@
     const previous = active;
     active = null;
     panel.hidden = true;
+    refreshComparisons();
     if (previous) syncTrigger(previous);
     if (restoreFocus && previous) previous.focus({preventScroll: true});
   }
@@ -178,6 +219,7 @@
       active = trigger;
       if (previous) syncTrigger(previous);
       if (trigger.dataset.proof) {
+        delete panel.dataset.compareGroup;
         heading.textContent = trigger.getAttribute("aria-label").replace(/，查看依据$/, "");
         body.replaceChildren(document.getElementById(trigger.dataset.proof).content.cloneNode(true));
         const mainSource = body.firstElementChild;
@@ -197,6 +239,7 @@
     syncTrigger(trigger);
     panel.style.zIndex = ++topLayer;
     position();
+    refreshComparisons();
   }
   function triggerKey(trigger) {
     return trigger.dataset.group ? "group:" + trigger.dataset.group : "proof:" + trigger.dataset.proof;
@@ -215,6 +258,7 @@
     const trigger = pinnedPanels.get(fixed);
     pinnedPanels.delete(fixed);
     fixed.remove();
+    refreshComparisons();
     syncTrigger(trigger);
   }
   function toggle(trigger) {
